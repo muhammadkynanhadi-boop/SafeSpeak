@@ -166,6 +166,13 @@ alter table public.rate_limits enable row level security;
 revoke all on public.reports, public.report_messages, public.staff, public.staff_audit_log, public.rate_limits
   from anon, authenticated;
 
+-- Only the server (service_role) uses the tables. Newer Supabase projects no longer grant this
+-- automatically, so without it every query answers "permission denied".
+grant select, insert, update, delete
+  on public.reports, public.report_messages, public.staff, public.staff_audit_log, public.rate_limits
+  to service_role;
+grant usage, select on all sequences in schema public to service_role;
+
 revoke execute on function public.public_zone_slot_counts(text) from public, anon, authenticated;
 revoke execute on function public.public_zone_counts(text) from public, anon, authenticated;
 revoke execute on function public.public_channel_counts(text) from public, anon, authenticated;
