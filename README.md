@@ -20,6 +20,59 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Database (Supabase)
+
+Reports, the reporter <-> school chat and staff accounts live in Supabase. Until it is set up,
+the report form answers "not connected", the map shows no numbers and staff cannot sign in.
+
+1. Create a project at supabase.com.
+2. In the SQL editor, run `supabase/migrations/20261208000000_reports.sql`.
+3. Optional but recommended: enable the `pg_cron` extension (Database > Extensions), then run
+   `supabase/migrations/20261208000100_retention.sql` to delete chat messages after 12 months.
+4. Create `.env.local` in this folder:
+
+```bash
+SUPABASE_URL=https://<your-project>.supabase.co
+# Project Settings > API keys. Both stay on the server: never put them in a NEXT_PUBLIC_ variable.
+SUPABASE_ANON_KEY=...            # anon / publishable key, used only for staff sign-in
+SUPABASE_SERVICE_ROLE_KEY=...    # service_role / secret key
+# At least 32 random characters, e.g. from `openssl rand -base64 48`.
+# Encrypts messages and hashes follow-up codes: changing it makes old messages unreadable and old codes invalid.
+SAFESPEAK_SECRET=...
+```
+
+5. In Authentication > Sign In / Providers, turn off "Allow new users to sign up".
+6. Restart `npm run dev`.
+
+### Staff accounts
+
+Nobody can sign up. For each teacher, counsellor or manager:
+
+1. Authentication > Users > Add user (email + password, "Auto confirm user" on).
+2. In the SQL editor, put them on the staff list:
+
+```sql
+-- A teacher or counsellor: sees only their own school.
+insert into public.staff (user_id, role, school_id, display_name)
+select id, 'staff', 'labschool-jakarta', 'Guru BK Labschool' from auth.users where email = 'teacher@example.com';
+-- school_id is 'labschool-jakarta' or 'fenghsin'.
+
+-- A SafeSpeak manager: sees every school.
+insert into public.staff (user_id, role, school_id, display_name)
+select id, 'admin', null, 'SafeSpeak admin' from auth.users where email = 'admin@example.com';
+```
+
+Staff sign in at `/<language>/staff` (for example `/id/staff`). To remove someone, delete their row
+from `public.staff` (or the user itself).
+
+### Who can see what
+
+- Reporters: only their own report and chat, using the follow-up code. The code is never stored in plain text.
+- Staff: only reports from their own school. Admins: every school. Reports from another school answer 404.
+- Every sign-in, report view, reply and status change is written to `staff_audit_log`.- The public: only counts per area, time and platform, per school, and only groups of at least
+  `site.minimumGroupSize` (5). Message text is never shown publicly.
+- All tables are closed to the browser (RLS on, no grants); only this server reads and writes them.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

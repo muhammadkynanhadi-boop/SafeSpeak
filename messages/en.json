@@ -1,0 +1,443 @@
+{
+  "_meta": {
+    "language": "English",
+    "status": "Source language. Written by the project team."
+  },
+  "meta": {
+    "siteName": "SafeSpeak",
+    "description": "Anonymous campus safety reporting. Report unsafe places and online bullying without an account or a name."
+  },
+  "common": {
+    "skipToContent": "Skip to main content",
+    "notEmergency": "SafeSpeak is not an emergency service.",
+    "inDanger": "If you are in danger now, call 112 in Indonesia, or 110 (police) or 119 (ambulance) in Taiwan.",
+    "getHelpNow": "Get help now",
+    "copy": "Copy",
+    "copyNumber": "Copy number {number}",
+    "copied": "Copied",
+    "copyFailed": "Could not copy. Please select and copy it yourself.",
+    "call": "Call {number}",
+    "openLink": "Open website",
+    "opensNewTab": "(opens in a new tab)",
+    "verifyNote": "Numbers can change. Please verify before relying on this.",
+    "lastChecked": "Last checked {date}",
+    "notChecked": "Not checked yet",
+    "optional": "optional",
+    "back": "Back",
+    "backHome": "Back to home",
+    "loading": "Loading",
+    "learnMore": "Learn more"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "report": "Report",
+    "status": "Check status",
+    "help": "Get help",
+    "guide": "Online bullying guide",
+    "map": "Campus map",
+    "data": "The data",
+    "privacy": "Privacy",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "theme": "Theme",
+    "themeSystem": "Match device",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  },
+  "quickHide": {
+    "button": "Quick hide",
+    "hint": "Hides this page instantly. You can also press Esc.",
+    "coverTitle": "Notes",
+    "coverText": "No notes yet.",
+    "return": "Continue"
+  },
+  "footer": {
+    "about": "Anonymous reporting for {campus}.",
+    "links": "More information",
+    "privacy": "Privacy and how it works",
+    "data": "The data behind SafeSpeak"
+  },
+  "home": {
+    "lead": "SafeSpeak lets students report unsafe places and online bullying without an account or a name. Campus staff see the patterns and act on them.",
+    "reportButton": "Report a problem",
+    "helpButton": "I need help now",
+    "whyBody": "Most problems are never reported. In one study of 525 students in Bengkulu City, only 4.7% of victims reported to campus authorities.",
+    "privacyBody": "No account, no name, no IP address, no location and no tracking cookies.",
+    "privacyLink": "Read how it works",
+    "illustrationAlt": "SafeSpeak's mascot: a patched-up teddy bear with a first-aid bag and a shield badge.",
+    "fact1Value": "0",
+    "fact1Label": "names, accounts or IP addresses stored",
+    "fact2Value": "1 min",
+    "fact2Label": "to send a report",
+    "fact3Value": "5+",
+    "fact3Label": "reports needed before any number is shown publicly",
+    "fact4Value": "3",
+    "fact4Label": "languages: 中文, Bahasa Indonesia, English",
+    "badge": "Anonymous · No account · No name",
+    "heroTitle": "Say what feels unsafe. <hl>Keep your name out of it.</hl>",
+    "howHeading": "A safe way to speak up<br></br><hl>that your school can act on.</hl>",
+    "tabs": {
+      "label": "How SafeSpeak works",
+      "example": "Example",
+      "report": {
+        "label": "Report",
+        "title": "Tell us what happened",
+        "body": "Choose a place on campus or an online space. It takes about a minute, and you never give your name."
+      },
+      "code": {
+        "label": "Code",
+        "title": "Keep your follow-up code",
+        "body": "You get a code made of four words and four numbers. It is the only key to your report, so write it down."
+      },
+      "patterns": {
+        "label": "Patterns",
+        "title": "Patterns become visible",
+        "body": "Staff see where and when problems repeat, and can fix them, for example with better lighting on a dark path."
+      }
+    },
+    "factsHeading": "Built around <hl>your privacy.</hl>",
+    "types": {
+      "title": "Report what feels wrong.",
+      "body": "Unsafe places, online bullying, harassment or anything else. Each report goes only to the school you choose.",
+      "placeTag": "On campus",
+      "onlineTag": "Online",
+      "harassmentTag": "Help shown at once",
+      "otherTag": "Anything else"
+    },
+    "nightAlt": "A campus path at night where one lamp is out.",
+    "patterns": {
+      "title": "Patterns, <hl>not people.</hl>",
+      "body": "The campus map only shows an area, time or platform once at least {min} reports share it, so nobody can be picked out.",
+      "link": "See the campus map"
+    },
+    "promise": {
+      "badge": "Our promise",
+      "title": "Every voice deserves to be <hl>heard safely.</hl>"
+    },
+    "faq": {
+      "title": "Questions you might have",
+      "q1": "Will anyone know it was me?",
+      "q2": "Who can read my report?",
+      "q3": "What if I lose my follow-up code?",
+      "a3extra": "You can always send a new report.",
+      "q4": "Is SafeSpeak an emergency service?",
+      "q5": "Why are some areas on the map empty?",
+      "q6": "Why does reporting matter?"
+    },
+    "closing": {
+      "title": "You speak up. <hl>Your school sees the pattern.</hl>",
+      "chips": [
+        "No account",
+        "No name",
+        "No IP address",
+        "No tracking cookies",
+        "Campus map",
+        "Help contacts",
+        "中文 · Bahasa Indonesia · English"
+      ]
+    }
+  },
+  "help": {
+    "title": "Get help now",
+    "lead": "If you are in danger, call emergency services first. The people below can also help you today.",
+    "countries": "Choose a country",
+    "ID": "Indonesia",
+    "TW": "Taiwan",
+    "emergency": "Emergency",
+    "support": "Support and reporting",
+    "campus": "Your campus",
+    "campusLead": "Contacts at {campus}.",
+    "noContacts": "No contacts listed yet.",
+    "afterTitle": "When you are ready",
+    "afterBody": "You can report what happened anonymously, so the campus can see the pattern.",
+    "afterButton": "Report a problem"
+  },
+  "report": {
+    "title": "Report a problem",
+    "lead": "No account and no name. It takes about a minute.",
+    "type": {
+      "legend": "What do you want to report?",
+      "place": "A place feels unsafe",
+      "placeHint": "A spot on campus that feels unsafe, for example dark, empty, or where something happened.",
+      "online": "Online bullying",
+      "onlineHint": "Being hurt, threatened or left out in chats, social media, games or class platforms.",
+      "harassment": "Harassment",
+      "harassmentHint": "Unwanted comments, touching, following or pressure, on campus or online.",
+      "other": "Something else",
+      "otherHint": "Anything else that makes campus feel unsafe."
+    },
+    "zone": {
+      "label": "Where on campus?",
+      "placeholder": "Choose a place",
+      "unknown": "Somewhere else on campus"
+    },
+    "time": {
+      "legend": "What time of day?",
+      "morning": "Morning (06:00 to 12:00)",
+      "afternoon": "Afternoon (12:00 to 18:00)",
+      "evening": "Evening (18:00 to 23:00)",
+      "late_night": "Late night (23:00 to 06:00)"
+    },
+    "safety": {
+      "legend": "How unsafe did it feel?"
+    },
+    "seriousness": {
+      "legend": "How serious is it for you?"
+    },
+    "scale": {
+      "1": "A little",
+      "2": "Somewhat",
+      "3": "Quite",
+      "4": "Very",
+      "5": "Extremely"
+    },
+    "channel": {
+      "legend": "Where did it happen?",
+      "noNames": "Please do not write the other person's name or username. We only need the kind of place.",
+      "group_chat": "Group chat",
+      "social_media": "Social media",
+      "online_game": "Online game",
+      "class_platform": "Class platform or class group",
+      "other": "Somewhere else online"
+    },
+    "duration": {
+      "legend": "How long has it been going on?",
+      "once": "It happened once",
+      "days": "A few days",
+      "weeks": "A few weeks",
+      "months": "Months",
+      "ongoing": "It is still happening"
+    },
+    "setting": {
+      "legend": "Where did it happen?",
+      "campus": "On campus",
+      "online": "Online",
+      "unsure": "Prefer not to say"
+    },
+    "note": {
+      "label": "Anything else we should know?",
+      "labelRequired": "What happened?",
+      "counter": "{count} of {max} characters"
+    },
+    "submit": "Send report",
+    "sending": "Sending",
+    "errors": {
+      "summary": "Please check the following:",
+      "required": "Please choose an option.",
+      "zone": "Please choose a place.",
+      "noteRequired": "Please describe what happened.",
+      "noteTooLong": "Please shorten your note to {max} characters.",
+      "generic": "Something went wrong and your report was not sent. Please try again.",
+      "tooMany": "Too many reports were sent from this connection. Please try again in an hour.",
+      "challenge": "The safety check did not finish. Please try again.",
+      "notConnected": "Reports cannot be sent yet because the database is not connected."
+    },
+    "harassmentHelp": {
+      "title": "If you are not safe right now",
+      "body": "Call emergency services. You can also talk to someone today:"
+    },
+    "done": {
+      "title": "Thank you. Your report was received.",
+      "codeLabel": "Your follow-up code",
+      "codeHint": "Write it down or take a screenshot. It is the only way to check your report, and we cannot recover it.",
+      "copyCode": "Copy code",
+      "checkStatus": "Check the status later",
+      "another": "Send another report",
+      "next": "Teachers and counsellors look at reports on school days. This is not watched around the clock. You can check your report's status any time with your code, on the Check status page."
+    },
+    "urgent": {
+      "title": "You do not have to handle this alone",
+      "body": "What you wrote sounds serious. SafeSpeak is not watched around the clock, so please contact one of these now:"
+    },
+    "school": {
+      "legend": "Which school do you want to report to?",
+      "hint": "Your report goes only to the appointed teachers and counsellors at this school, and to the SafeSpeak managers. They never see your name.",
+      "countryID": "Jakarta, Indonesia",
+      "countryTW": "Kaohsiung, Taiwan"
+    }
+  },
+  "status": {
+    "title": "Check your report",
+    "lead": "Enter the follow-up code you got when you sent your report to see its progress.",
+    "label": "Follow-up code",
+    "hint": "For example: teal-river-swift-eagle-4827",
+    "submit": "Check status",
+    "checking": "Checking",
+    "invalid": "That does not look like a follow-up code. It has four words and four numbers, like teal-river-swift-eagle-4827.",
+    "notFound": "We could not find a report with that code. Check the spelling and try again.",
+    "error": "Something went wrong. Please try again.",
+    "tooMany": "Too many attempts. Please try again in an hour.",
+    "resultTitle": "Your report",
+    "statusLabel": "Status",
+    "sentOn": "Sent on {date}",
+    "received": "Received",
+    "receivedHint": "Your report arrived and is waiting to be read.",
+    "reviewing": "Being reviewed",
+    "reviewingHint": "Campus staff are looking at your report.",
+    "action_taken": "Action taken",
+    "action_takenHint": "Campus staff have done something about it.",
+    "closed": "Closed",
+    "closedHint": "This report is finished."
+  },
+  "guide": {
+    "title": "Online bullying guide",
+    "lead": "Online bullying is when someone uses chats, social media, games or class platforms to hurt, threaten, shame or leave someone out, often again and again.",
+    "urgentTitle": "Threats, blackmail or private images",
+    "urgentIntro": "If someone threatens you, asks for money or more images, or shares or threatens to share private images of you:",
+    "urgentItems": [
+      "It is not your fault, and you are not in trouble.",
+      "Do not pay and do not send anything more. Paying usually leads to more demands.",
+      "Keep the evidence, such as screenshots, but do not forward private images to anyone, even to prove what happened.",
+      "Get help now: in Indonesia call 112 or SAPA 129; in Taiwan call 110 or the 113 protection hotline."
+    ],
+    "urgentLink": "See all help numbers",
+    "youTitle": "If it happens to you",
+    "youItems": [
+      "You did nothing to deserve this.",
+      "Do not reply or hit back. It often makes things worse.",
+      "Save evidence: screenshots that show the date and time, and links. Keep them somewhere only you can open.",
+      "Use the app's block, mute and report tools.",
+      "Check your privacy settings: who can see your posts, message you, or add you to groups.",
+      "Tell someone you trust: a friend, family member or campus counsellor.",
+      "Report it on SafeSpeak without names, so the campus can see the pattern.",
+      "Take breaks from the app. Your wellbeing comes first."
+    ],
+    "seeTitle": "If you see it happen to someone else",
+    "seeItems": [
+      "Do not like, share or forward it, even to complain about it.",
+      "Message the person privately: \"I saw that. Are you okay?\" It helps more than you think.",
+      "Report the post or account to the platform.",
+      "If it is safe for you, say that it is not okay, without attacking anyone.",
+      "Offer to go with them to a counsellor or to someone they trust.",
+      "Report the pattern on SafeSpeak. You do not need to name anyone."
+    ],
+    "reportButton": "Report online bullying"
+  },
+  "map": {
+    "title": "Campus map",
+    "lead": "Where and when students reported feeling unsafe, and where online bullying happened.",
+    "privacyNote": "To protect anonymity, a number is shown only when at least {min} reports share it. Smaller groups show \"Not enough reports yet\".",
+    "heatTitle": "Unsafe places by area and time of day",
+    "heatCaption": "Number of reports about places that feel unsafe, by area and time of day.",
+    "area": "Area",
+    "notEnough": "Not enough reports yet",
+    "notEnoughShort": "Too few",
+    "legend": "Colour scale",
+    "fewer": "Fewer reports",
+    "more": "More reports",
+    "channelTitle": "Online bullying by where it happened",
+    "channelCaption": "Number of online bullying reports by type of platform.",
+    "count": "{count, plural, one {# report} other {# reports}}",
+    "noData": "No reports yet.",
+    "notConnected": "Live data appears here once the database is connected.",
+    "mapImageAlt": "Campus map showing the areas listed in the table.",
+    "rankingTitle": "Most reported areas",
+    "rankingLead": "Areas on campus where students most often report feeling unsafe. Only areas with enough reports are listed.",
+    "rankingPeak": "Most reports: {time}",
+    "rankingEmpty": "No area has enough reports to show yet.",
+    "rankingMore": "See the full campus map",
+    "schoolPicker": "Choose a school"
+  },
+  "data": {
+    "title": "The data",
+    "lead": "Why SafeSpeak exists: research from Indonesia and Taiwan suggests that most unsafe experiences are never reported.",
+    "comparability": "These studies looked at different groups, used different definitions and were done in different years. They are not directly comparable between countries, or with each other.",
+    "who": "Who",
+    "where": "Where",
+    "when": "When",
+    "sample": "Sample",
+    "source": "Source",
+    "notStated": "Not stated in the source",
+    "ID": "Indonesia",
+    "TW": "Taiwan",
+    "original": "Original English wording",
+    "translationNote": "This translation has not yet been checked by a native speaker."
+  },
+  "privacy": {
+    "title": "Privacy and how it works",
+    "lead": "Plain answers about what SafeSpeak keeps, what it never keeps, and what it cannot promise.",
+    "storedTitle": "What we store",
+    "storedItems": [
+      "The type of report, the area and time of day, your rating, and for online bullying the type of platform and how long it has lasted.",
+      "Your note, if you write one. It is encrypted and deleted automatically after {months} months. Emails, phone numbers and long numbers are removed before it is saved.",
+      "A scrambled version of your follow-up code, so we can match it later. We cannot turn it back into the code.",
+      "The date, the language you used, and the report status."
+    ],
+    "notStoredTitle": "What we never store",
+    "notStoredItems": [
+      "Your name, student number or an account.",
+      "Your IP address, browser, device details or location.",
+      "Tracking or advertising cookies. There is no analytics tool on this site."
+    ],
+    "rateTitle": "How we stop spam without tracking you",
+    "rateBody": "To stop automated spam, your browser solves a small puzzle before sending, and we count reports per connection using a scrambled number that cannot be traced back and is deleted within one hour.",
+    "whoTitle": "Who can see reports",
+    "whoBody": "Only teachers and counsellors appointed by your school, and the SafeSpeak managers, can read individual reports. Staff only see reports for their own school. Every staff action is logged. The public only sees totals, and only when at least {min} reports share the same area, time or platform.",
+    "limitsTitle": "What SafeSpeak cannot do",
+    "limitsItems": [
+      "It is not an emergency service. Reports are not read around the clock.",
+      "We cannot promise more confidentiality than the campus itself can guarantee. If a note contains details that identify you or someone else, staff may be able to work out who it is, and the campus may have legal duties to act.",
+      "If you lose your follow-up code, we cannot recover it."
+    ],
+    "deviceTitle": "Your device",
+    "deviceBody": "Your browser history may show that you visited this site. Consider using a private window. The Quick hide button, or the Esc key, covers the screen instantly.",
+    "languageBody": "Your language is remembered only in the web address (for example /en), not in a cookie."
+  },
+  "notFound": {
+    "title": "This page wandered off",
+    "body": "Even our bear could not find it. It may have moved, or it never existed."
+  },
+  "staff": {
+    "loginTitle": "Staff sign-in",
+    "loginLead": "For appointed teachers, counsellors and SafeSpeak managers only.",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "signOut": "Sign out",
+    "noSignup": "Accounts are created by the SafeSpeak managers. There is no sign-up.",
+    "notConnected": "Staff sign-in will work once the database is connected.",
+    "loginErrors": {
+      "invalid": "The email or password is wrong.",
+      "notStaff": "This account is not on the staff list. Ask a SafeSpeak manager.",
+      "notConnected": "Staff sign-in will work once the database is connected.",
+      "error": "Something went wrong. Please try again."
+    },
+    "inboxTitle": "Reports",
+    "signedInAs": "Signed in as {name} · {scope}",
+    "allSchools": "All schools",
+    "filterOpen": "Open",
+    "filterAll": "All, including closed",
+    "inboxEmpty": "No reports here.",
+    "loadError": "The reports could not be loaded. Please reload the page.",
+    "urgent": "Urgent",
+    "sentOn": "Sent {date}",
+    "reportTitle": "Report",
+    "backToInbox": "All reports",
+    "urgentNote": "This report may involve danger (harassment, threats, weapons or self-harm). Follow your school's safeguarding procedure.",
+    "factsTitle": "Details",
+    "factSchool": "School",
+    "factType": "Type",
+    "factSent": "Sent",
+    "factSetting": "Where",
+    "factZone": "Area",
+    "factTime": "Time of day",
+    "factChannel": "Platform",
+    "factDuration": "How long",
+    "factScore": "Rating",
+    "statusTitle": "Status",
+    "statusHint": "The reporter sees this status.",
+    "statusSave": "Save status",
+    "statusSaved": "Status saved.",
+    "threadTitle": "Note from the reporter",
+    "threadHint": "The reporter is anonymous. Do not ask for their name; they can share more only if they choose to.",
+    "threadEmpty": "The reporter did not write a note.",
+    "reporter": "Reporter",
+    "actionErrors": {
+      "forbidden": "You do not have access to this report, or your sign-in has expired.",
+      "error": "That did not work. Please try again."
+    }
+  }
+}

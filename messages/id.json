@@ -1,0 +1,443 @@
+{
+  "_meta": {
+    "language": "Bahasa Indonesia",
+    "status": "MACHINE TRANSLATION. Not yet reviewed by a native speaker. See messages/TRANSLATION_REVIEW.md before launch."
+  },
+  "meta": {
+    "siteName": "SafeSpeak",
+    "description": "Pelaporan keamanan kampus secara anonim. Laporkan tempat yang tidak aman dan perundungan daring tanpa akun dan tanpa nama."
+  },
+  "common": {
+    "skipToContent": "Langsung ke konten utama",
+    "notEmergency": "SafeSpeak bukan layanan darurat.",
+    "inDanger": "Jika kamu dalam bahaya sekarang, hubungi 112 di Indonesia, atau 110 (polisi) atau 119 (ambulans) di Taiwan.",
+    "getHelpNow": "Cari bantuan sekarang",
+    "copy": "Salin",
+    "copyNumber": "Salin nomor {number}",
+    "copied": "Tersalin",
+    "copyFailed": "Tidak bisa menyalin. Silakan pilih dan salin sendiri.",
+    "call": "Telepon {number}",
+    "openLink": "Buka situs",
+    "opensNewTab": "(terbuka di tab baru)",
+    "verifyNote": "Nomor bisa berubah. Harap periksa kembali sebelum mengandalkannya.",
+    "lastChecked": "Terakhir diperiksa {date}",
+    "notChecked": "Belum diperiksa",
+    "optional": "opsional",
+    "back": "Kembali",
+    "backHome": "Kembali ke beranda",
+    "loading": "Memuat",
+    "learnMore": "Selengkapnya"
+  },
+  "nav": {
+    "label": "Utama",
+    "home": "Beranda",
+    "report": "Lapor",
+    "status": "Cek status",
+    "help": "Cari bantuan",
+    "guide": "Panduan perundungan daring",
+    "map": "Peta kampus",
+    "data": "Data",
+    "privacy": "Privasi",
+    "menu": "Menu",
+    "closeMenu": "Tutup menu",
+    "language": "Bahasa",
+    "theme": "Tema",
+    "themeSystem": "Ikuti perangkat",
+    "themeLight": "Terang",
+    "themeDark": "Gelap"
+  },
+  "quickHide": {
+    "button": "Sembunyikan cepat",
+    "hint": "Menyembunyikan halaman ini seketika. Kamu juga bisa menekan Esc.",
+    "coverTitle": "Catatan",
+    "coverText": "Belum ada catatan.",
+    "return": "Lanjutkan"
+  },
+  "footer": {
+    "about": "Pelaporan anonim untuk {campus}.",
+    "links": "Informasi lainnya",
+    "privacy": "Privasi dan cara kerja",
+    "data": "Data di balik SafeSpeak"
+  },
+  "home": {
+    "lead": "SafeSpeak memungkinkan mahasiswa melaporkan tempat yang tidak aman dan perundungan daring tanpa akun dan tanpa nama. Staf kampus melihat polanya dan menindaklanjutinya.",
+    "reportButton": "Laporkan masalah",
+    "helpButton": "Saya butuh bantuan sekarang",
+    "whyBody": "Sebagian besar masalah tidak pernah dilaporkan. Dalam satu penelitian terhadap 525 mahasiswa di Kota Bengkulu, hanya 4,7% korban yang melapor ke pihak kampus.",
+    "privacyBody": "Tanpa akun, tanpa nama, tanpa alamat IP, tanpa lokasi, dan tanpa cookie pelacak.",
+    "privacyLink": "Baca cara kerjanya",
+    "illustrationAlt": "Maskot SafeSpeak: boneka beruang bertambal yang membawa tas P3K dan lencana perisai.",
+    "fact1Value": "0",
+    "fact1Label": "nama, akun, atau alamat IP yang disimpan",
+    "fact2Value": "1 menit",
+    "fact2Label": "untuk mengirim laporan",
+    "fact3Value": "5+",
+    "fact3Label": "laporan dibutuhkan sebelum angka apa pun ditampilkan ke publik",
+    "fact4Value": "3",
+    "fact4Label": "bahasa: 中文, Bahasa Indonesia, English",
+    "badge": "Anonim · Tanpa akun · Tanpa nama",
+    "heroTitle": "Ceritakan yang terasa tidak aman. <hl>Namamu tetap tersembunyi.</hl>",
+    "howHeading": "Cara aman untuk bersuara<br></br><hl>yang bisa ditindaklanjuti sekolahmu.</hl>",
+    "tabs": {
+      "label": "Cara kerja SafeSpeak",
+      "example": "Contoh",
+      "report": {
+        "label": "Lapor",
+        "title": "Ceritakan apa yang terjadi",
+        "body": "Pilih tempat di sekolah atau ruang daring. Hanya sekitar satu menit, dan kamu tidak pernah menyebut nama."
+      },
+      "code": {
+        "label": "Kode",
+        "title": "Simpan kode tindak lanjutmu",
+        "body": "Kamu mendapat kode berisi empat kata dan empat angka. Kode ini satu-satunya kunci laporanmu, jadi catatlah."
+      },
+      "patterns": {
+        "label": "Pola",
+        "title": "Pola jadi terlihat",
+        "body": "Staf melihat di mana dan kapan masalah berulang, lalu bisa memperbaikinya, misalnya dengan lampu yang lebih terang di jalan yang gelap."
+      }
+    },
+    "factsHeading": "Dibangun untuk <hl>menjaga privasimu.</hl>",
+    "types": {
+      "title": "Laporkan yang terasa salah.",
+      "body": "Tempat yang tidak aman, perundungan daring, pelecehan, atau hal lain. Setiap laporan hanya dikirim ke sekolah yang kamu pilih.",
+      "placeTag": "Di sekolah",
+      "onlineTag": "Daring",
+      "harassmentTag": "Bantuan langsung ditampilkan",
+      "otherTag": "Hal lain"
+    },
+    "nightAlt": "Jalan di area sekolah pada malam hari dengan satu lampu yang mati.",
+    "patterns": {
+      "title": "Pola, <hl>bukan orang.</hl>",
+      "body": "Peta kampus hanya menampilkan area, waktu, atau platform jika sedikitnya {min} laporan sama, sehingga tidak ada yang bisa dikenali.",
+      "link": "Lihat peta kampus"
+    },
+    "promise": {
+      "badge": "Janji kami",
+      "title": "Setiap suara berhak <hl>didengar dengan aman.</hl>"
+    },
+    "faq": {
+      "title": "Pertanyaan yang mungkin kamu punya",
+      "q1": "Apakah ada yang tahu kalau itu aku?",
+      "q2": "Siapa yang bisa membaca laporanku?",
+      "q3": "Bagaimana kalau kode tindak lanjutku hilang?",
+      "a3extra": "Kamu selalu bisa mengirim laporan baru.",
+      "q4": "Apakah SafeSpeak layanan darurat?",
+      "q5": "Kenapa beberapa area di peta kosong?",
+      "q6": "Kenapa melapor itu penting?"
+    },
+    "closing": {
+      "title": "Kamu bersuara. <hl>Sekolahmu melihat polanya.</hl>",
+      "chips": [
+        "Tanpa akun",
+        "Tanpa nama",
+        "Tanpa alamat IP",
+        "Tanpa cookie pelacak",
+        "Peta kampus",
+        "Kontak bantuan",
+        "中文 · Bahasa Indonesia · English"
+      ]
+    }
+  },
+  "help": {
+    "title": "Cari bantuan sekarang",
+    "lead": "Jika kamu dalam bahaya, hubungi layanan darurat terlebih dahulu. Pihak di bawah ini juga bisa membantumu hari ini.",
+    "countries": "Pilih negara",
+    "ID": "Indonesia",
+    "TW": "Taiwan",
+    "emergency": "Darurat",
+    "support": "Dukungan dan pelaporan",
+    "campus": "Kampusmu",
+    "campusLead": "Kontak di {campus}.",
+    "noContacts": "Belum ada kontak.",
+    "afterTitle": "Saat kamu siap",
+    "afterBody": "Kamu bisa melaporkan apa yang terjadi secara anonim, agar kampus bisa melihat polanya.",
+    "afterButton": "Laporkan masalah"
+  },
+  "report": {
+    "title": "Laporkan masalah",
+    "lead": "Tanpa akun dan tanpa nama. Hanya sekitar satu menit.",
+    "type": {
+      "legend": "Apa yang ingin kamu laporkan?",
+      "place": "Tempat terasa tidak aman",
+      "placeHint": "Tempat di kampus yang terasa tidak aman, misalnya gelap, sepi, atau pernah terjadi sesuatu.",
+      "online": "Perundungan daring",
+      "onlineHint": "Disakiti, diancam, atau dikucilkan di grup chat, media sosial, gim, atau platform kelas.",
+      "harassment": "Pelecehan",
+      "harassmentHint": "Komentar, sentuhan, penguntitan, atau tekanan yang tidak diinginkan, di kampus atau daring.",
+      "other": "Hal lain",
+      "otherHint": "Hal lain yang membuat kampus terasa tidak aman."
+    },
+    "zone": {
+      "label": "Di bagian kampus mana?",
+      "placeholder": "Pilih tempat",
+      "unknown": "Tempat lain di kampus"
+    },
+    "time": {
+      "legend": "Pada waktu apa?",
+      "morning": "Pagi (06.00 sampai 12.00)",
+      "afternoon": "Siang dan sore (12.00 sampai 18.00)",
+      "evening": "Malam (18.00 sampai 23.00)",
+      "late_night": "Larut malam (23.00 sampai 06.00)"
+    },
+    "safety": {
+      "legend": "Seberapa tidak aman rasanya?"
+    },
+    "seriousness": {
+      "legend": "Seberapa serius ini bagimu?"
+    },
+    "scale": {
+      "1": "Sedikit",
+      "2": "Agak",
+      "3": "Cukup",
+      "4": "Sangat",
+      "5": "Sangat sekali"
+    },
+    "channel": {
+      "legend": "Di mana kejadiannya?",
+      "noNames": "Jangan tulis nama atau nama pengguna orang lain. Kami hanya perlu tahu jenis tempatnya.",
+      "group_chat": "Grup chat",
+      "social_media": "Media sosial",
+      "online_game": "Gim daring",
+      "class_platform": "Platform kelas atau grup kelas",
+      "other": "Tempat daring lainnya"
+    },
+    "duration": {
+      "legend": "Sudah berapa lama ini terjadi?",
+      "once": "Terjadi sekali",
+      "days": "Beberapa hari",
+      "weeks": "Beberapa minggu",
+      "months": "Berbulan-bulan",
+      "ongoing": "Masih terjadi"
+    },
+    "setting": {
+      "legend": "Di mana kejadiannya?",
+      "campus": "Di kampus",
+      "online": "Daring",
+      "unsure": "Tidak ingin menyebutkan"
+    },
+    "note": {
+      "label": "Ada hal lain yang perlu kami ketahui?",
+      "labelRequired": "Apa yang terjadi?",
+      "counter": "{count} dari {max} karakter"
+    },
+    "submit": "Kirim laporan",
+    "sending": "Mengirim",
+    "errors": {
+      "summary": "Mohon periksa hal berikut:",
+      "required": "Silakan pilih salah satu.",
+      "zone": "Silakan pilih tempat.",
+      "noteRequired": "Silakan ceritakan apa yang terjadi.",
+      "noteTooLong": "Mohon persingkat catatanmu menjadi {max} karakter.",
+      "generic": "Terjadi kesalahan dan laporanmu belum terkirim. Silakan coba lagi.",
+      "tooMany": "Terlalu banyak laporan dari koneksi ini. Silakan coba lagi dalam satu jam.",
+      "challenge": "Pemeriksaan keamanan belum selesai. Silakan coba lagi.",
+      "notConnected": "Laporan belum bisa dikirim karena basis data belum terhubung."
+    },
+    "harassmentHelp": {
+      "title": "Jika kamu tidak aman saat ini",
+      "body": "Hubungi layanan darurat. Kamu juga bisa berbicara dengan seseorang hari ini:"
+    },
+    "done": {
+      "title": "Terima kasih. Laporanmu sudah diterima.",
+      "codeLabel": "Kode tindak lanjutmu",
+      "codeHint": "Catat atau ambil tangkapan layar. Ini satu-satunya cara untuk mengecek laporanmu, dan kami tidak bisa memulihkannya.",
+      "copyCode": "Salin kode",
+      "checkStatus": "Cek status nanti",
+      "another": "Kirim laporan lain",
+      "next": "Guru dan guru BK memeriksa laporan pada hari sekolah. Layanan ini tidak dipantau sepanjang waktu. Kamu bisa cek status laporanmu kapan saja dengan kodemu, di halaman Cek status."
+    },
+    "urgent": {
+      "title": "Kamu tidak harus menghadapinya sendirian",
+      "body": "Yang kamu tulis terdengar serius. SafeSpeak tidak dipantau sepanjang waktu, jadi mohon hubungi salah satu kontak ini sekarang:"
+    },
+    "school": {
+      "legend": "Kamu mau melapor ke sekolah mana?",
+      "hint": "Laporanmu hanya dikirim ke guru dan guru BK yang ditunjuk di sekolah ini, serta pengelola SafeSpeak. Mereka tidak pernah melihat namamu.",
+      "countryID": "Jakarta, Indonesia",
+      "countryTW": "Kaohsiung, Taiwan"
+    }
+  },
+  "status": {
+    "title": "Cek laporanmu",
+    "lead": "Masukkan kode tindak lanjut yang kamu dapat saat mengirim laporan untuk melihat perkembangannya.",
+    "label": "Kode tindak lanjut",
+    "hint": "Contoh: teal-river-swift-eagle-4827",
+    "submit": "Cek status",
+    "checking": "Mengecek",
+    "invalid": "Itu tidak terlihat seperti kode tindak lanjut. Kode terdiri dari empat kata dan empat angka, seperti teal-river-swift-eagle-4827.",
+    "notFound": "Kami tidak menemukan laporan dengan kode itu. Periksa ejaannya dan coba lagi.",
+    "error": "Terjadi kesalahan. Silakan coba lagi.",
+    "tooMany": "Terlalu banyak percobaan. Silakan coba lagi dalam satu jam.",
+    "resultTitle": "Laporanmu",
+    "statusLabel": "Status",
+    "sentOn": "Dikirim pada {date}",
+    "received": "Diterima",
+    "receivedHint": "Laporanmu sudah masuk dan menunggu untuk dibaca.",
+    "reviewing": "Sedang ditinjau",
+    "reviewingHint": "Staf kampus sedang melihat laporanmu.",
+    "action_taken": "Sudah ditindaklanjuti",
+    "action_takenHint": "Staf kampus sudah mengambil tindakan.",
+    "closed": "Selesai",
+    "closedHint": "Laporan ini sudah selesai."
+  },
+  "guide": {
+    "title": "Panduan perundungan daring",
+    "lead": "Perundungan daring terjadi ketika seseorang memakai grup chat, media sosial, gim, atau platform kelas untuk menyakiti, mengancam, mempermalukan, atau mengucilkan orang lain, sering kali berulang-ulang.",
+    "urgentTitle": "Ancaman, pemerasan, atau foto pribadi",
+    "urgentIntro": "Jika seseorang mengancammu, meminta uang atau foto lagi, atau menyebarkan atau mengancam menyebarkan foto pribadimu:",
+    "urgentItems": [
+      "Ini bukan salahmu, dan kamu tidak bermasalah.",
+      "Jangan membayar dan jangan mengirim apa pun lagi. Membayar biasanya memicu permintaan berikutnya.",
+      "Simpan bukti, seperti tangkapan layar, tetapi jangan meneruskan foto pribadi kepada siapa pun, bahkan untuk membuktikan apa yang terjadi.",
+      "Cari bantuan sekarang: di Indonesia hubungi 112 atau SAPA 129; di Taiwan hubungi 110 atau saluran perlindungan 113."
+    ],
+    "urgentLink": "Lihat semua nomor bantuan",
+    "youTitle": "Jika ini terjadi padamu",
+    "youItems": [
+      "Kamu tidak pantas diperlakukan seperti ini.",
+      "Jangan membalas atau balik menyerang. Itu sering membuat keadaan lebih buruk.",
+      "Simpan bukti: tangkapan layar yang menunjukkan tanggal dan waktu, serta tautan. Simpan di tempat yang hanya bisa kamu buka.",
+      "Gunakan fitur blokir, bisukan, dan laporkan di aplikasi.",
+      "Periksa pengaturan privasimu: siapa yang bisa melihat unggahanmu, mengirim pesan, atau memasukkanmu ke grup.",
+      "Ceritakan kepada orang yang kamu percaya: teman, keluarga, atau konselor kampus.",
+      "Laporkan di SafeSpeak tanpa nama, agar kampus bisa melihat polanya.",
+      "Beristirahatlah dari aplikasi. Kesejahteraanmu yang utama."
+    ],
+    "seeTitle": "Jika kamu melihatnya terjadi pada orang lain",
+    "seeItems": [
+      "Jangan menyukai, membagikan, atau meneruskannya, bahkan untuk mengeluhkannya.",
+      "Kirim pesan pribadi kepada orang itu: \"Aku lihat itu. Kamu baik-baik saja?\" Itu lebih membantu daripada yang kamu kira.",
+      "Laporkan unggahan atau akunnya ke platform.",
+      "Jika aman bagimu, katakan bahwa itu tidak pantas, tanpa menyerang siapa pun.",
+      "Tawarkan untuk menemaninya ke konselor atau ke orang yang dia percaya.",
+      "Laporkan polanya di SafeSpeak. Kamu tidak perlu menyebut nama siapa pun."
+    ],
+    "reportButton": "Laporkan perundungan daring"
+  },
+  "map": {
+    "title": "Peta kampus",
+    "lead": "Di mana dan kapan mahasiswa melaporkan merasa tidak aman, dan di mana perundungan daring terjadi.",
+    "privacyNote": "Untuk melindungi anonimitas, angka hanya ditampilkan jika ada sedikitnya {min} laporan. Kelompok yang lebih kecil menampilkan \"Belum cukup laporan\".",
+    "heatTitle": "Tempat tidak aman menurut area dan waktu",
+    "heatCaption": "Jumlah laporan tentang tempat yang terasa tidak aman, menurut area dan waktu.",
+    "area": "Area",
+    "notEnough": "Belum cukup laporan",
+    "notEnoughShort": "Terlalu sedikit",
+    "legend": "Skala warna",
+    "fewer": "Lebih sedikit laporan",
+    "more": "Lebih banyak laporan",
+    "channelTitle": "Perundungan daring menurut tempat kejadian",
+    "channelCaption": "Jumlah laporan perundungan daring menurut jenis platform.",
+    "count": "{count, plural, other {# laporan}}",
+    "noData": "Belum ada laporan.",
+    "notConnected": "Data langsung akan muncul di sini setelah basis data terhubung.",
+    "mapImageAlt": "Peta kampus yang menunjukkan area yang tercantum di tabel.",
+    "rankingTitle": "Area yang paling sering dilaporkan",
+    "rankingLead": "Area kampus yang paling sering dilaporkan terasa tidak aman oleh mahasiswa. Hanya area dengan cukup banyak laporan yang ditampilkan.",
+    "rankingPeak": "Paling banyak dilaporkan: {time}",
+    "rankingEmpty": "Belum ada area dengan cukup laporan untuk ditampilkan.",
+    "rankingMore": "Lihat peta kampus lengkap",
+    "schoolPicker": "Pilih sekolah"
+  },
+  "data": {
+    "title": "Data",
+    "lead": "Mengapa SafeSpeak ada: penelitian dari Indonesia dan Taiwan menunjukkan bahwa sebagian besar pengalaman tidak aman tidak pernah dilaporkan.",
+    "comparability": "Penelitian-penelitian ini meneliti kelompok yang berbeda, memakai definisi yang berbeda, dan dilakukan pada tahun yang berbeda. Hasilnya tidak bisa dibandingkan secara langsung antarnegara, maupun satu sama lain.",
+    "who": "Siapa",
+    "where": "Di mana",
+    "when": "Kapan",
+    "sample": "Sampel",
+    "source": "Sumber",
+    "notStated": "Tidak disebutkan dalam sumber",
+    "ID": "Indonesia",
+    "TW": "Taiwan",
+    "original": "Kalimat asli dalam bahasa Inggris",
+    "translationNote": "Terjemahan ini belum diperiksa oleh penutur asli."
+  },
+  "privacy": {
+    "title": "Privasi dan cara kerja",
+    "lead": "Jawaban sederhana tentang apa yang disimpan SafeSpeak, apa yang tidak pernah disimpan, dan apa yang tidak bisa dijanjikan.",
+    "storedTitle": "Apa yang kami simpan",
+    "storedItems": [
+      "Jenis laporan, area dan waktu, penilaianmu, serta untuk perundungan daring: jenis platform dan berapa lama sudah terjadi.",
+      "Catatanmu, jika kamu menulisnya. Catatan dienkripsi dan dihapus otomatis setelah {months} bulan. Email, nomor telepon, dan angka panjang dihapus sebelum disimpan.",
+      "Versi acak dari kode tindak lanjutmu, agar kami bisa mencocokkannya nanti. Kami tidak bisa mengubahnya kembali menjadi kode.",
+      "Tanggal, bahasa yang kamu pakai, dan status laporan."
+    ],
+    "notStoredTitle": "Apa yang tidak pernah kami simpan",
+    "notStoredItems": [
+      "Namamu, NIM, atau akun.",
+      "Alamat IP, peramban, detail perangkat, atau lokasimu.",
+      "Cookie pelacak atau iklan. Tidak ada alat analitik di situs ini."
+    ],
+    "rateTitle": "Cara kami mencegah spam tanpa melacakmu",
+    "rateBody": "Untuk mencegah spam otomatis, peramban kamu menyelesaikan teka-teki kecil sebelum mengirim, dan kami menghitung laporan per koneksi memakai angka acak yang tidak bisa dilacak dan dihapus dalam satu jam.",
+    "whoTitle": "Siapa yang bisa melihat laporan",
+    "whoBody": "Hanya guru dan guru BK yang ditunjuk sekolahmu, serta pengelola SafeSpeak, yang bisa membaca laporan satu per satu. Staf hanya melihat laporan untuk sekolahnya sendiri. Setiap tindakan staf dicatat. Publik hanya melihat jumlah total, dan hanya jika ada sedikitnya {min} laporan dengan area, waktu, atau platform yang sama.",
+    "limitsTitle": "Apa yang tidak bisa dilakukan SafeSpeak",
+    "limitsItems": [
+      "Ini bukan layanan darurat. Laporan tidak dibaca sepanjang waktu.",
+      "Kami tidak bisa menjanjikan kerahasiaan melebihi yang bisa dijamin oleh kampus. Jika catatan berisi detail yang bisa mengenali dirimu atau orang lain, staf mungkin bisa mengetahui siapa orangnya, dan kampus mungkin memiliki kewajiban hukum untuk bertindak.",
+      "Jika kode tindak lanjutmu hilang, kami tidak bisa memulihkannya."
+    ],
+    "deviceTitle": "Perangkatmu",
+    "deviceBody": "Riwayat peramban bisa menunjukkan bahwa kamu mengunjungi situs ini. Pertimbangkan memakai jendela pribadi. Tombol Sembunyikan cepat, atau tombol Esc, langsung menutupi layar.",
+    "languageBody": "Bahasamu hanya diingat di alamat web (misalnya /id), bukan di cookie."
+  },
+  "notFound": {
+    "title": "Halaman ini tersesat",
+    "body": "Beruang kami pun tidak bisa menemukannya. Mungkin sudah dipindahkan, atau memang tidak pernah ada."
+  },
+  "staff": {
+    "loginTitle": "Masuk staf",
+    "loginLead": "Khusus guru, guru BK yang ditunjuk, dan pengelola SafeSpeak.",
+    "email": "Email",
+    "password": "Kata sandi",
+    "signIn": "Masuk",
+    "signingIn": "Sedang masuk…",
+    "signOut": "Keluar",
+    "noSignup": "Akun dibuat oleh pengelola SafeSpeak. Tidak ada pendaftaran mandiri.",
+    "notConnected": "Login staf akan berfungsi setelah basis data terhubung.",
+    "loginErrors": {
+      "invalid": "Email atau kata sandi salah.",
+      "notStaff": "Akun ini tidak terdaftar sebagai staf. Hubungi pengelola SafeSpeak.",
+      "notConnected": "Login staf akan berfungsi setelah basis data terhubung.",
+      "error": "Terjadi kesalahan. Silakan coba lagi."
+    },
+    "inboxTitle": "Laporan",
+    "signedInAs": "Masuk sebagai {name} · {scope}",
+    "allSchools": "Semua sekolah",
+    "filterOpen": "Terbuka",
+    "filterAll": "Semua, termasuk yang ditutup",
+    "inboxEmpty": "Tidak ada laporan di sini.",
+    "loadError": "Laporan tidak bisa dimuat. Silakan muat ulang halaman.",
+    "urgent": "Mendesak",
+    "sentOn": "Dikirim {date}",
+    "reportTitle": "Laporan",
+    "backToInbox": "Semua laporan",
+    "urgentNote": "Laporan ini mungkin melibatkan bahaya (pelecehan, ancaman, senjata, atau melukai diri). Ikuti prosedur perlindungan siswa di sekolahmu.",
+    "factsTitle": "Detail",
+    "factSchool": "Sekolah",
+    "factType": "Jenis",
+    "factSent": "Dikirim",
+    "factSetting": "Di mana",
+    "factZone": "Area",
+    "factTime": "Waktu",
+    "factChannel": "Platform",
+    "factDuration": "Berapa lama",
+    "factScore": "Penilaian",
+    "statusTitle": "Status",
+    "statusHint": "Pelapor melihat status ini.",
+    "statusSave": "Simpan status",
+    "statusSaved": "Status tersimpan.",
+    "threadTitle": "Catatan dari pelapor",
+    "threadHint": "Pelapor anonim. Jangan menanyakan namanya; dia bisa bercerita lebih banyak hanya jika dia mau.",
+    "threadEmpty": "Pelapor tidak menulis catatan.",
+    "reporter": "Pelapor",
+    "actionErrors": {
+      "forbidden": "Kamu tidak punya akses ke laporan ini, atau sesi login sudah habis.",
+      "error": "Gagal. Silakan coba lagi."
+    }
+  }
+}

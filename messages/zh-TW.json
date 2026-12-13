@@ -1,0 +1,443 @@
+{
+  "_meta": {
+    "language": "繁體中文 (Traditional Chinese, Taiwan)",
+    "status": "MACHINE TRANSLATION. Not yet reviewed by a native speaker. See messages/TRANSLATION_REVIEW.md before launch."
+  },
+  "meta": {
+    "siteName": "SafeSpeak",
+    "description": "匿名校園安全通報。不用帳號、不用名字，就能通報不安全的地點與網路霸凌。"
+  },
+  "common": {
+    "skipToContent": "跳到主要內容",
+    "notEmergency": "SafeSpeak 不是緊急求助服務。",
+    "inDanger": "如果你現在有危險，在臺灣請撥 110（警察）或 119（救護車），在印尼請撥 112。",
+    "getHelpNow": "立即求助",
+    "copy": "複製",
+    "copyNumber": "複製號碼 {number}",
+    "copied": "已複製",
+    "copyFailed": "無法複製，請自行選取並複製。",
+    "call": "撥打 {number}",
+    "openLink": "開啟網站",
+    "opensNewTab": "（在新分頁開啟）",
+    "verifyNote": "電話號碼可能會變動，使用前請再次確認。",
+    "lastChecked": "最後確認日期：{date}",
+    "notChecked": "尚未確認",
+    "optional": "選填",
+    "back": "返回",
+    "backHome": "回到首頁",
+    "loading": "載入中",
+    "learnMore": "了解更多"
+  },
+  "nav": {
+    "label": "主選單",
+    "home": "首頁",
+    "report": "通報",
+    "status": "查詢進度",
+    "help": "立即求助",
+    "guide": "網路霸凌指南",
+    "map": "校園地圖",
+    "data": "相關數據",
+    "privacy": "隱私",
+    "menu": "選單",
+    "closeMenu": "關閉選單",
+    "language": "語言",
+    "theme": "主題",
+    "themeSystem": "跟隨裝置",
+    "themeLight": "淺色",
+    "themeDark": "深色"
+  },
+  "quickHide": {
+    "button": "快速隱藏",
+    "hint": "立即隱藏此頁面。也可以按 Esc 鍵。",
+    "coverTitle": "備忘錄",
+    "coverText": "目前沒有備忘錄。",
+    "return": "繼續"
+  },
+  "footer": {
+    "about": "{campus} 的匿名通報平台。",
+    "links": "更多資訊",
+    "privacy": "隱私與運作方式",
+    "data": "SafeSpeak 背後的數據"
+  },
+  "home": {
+    "lead": "SafeSpeak 讓學生不用帳號、不用名字，就能通報不安全的地點與網路霸凌。校方人員會看到其中的規律，並採取行動。",
+    "reportButton": "我要通報",
+    "helpButton": "我現在需要協助",
+    "whyBody": "大多數問題從未被通報。一項針對明古魯市 525 名大學生的研究發現，只有 4.7% 的受害者向校方通報。",
+    "privacyBody": "沒有帳號、沒有名字、沒有 IP 位址、沒有位置資訊，也沒有追蹤用的 Cookie。",
+    "privacyLink": "了解運作方式",
+    "illustrationAlt": "SafeSpeak 的吉祥物：一隻帶著急救包和盾牌徽章、縫補過的泰迪熊。",
+    "fact1Value": "0",
+    "fact1Label": "儲存的姓名、帳號或 IP 位址",
+    "fact2Value": "1 分鐘",
+    "fact2Label": "即可送出一則通報",
+    "fact3Value": "5+",
+    "fact3Label": "至少要有這麼多則通報，才會公開顯示任何數字",
+    "fact4Value": "3",
+    "fact4Label": "種語言：中文、Bahasa Indonesia、English",
+    "badge": "匿名 · 免帳號 · 免姓名",
+    "heroTitle": "說出讓你感到不安全的事。<hl>你的名字不會曝光。</hl>",
+    "howHeading": "安全發聲的管道<br></br><hl>讓學校能真正採取行動。</hl>",
+    "tabs": {
+      "label": "SafeSpeak 如何運作",
+      "example": "範例",
+      "report": {
+        "label": "通報",
+        "title": "告訴我們發生了什麼",
+        "body": "選擇校園中的地點或網路空間。大約一分鐘就能完成，而且你永遠不需要留下姓名。"
+      },
+      "code": {
+        "label": "代碼",
+        "title": "保存你的追蹤代碼",
+        "body": "你會拿到一組由四個英文單字和四個數字組成的代碼。這是查看通報的唯一鑰匙，請記下來。"
+      },
+      "patterns": {
+        "label": "趨勢",
+        "title": "讓問題的模式浮現",
+        "body": "教職員能看到問題在何時何地反覆發生，並加以改善，例如在昏暗的小路加裝照明。"
+      }
+    },
+    "factsHeading": "以<hl>你的隱私</hl>為核心打造。",
+    "types": {
+      "title": "通報讓你覺得不對勁的事。",
+      "body": "不安全的地點、網路霸凌、騷擾或其他任何事。每則通報只會送到你選擇的學校。",
+      "placeTag": "校園內",
+      "onlineTag": "網路上",
+      "harassmentTag": "立即顯示求助資訊",
+      "otherTag": "其他"
+    },
+    "nightAlt": "夜晚的校園小路，其中一盞路燈沒有亮。",
+    "patterns": {
+      "title": "看見模式，<hl>而不是個人。</hl>",
+      "body": "校園地圖只有在至少 {min} 則通報屬於同一區域、時段或平台時才會顯示，因此沒有人會被認出來。",
+      "link": "查看校園地圖"
+    },
+    "promise": {
+      "badge": "我們的承諾",
+      "title": "每個聲音都值得被<hl>安全地聽見。</hl>"
+    },
+    "faq": {
+      "title": "你可能想問的問題",
+      "q1": "會有人知道是我嗎？",
+      "q2": "誰可以看到我的通報？",
+      "q3": "如果我弄丟追蹤代碼怎麼辦？",
+      "a3extra": "你隨時都可以送出新的通報。",
+      "q4": "SafeSpeak 是緊急服務嗎？",
+      "q5": "為什麼地圖上有些區域是空的？",
+      "q6": "為什麼通報很重要？"
+    },
+    "closing": {
+      "title": "你勇敢發聲，<hl>學校看見問題的模式。</hl>",
+      "chips": [
+        "免帳號",
+        "免姓名",
+        "不記錄 IP 位址",
+        "沒有追蹤 Cookie",
+        "校園地圖",
+        "求助聯絡方式",
+        "中文 · Bahasa Indonesia · English"
+      ]
+    }
+  },
+  "help": {
+    "title": "立即求助",
+    "lead": "如果你有危險，請先撥打緊急電話。以下單位今天也能提供協助。",
+    "countries": "選擇國家",
+    "ID": "印尼",
+    "TW": "臺灣",
+    "emergency": "緊急電話",
+    "support": "協助與檢舉",
+    "campus": "你的學校",
+    "campusLead": "{campus} 的聯絡方式。",
+    "noContacts": "目前沒有聯絡方式。",
+    "afterTitle": "等你準備好的時候",
+    "afterBody": "你可以匿名通報所發生的事，讓學校看見問題的規律。",
+    "afterButton": "我要通報"
+  },
+  "report": {
+    "title": "我要通報",
+    "lead": "不用帳號，也不用名字。大約只要一分鐘。",
+    "type": {
+      "legend": "你想通報什麼？",
+      "place": "某個地點讓人感到不安全",
+      "placeHint": "校園裡讓人感到不安全的地方，例如昏暗、偏僻，或曾發生過事情的地方。",
+      "online": "網路霸凌",
+      "onlineHint": "在群組聊天、社群媒體、線上遊戲或課程平台上被傷害、威脅或排擠。",
+      "harassment": "騷擾",
+      "harassmentHint": "在校園或網路上遇到不想要的言語、碰觸、跟蹤或施壓。",
+      "other": "其他事情",
+      "otherHint": "其他讓校園感覺不安全的事。"
+    },
+    "zone": {
+      "label": "在校園的哪裡？",
+      "placeholder": "選擇地點",
+      "unknown": "校園內的其他地方"
+    },
+    "time": {
+      "legend": "大約是什麼時段？",
+      "morning": "上午（06:00 至 12:00）",
+      "afternoon": "下午（12:00 至 18:00）",
+      "evening": "晚上（18:00 至 23:00）",
+      "late_night": "深夜（23:00 至 06:00）"
+    },
+    "safety": {
+      "legend": "你覺得有多不安全？"
+    },
+    "seriousness": {
+      "legend": "這件事對你來說有多嚴重？"
+    },
+    "scale": {
+      "1": "有一點",
+      "2": "有些",
+      "3": "相當",
+      "4": "非常",
+      "5": "極度"
+    },
+    "channel": {
+      "legend": "發生在哪裡？",
+      "noNames": "請不要寫出對方的名字或帳號。我們只需要知道是哪一類平台。",
+      "group_chat": "群組聊天",
+      "social_media": "社群媒體",
+      "online_game": "線上遊戲",
+      "class_platform": "課程平台或班級群組",
+      "other": "其他網路空間"
+    },
+    "duration": {
+      "legend": "這種情況持續多久了？",
+      "once": "只發生過一次",
+      "days": "幾天",
+      "weeks": "幾週",
+      "months": "好幾個月",
+      "ongoing": "現在仍在發生"
+    },
+    "setting": {
+      "legend": "發生在哪裡？",
+      "campus": "校園內",
+      "online": "網路上",
+      "unsure": "不想說明"
+    },
+    "note": {
+      "label": "還有其他想讓我們知道的嗎？",
+      "labelRequired": "發生了什麼事？",
+      "counter": "{count} / {max} 字"
+    },
+    "submit": "送出通報",
+    "sending": "傳送中",
+    "errors": {
+      "summary": "請檢查以下項目：",
+      "required": "請選擇一個選項。",
+      "zone": "請選擇地點。",
+      "noteRequired": "請描述發生了什麼事。",
+      "noteTooLong": "請將內容縮短至 {max} 字以內。",
+      "generic": "發生錯誤，你的通報沒有送出。請再試一次。",
+      "tooMany": "此連線送出的通報過多，請一小時後再試。",
+      "challenge": "安全檢查尚未完成，請再試一次。",
+      "notConnected": "資料庫尚未連線，目前無法送出通報。"
+    },
+    "harassmentHelp": {
+      "title": "如果你現在不安全",
+      "body": "請撥打緊急電話。你今天也可以找人談談："
+    },
+    "done": {
+      "title": "謝謝你。我們已收到你的通報。",
+      "codeLabel": "你的查詢代碼",
+      "codeHint": "請抄下來或截圖保存。這是查詢通報進度的唯一方式，我們無法幫你找回。",
+      "copyCode": "複製代碼",
+      "checkStatus": "稍後再查詢進度",
+      "another": "再送出一則通報",
+      "next": "老師與輔導老師會在上課日查看通報。本服務並非 24 小時有人看守。你隨時可以在「查詢進度」頁面用代碼查看通報的處理狀態。"
+    },
+    "urgent": {
+      "title": "你不必獨自面對",
+      "body": "你寫的內容聽起來很嚴重。SafeSpeak 並非 24 小時有人看守，請現在就聯絡以下其中一個單位："
+    },
+    "school": {
+      "legend": "你想向哪一所學校通報？",
+      "hint": "你的通報只會送給這所學校指定的老師與輔導老師，以及 SafeSpeak 管理者。他們永遠不會看到你的名字。",
+      "countryID": "印尼雅加達",
+      "countryTW": "台灣高雄"
+    }
+  },
+  "status": {
+    "title": "查詢你的通報",
+    "lead": "輸入你送出通報時拿到的查詢代碼，查看處理進度。",
+    "label": "查詢代碼",
+    "hint": "例如：teal-river-swift-eagle-4827",
+    "submit": "查詢進度",
+    "checking": "查詢中",
+    "invalid": "這看起來不像查詢代碼。代碼由四個英文單字和四個數字組成，例如 teal-river-swift-eagle-4827。",
+    "notFound": "找不到這個代碼的通報。請檢查拼字後再試一次。",
+    "error": "發生錯誤，請再試一次。",
+    "tooMany": "嘗試次數過多，請一小時後再試。",
+    "resultTitle": "你的通報",
+    "statusLabel": "狀態",
+    "sentOn": "送出日期：{date}",
+    "received": "已收到",
+    "receivedHint": "你的通報已送達，正在等待閱讀。",
+    "reviewing": "審查中",
+    "reviewingHint": "校方人員正在查看你的通報。",
+    "action_taken": "已採取行動",
+    "action_takenHint": "校方人員已經做出處理。",
+    "closed": "已結案",
+    "closedHint": "這則通報已處理完畢。"
+  },
+  "guide": {
+    "title": "網路霸凌指南",
+    "lead": "網路霸凌是指有人透過群組聊天、社群媒體、線上遊戲或課程平台，傷害、威脅、羞辱或排擠他人，而且往往一再發生。",
+    "urgentTitle": "威脅、勒索或私密影像",
+    "urgentIntro": "如果有人威脅你、向你要錢或要求更多影像，或散布、威脅要散布你的私密影像：",
+    "urgentItems": [
+      "這不是你的錯，你也沒有惹上麻煩。",
+      "不要付錢，也不要再傳送任何東西。付錢通常只會換來更多要求。",
+      "保留證據，例如截圖，但不要把私密影像轉傳給任何人，即使是為了證明發生了什麼事。",
+      "立即求助：在臺灣請撥 110 或 113 保護專線；在印尼請撥 112 或 SAPA 129。"
+    ],
+    "urgentLink": "查看所有求助電話",
+    "youTitle": "如果這發生在你身上",
+    "youItems": [
+      "你沒有做錯任何事，不該受到這樣的對待。",
+      "不要回覆或反擊，這往往會讓情況更糟。",
+      "保留證據：截下顯示日期與時間的畫面，以及相關連結。存放在只有你能打開的地方。",
+      "使用應用程式的封鎖、靜音與檢舉功能。",
+      "檢查隱私設定：誰可以看到你的貼文、傳訊息給你，或把你加入群組。",
+      "告訴你信任的人：朋友、家人或學校的諮商人員。",
+      "在 SafeSpeak 上匿名通報，讓學校看見問題的規律。",
+      "適時離開應用程式休息一下。你的身心健康最重要。"
+    ],
+    "seeTitle": "如果你看到別人遭遇這種事",
+    "seeItems": [
+      "不要按讚、分享或轉傳，即使是為了抱怨也一樣。",
+      "私下傳訊息給對方：「我有看到，你還好嗎？」這比你想的更有幫助。",
+      "向平台檢舉該貼文或帳號。",
+      "如果對你來說是安全的，表達這樣做不對，但不要攻擊任何人。",
+      "陪對方一起去找諮商人員或他信任的人。",
+      "在 SafeSpeak 上通報這個情況。你不需要說出任何人的名字。"
+    ],
+    "reportButton": "通報網路霸凌"
+  },
+  "map": {
+    "title": "校園地圖",
+    "lead": "學生在何時何地感到不安全，以及網路霸凌發生在哪些平台。",
+    "privacyNote": "為了保護匿名性，只有在同一組別至少有 {min} 則通報時才會顯示數字。數量較少的組別會顯示「通報數量不足」。",
+    "heatTitle": "依區域與時段統計的不安全地點",
+    "heatCaption": "依區域與時段統計，感到不安全的地點通報數。",
+    "area": "區域",
+    "notEnough": "通報數量不足",
+    "notEnoughShort": "數量不足",
+    "legend": "顏色比例",
+    "fewer": "通報較少",
+    "more": "通報較多",
+    "channelTitle": "依平台類型統計的網路霸凌",
+    "channelCaption": "依平台類型統計的網路霸凌通報數。",
+    "count": "{count, plural, other {# 則通報}}",
+    "noData": "目前還沒有通報。",
+    "notConnected": "資料庫連線後，即時數據會顯示在這裡。",
+    "mapImageAlt": "校園地圖，標示表格中列出的區域。",
+    "rankingTitle": "最常被回報的區域",
+    "rankingLead": "學生最常回報感到不安全的校園區域。只會列出回報數量足夠的區域。",
+    "rankingPeak": "最多回報的時段：{time}",
+    "rankingEmpty": "目前還沒有回報數量足夠的區域。",
+    "rankingMore": "查看完整校園地圖",
+    "schoolPicker": "選擇學校"
+  },
+  "data": {
+    "title": "相關數據",
+    "lead": "SafeSpeak 存在的原因：來自印尼與臺灣的研究顯示，大多數讓人不安全的經驗從未被通報。",
+    "comparability": "這些研究的對象、定義與進行年份都不相同，因此無法直接在國家之間或研究之間互相比較。",
+    "who": "對象",
+    "where": "地點",
+    "when": "時間",
+    "sample": "樣本",
+    "source": "來源",
+    "notStated": "來源中未說明",
+    "ID": "印尼",
+    "TW": "臺灣",
+    "original": "英文原文",
+    "translationNote": "此翻譯尚未經母語人士審閱。"
+  },
+  "privacy": {
+    "title": "隱私與運作方式",
+    "lead": "用簡單的話說明 SafeSpeak 會保留什麼、絕不保留什麼，以及無法保證什麼。",
+    "storedTitle": "我們儲存的資料",
+    "storedItems": [
+      "通報類型、區域與時段、你的評分；若是網路霸凌，還包括平台類型與持續時間。",
+      "你填寫的說明（如果有）。內容會加密儲存，並在 {months} 個月後自動刪除。電子郵件、電話號碼與長串數字會在儲存前被移除。",
+      "查詢代碼經過雜湊處理後的版本，用來在之後比對。我們無法將它還原成代碼。",
+      "日期、你使用的語言，以及通報的處理狀態。"
+    ],
+    "notStoredTitle": "我們絕不儲存的資料",
+    "notStoredItems": [
+      "你的名字、學號或帳號。",
+      "你的 IP 位址、瀏覽器、裝置資訊或位置。",
+      "追蹤或廣告用的 Cookie。本網站沒有使用任何分析工具。"
+    ],
+    "rateTitle": "我們如何在不追蹤你的情況下防止垃圾訊息",
+    "rateBody": "為了防止自動化的垃圾訊息，你的瀏覽器會在送出前解一道小謎題；我們也會用無法回推的雜湊數字計算每個連線的通報數，並在一小時內刪除。",
+    "whoTitle": "誰可以看到通報",
+    "whoBody": "只有你的學校指定的老師與輔導老師，以及 SafeSpeak 管理者，能閱讀個別通報。學校人員只看得到自己學校的通報，而且每一項人員操作都會被記錄。大眾只能看到統計總數，而且只有在同一區域、時段或平台至少有 {min} 則通報時才會顯示。",
+    "limitsTitle": "SafeSpeak 做不到的事",
+    "limitsItems": [
+      "這不是緊急求助服務，通報並非 24 小時有人閱讀。",
+      "我們無法保證超出學校本身所能提供的保密程度。如果說明中包含可辨識你或他人的細節，校方人員可能會推斷出是誰，學校也可能依法必須採取行動。",
+      "如果你遺失查詢代碼，我們無法幫你找回。"
+    ],
+    "deviceTitle": "你的裝置",
+    "deviceBody": "瀏覽紀錄可能會顯示你造訪過本網站，建議使用無痕視窗。按下「快速隱藏」按鈕或 Esc 鍵，可以立即遮住畫面。",
+    "languageBody": "你選擇的語言只記錄在網址中（例如 /zh-TW），不會存在 Cookie 裡。"
+  },
+  "notFound": {
+    "title": "這個頁面走丟了",
+    "body": "連我們的小熊也找不到它。它可能已經搬家，或從來不存在。"
+  },
+  "staff": {
+    "loginTitle": "學校人員登入",
+    "loginLead": "僅限學校指定的老師、輔導老師與 SafeSpeak 管理者。",
+    "email": "電子郵件",
+    "password": "密碼",
+    "signIn": "登入",
+    "signingIn": "登入中…",
+    "signOut": "登出",
+    "noSignup": "帳號由 SafeSpeak 管理者建立，無法自行註冊。",
+    "notConnected": "資料庫連線後才能使用人員登入。",
+    "loginErrors": {
+      "invalid": "電子郵件或密碼錯誤。",
+      "notStaff": "這個帳號不在人員名單上，請聯絡 SafeSpeak 管理者。",
+      "notConnected": "資料庫連線後才能使用人員登入。",
+      "error": "發生錯誤，請再試一次。"
+    },
+    "inboxTitle": "通報",
+    "signedInAs": "已登入：{name} · {scope}",
+    "allSchools": "所有學校",
+    "filterOpen": "處理中",
+    "filterAll": "全部（含已結案）",
+    "inboxEmpty": "這裡沒有通報。",
+    "loadError": "無法載入通報，請重新整理頁面。",
+    "urgent": "緊急",
+    "sentOn": "送出於 {date}",
+    "reportTitle": "通報",
+    "backToInbox": "所有通報",
+    "urgentNote": "這則通報可能涉及危險（騷擾、威脅、武器或自傷）。請依照學校的學生保護程序處理。",
+    "factsTitle": "詳細資料",
+    "factSchool": "學校",
+    "factType": "類型",
+    "factSent": "送出時間",
+    "factSetting": "發生地點",
+    "factZone": "區域",
+    "factTime": "時段",
+    "factChannel": "平台",
+    "factDuration": "持續多久",
+    "factScore": "評分",
+    "statusTitle": "狀態",
+    "statusHint": "通報者看得到這個狀態。",
+    "statusSave": "儲存狀態",
+    "statusSaved": "狀態已儲存。",
+    "threadTitle": "通報者的備註",
+    "threadHint": "通報者是匿名的。請不要詢問對方的名字；要不要透露更多由對方決定。",
+    "threadEmpty": "通報者沒有留下備註。",
+    "reporter": "通報者",
+    "actionErrors": {
+      "forbidden": "你沒有這則通報的存取權限，或登入已過期。",
+      "error": "操作失敗，請再試一次。"
+    }
+  }
+}

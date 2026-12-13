@@ -1,26 +1,623 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Fonts are bundled from npm (Fontsource) and served from our own domain. */
+@import "@fontsource-variable/inter";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/*
+ * Design tokens. Light is the default; dark follows the system setting
+ * unless the person chose a theme (html[data-theme]).
+ * Contrast targets: body text >= 7:1, muted text >= 4.5:1, UI borders >= 3:1.
+ */
+:root {
+  color-scheme: light;
+  /* Warm cream and coral, after the Nomu reference (#FFF9F6, #FF7448, #F57327). */
+  --bg: #fff9f6;
+  --surface: #ffffff;
+  --surface-2: #f8ece5;
+  --text: #1f1410;
+  --muted: #5c4a42;
+  --border: #e9d9d0;
+  --border-strong: #8a7066;
+  /* brand: links, outlines and checked states (readable as text). */
+  --brand: #b13c12;
+  --brand-strong: #8c2e0c;
+  --brand-soft: #ffe7dc;
+  --on-brand: #ffffff;
+  /* pop: large coral fills such as the primary button, always with dark ink on top. */
+  --pop: #ff7448;
+  --pop-strong: #f57327;
+  --on-pop: #1f1410;
+  /* pop-text: coral for large headline words (>= 3:1 on the cream background). */
+  --pop-text: #e5531f;
+  /* Soft lavender used with peach in the background glows. */
+  --lavender: #e7e6ff;
+  --grid-line: rgb(31 20 16 / 0.045);
+  /* ink: the dark band and the dark button. */
+  --ink: #1f1410;
+  --on-ink: #fff9f6;
+  --accent: #f2b33d;
+  --accent-soft: #fdf0d6;
+  --on-accent: #1e1400;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --on-danger: #ffffff;
+  --focus: #1f1410;
+  --heat-1: #ffeee6;
+  --heat-2: #ffd3bf;
+  --heat-3: #ff9c76;
+  --heat-4: #b8461a;
+  --heat-5: #7f2a0c;
+  --heat-ink-light: #1f1410;
+  --heat-ink-dark: #ffffff;
+  --night: #2a1a14;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #17110e;
+    --surface: #221a16;
+    --surface-2: #2d231e;
+    --text: #fbf1eb;
+    --muted: #c8b3a9;
+    --border: #3e312a;
+    --border-strong: #9a847a;
+    --brand: #ff9a75;
+    --brand-strong: #ffb89c;
+    --brand-soft: #3a2017;
+    --on-brand: #1f1410;
+    --pop: #ff7448;
+    --pop-strong: #ff8a62;
+    --on-pop: #1f1410;
+    --pop-text: #ff8a62;
+    --lavender: #262046;
+    --grid-line: rgb(251 241 235 / 0.05);
+    --ink: #fbf1eb;
+    --on-ink: #17110e;
+    --accent: #f6c35c;
+    --accent-soft: #3a2e12;
+    --on-accent: #1e1400;
+    --danger: #ff8a7a;
+    --danger-soft: #3b1512;
+    --on-danger: #2a0400;
+    --focus: #ffc247;
+    --heat-1: #3a2219;
+    --heat-2: #5c2e1c;
+    --heat-3: #8f4123;
+    --heat-4: #e8794e;
+    --heat-5: #ffc3a8;
+    --heat-ink-light: #fbf1eb;
+    --heat-ink-dark: #1f1410;
+    --night: #0f0a08;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17110e;
+  --surface: #221a16;
+  --surface-2: #2d231e;
+  --text: #fbf1eb;
+  --muted: #c8b3a9;
+  --border: #3e312a;
+  --border-strong: #9a847a;
+  --brand: #ff9a75;
+  --brand-strong: #ffb89c;
+  --brand-soft: #3a2017;
+  --on-brand: #1f1410;
+  --pop: #ff7448;
+  --pop-strong: #ff8a62;
+  --on-pop: #1f1410;
+  --pop-text: #ff8a62;
+  --lavender: #262046;
+  --grid-line: rgb(251 241 235 / 0.05);
+  --ink: #fbf1eb;
+  --on-ink: #17110e;
+  --accent: #f6c35c;
+  --accent-soft: #3a2e12;
+  --on-accent: #1e1400;
+  --danger: #ff8a7a;
+  --danger-soft: #3b1512;
+  --on-danger: #2a0400;
+  --focus: #ffc247;
+  --heat-1: #3a2219;
+  --heat-2: #5c2e1c;
+  --heat-3: #8f4123;
+  --heat-4: #e8794e;
+  --heat-5: #ffc3a8;
+  --heat-ink-light: #fbf1eb;
+  --heat-ink-dark: #1f1410;
+  --night: #0f0a08;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-pop: var(--pop);
+  --color-pop-strong: var(--pop-strong);
+  --color-on-pop: var(--on-pop);
+  --color-pop-text: var(--pop-text);
+  --color-lavender: var(--lavender);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-on-danger: var(--on-danger);
+  --font-heading: "Inter Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-body: "Inter Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+@layer base {
+/* ---------- Base ---------- */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Keeps focused elements and #anchors clear of the sticky header (WCAG 2.4.11). */
+  scroll-padding-top: 8.5rem;
+}
+
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-top: 5rem;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-heading);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+:lang(zh-TW) h1,
+:lang(zh-TW) h2,
+:lang(zh-TW) h3 {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+:lang(zh-TW) body {
+  line-height: 1.75;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--brand);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+}
+
+@layer components {
+/* ---------- Components ---------- */
+
+.container-page {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.container-prose {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  min-width: 44px;
+  padding: 0.625rem 1.5rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 160ms ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--pop);
+  color: var(--on-pop);
+}
+.btn-primary:hover {
+  background: var(--pop-strong);
+}
+
+/* White pill with a soft shadow, the quiet partner of the primary button. */
+.btn-soft {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgb(31 20 16 / 0.06), 0 6px 18px -8px rgb(31 20 16 / 0.18);
+}
+.btn-soft:hover {
+  background: var(--surface-2);
+}
+
+/* Dark, high-contrast button for the second most important action. */
+.btn-ink {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.btn-ink:hover {
+  background: color-mix(in srgb, var(--ink) 85%, var(--pop));
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn-secondary:hover {
+  background: var(--surface-2);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn-accent:hover {
+  filter: brightness(0.95);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: transparent;
+}
+.btn-ghost:hover {
+  background: var(--surface-2);
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 0.375rem 0.875rem;
+  font-size: 1rem;
+}
+
+/* Filter links: the current one is marked with aria-current and a check, not colour alone. */
+.chip {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 0.25rem 1rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+.chip:hover {
+  border-color: var(--border-strong);
+}
+.chip[aria-current="page"] {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.chip[aria-current="page"]::before {
+  content: "✓ ";
+  white-space: pre;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+}
+
+/* A wide page container, for the landing page and the header and footer. */
+.container-wide {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Faint graph-paper grid that fades out towards the bottom. */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+/* Soft peach and lavender light behind a section. */
+.bg-glow {
+  background:
+    radial-gradient(40rem 26rem at 12% 40%, color-mix(in srgb, var(--pop) 22%, transparent), transparent 70%),
+    radial-gradient(44rem 30rem at 92% 70%, var(--lavender), transparent 70%);
+}
+
+/* A big rounded white frame around a picture or a demo, with a soft lift. */
+.frame {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2.5rem;
+  padding: 0.5rem;
+  box-shadow: 0 30px 60px -40px rgb(31 20 16 / 0.35);
+}
+.frame-inner {
+  border-radius: 2rem;
+  overflow: hidden;
+}
+
+/* Small rounded tag, for example "Anonymous" or "Example". */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.875rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.9375rem;
+  color: var(--muted);
+  box-shadow: 0 1px 2px rgb(31 20 16 / 0.05);
+}
+
+/* Cards that rise a little on hover; motion is switched off for reduced-motion users. */
+.card-lift {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  border-color: var(--pop);
+  box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--pop) 70%, transparent);
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 1.5rem;
+  }
+}
+
+.callout {
+  border-radius: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid;
+}
+.callout-info {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+.callout-warn {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.callout-danger {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+
+.field-label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.375rem;
+}
+
+.field-hint {
+  display: block;
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.field-error {
+  display: block;
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-top: 0.375rem;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.875rem;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+textarea.input {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+/* Radio and checkbox "cards": the whole label is a 48px+ touch target. */
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 1rem;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.choice:hover {
+  background: var(--surface-2);
+}
+
+.choice:has(input:checked) {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+  flex: none;
+  accent-color: var(--brand);
+}
+
+.choice input:focus-visible {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--brand);
+  color: var(--on-brand);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Heatmap: 5-step sequential scale. The number is always printed in the cell. */
+.heat-1 { background: var(--heat-1); color: var(--heat-ink-light); }
+.heat-2 { background: var(--heat-2); color: var(--heat-ink-light); }
+.heat-3 { background: var(--heat-3); color: var(--heat-ink-light); }
+.heat-4 { background: var(--heat-4); color: var(--heat-ink-dark); }
+.heat-5 { background: var(--heat-5); color: var(--heat-ink-dark); }
+
+.heat-hidden {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--surface),
+    var(--surface) 6px,
+    var(--surface-2) 6px,
+    var(--surface-2) 12px
+  );
+  color: var(--muted);
+}
+
+/* Prose for long-form pages (guide, privacy). */
+.prose-safe h2 {
+  font-size: 1.5rem;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+.prose-safe h3 {
+  font-size: 1.25rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+.prose-safe p,
+.prose-safe ul,
+.prose-safe ol {
+  margin-bottom: 1rem;
+}
+.prose-safe ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.prose-safe ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.prose-safe li {
+  margin-bottom: 0.5rem;
+}
 }

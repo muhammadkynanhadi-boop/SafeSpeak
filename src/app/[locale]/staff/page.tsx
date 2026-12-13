@@ -1,0 +1,131 @@
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { getSchool, schools } from "@/content/schools";
+import { getZones } from "@/lib/data";
+import { formatDate, pick, pickL10n } from "@/lib/localize";
+import { requireStaff } from "@/lib/staff-auth";
+import { getServerSupabase } from "@/lib/supabase-server";
+import { REPORT_COLUMNS, type ReportRow } from "@/lib/threads";
+import { AlertIcon } from "@/components/icons";
+import { SignOutButton } from "@/components/staff/SignOutButton";
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/staff">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "staff" });
+  return { title: t("inboxTitle") };
+}
+
+export default async function StaffInboxPage({ params, searchParams }: PageProps<"/[locale]/staff">) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const staff = await requireStaff(locale);
+  const t = await getTranslations("staff");
+  const tr = await getTranslations("report");
+  const ts = await getTranslations("status");
+  const sp = await searchParams;
+  const showAll = sp.show === "all";
+
+  // Staff are always limited to their own school; admins may filter.
+  const schoolFilter = staff.role === "admin" ? (typeof sp.school === "string" && getSchool(sp.school)?.id) || null : staff.schoolId;
+
+  const db = getServerSupabase();
+  let query = db!
+    .from("reports")
+    .select(REPORT_COLUMNS)
+    .order("last_message_at", { ascending: false, nullsFirst: false })
+    .order("created_at", { ascending: false })
+    .limit(200);
+  if (schoolFilter) query = query.eq("school_id", schoolFilter);
+  if (!showAll) query = query.neq("status", "closed");
+  const [{ data, error }, zones] = await Promise.all([query, getZones()]);
+  const reports = (data ?? []) as ReportRow[];
+  const zoneName = Object.fromEntries(zones.map((z) => [z.id, pick(z, "name", locale)]));
+  const schoolName = (id: string) => {
+    const s = getSchool(id);
+    return s ? pickL10n(s.name, locale) : id;
+  };
+  const filterHref = (next: { school?: string | null; show?: string | null }) => {
+    const query: Record<string, string> = {};
+    const school = next.school === undefined ? (staff.role === "admin" ? schoolFilter : null) : next.school;
+    const show = next.show === undefined ? (showAll ? "all" : null) : next.show;
+    if (school) query.school = school;
+    if (show) query.show = show;
+    return { pathname: "/staff" as const, query };
+  };
+
+  return (
+    <>
+      <div className="flex flex-wrap items-end justify-between gap-4 pt-10 pb-6 sm:pt-14">
+        <div>
+          <h1 className="text-4xl font-bold">{t("inboxTitle")}</h1>
+          <p className="mt-2 text-lg text-muted">
+            {t("signedInAs", {
+              name: staff.displayName,
+              scope: staff.schoolId ? schoolName(staff.schoolId) : t("allSchools"),
+            })}
+          </p>
+        </div>
+        <SignOutButton />
+      </div>
+
+      <div className="mb-6 flex flex-wrap gap-2">
+        {staff.role === "admin" && (
+          <>
+            <Link href={filterHref({ school: null })} aria-current={!schoolFilter ? "page" : undefined} className="chip">
+              {t("allSchools")}
+            </Link>
+            {schools.map((s) => (
+              <Link key={s.id} href={filterHref({ school: s.id })} aria-current={schoolFilter === s.id ? "page" : undefined} className="chip">
+                {pickL10n(s.name, locale)}
+              </Link>
+            ))}
+            <span className="mx-2 border-l border-border" aria-hidden="true" />
+          </>
+        )}
+        <Link href={filterHref({ show: null })} aria-current={!showAll ? "page" : undefined} className="chip">
+          {t("filterOpen")}
+        </Link>
+        <Link href={filterHref({ show: "all" })} aria-current={showAll ? "page" : undefined} className="chip">
+          {t("filterAll")}
+        </Link>
+      </div>
+
+      {error && <p className="callout callout-danger">{t("loadError")}</p>}
+      {!error && reports.length === 0 && <p className="text-muted">{t("inboxEmpty")}</p>}
+
+      <ul className="flex flex-col gap-3">
+        {reports.map((r) => {
+          return (
+            <li key={r.id}>
+              <Link
+                href={`/staff/reports/${r.id}`}
+                className="card flex flex-col gap-2 no-underline hover:border-brand sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div>
+                  <p className="flex flex-wrap items-center gap-2 text-lg font-bold text-text">
+                    {r.urgent && (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-danger-soft px-2 text-base text-danger">
+                        <AlertIcon size={18} />
+                        {t("urgent")}
+                      </span>
+                    )}
+                    {tr(`type.${r.type}`)}
+                    {r.zone_id && <span className="font-normal text-muted">· {zoneName[r.zone_id] ?? r.zone_id}</span>}
+                  </p>
+                  <p className="text-base text-muted">
+                    {staff.role === "admin" && `${schoolName(r.school_id)} · `}
+                    {t("sentOn", { date: formatDate(r.created_at, locale) })}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-md bg-surface-2 px-2 text-text">{ts(r.status)}</span>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
