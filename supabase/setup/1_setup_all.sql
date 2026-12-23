@@ -1,5 +1,6 @@
 -- SafeSpeak: run this whole file once in the Supabase SQL editor of a NEW project.
--- It is the same as supabase/migrations/20261208000000_reports.sql.
+-- It is the same as supabase/migrations/20261208000000_reports.sql followed by
+-- supabase/migrations/20261223000000_feedback.sql.
 
 -- SafeSpeak: reports, the reporter <-> school chat, staff accounts and the audit log.
 --
@@ -182,3 +183,24 @@ grant execute on function public.public_zone_slot_counts(text) to service_role;
 grant execute on function public.public_zone_counts(text) to service_role;
 grant execute on function public.public_channel_counts(text) to service_role;
 grant execute on function public.hit_rate_limit(text, text, integer) to service_role;
+
+-- ---------- Feedback (kritik dan saran) ----------
+-- Privacy: feedback is anonymous and never linked to a report. The text is redacted
+-- and encrypted by the server before it gets here, like report notes. Only the server
+-- (service_role) can read or write the table; admins read it on /staff/feedback.
+
+create table if not exists public.feedback (
+  id              bigint generated always as identity primary key,
+  created_at      timestamptz not null default now(),
+  source          text not null check (source in ('page', 'after_report')),
+  rating          smallint check (rating between 1 and 5),
+  language        text not null,
+  body_encrypted  text not null
+);
+
+create index if not exists feedback_created_idx on public.feedback (created_at desc);
+
+alter table public.feedback enable row level security;
+revoke all on public.feedback from anon, authenticated;
+grant select, insert, delete on public.feedback to service_role;
+grant usage, select on all sequences in schema public to service_role;

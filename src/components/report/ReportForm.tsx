@@ -9,6 +9,7 @@ import { pickL10n } from "@/lib/localize";
 import { reportSchema, toFieldErrors, type FieldErrors } from "@/lib/report-schema";
 import { submitReport, type SubmitResult } from "@/app/[locale]/report/actions";
 import { CopyButton } from "../CopyButton";
+import { FeedbackForm } from "../FeedbackForm";
 import { AlertIcon } from "../icons";
 import { RadioGroup, ScaleGroup } from "./fields";
 
@@ -69,6 +70,7 @@ function toPayload(draft: Draft, language: string) {
 export function ReportForm({ zones, urgentNumbers }: Props) {
   const t = useTranslations("report");
   const tc = useTranslations("common");
+  const tf = useTranslations("feedback");
   const locale = useLocale();
   const [step, setStep] = useState<"form" | "done">("form");
   const [draft, setDraft] = useState<Draft>({ note: "" });
@@ -175,6 +177,7 @@ export function ReportForm({ zones, urgentNumbers }: Props) {
           </div>
           <p className="mt-6 text-base text-muted">{t("done.next")}</p>
         </section>
+        <FeedbackForm source="after_report" title={tf("afterReportTitle")} lead={tf("afterReportLead")} />
       </div>
     );
   }

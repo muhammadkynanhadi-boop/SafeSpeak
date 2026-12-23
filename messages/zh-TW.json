@@ -57,7 +57,8 @@
     "about": "{campus} 的匿名通報平台。",
     "links": "更多資訊",
     "privacy": "隱私與運作方式",
-    "data": "SafeSpeak 背後的數據"
+    "data": "SafeSpeak 背後的數據",
+    "feedback": "意見與建議"
   },
   "home": {
     "lead": "SafeSpeak 讓學生不用帳號、不用名字，就能通報不安全的地點與網路霸凌。校方人員會看到其中的規律，並採取行動。",
@@ -281,6 +282,37 @@
     "closed": "已結案",
     "closedHint": "這則通報已處理完畢。"
   },
+  "feedback": {
+    "title": "意見與建議",
+    "lead": "告訴我們哪些地方做得好、哪些還不夠，以及 SafeSpeak 可以如何改進。",
+    "anonymous": "你的意見是匿名的。我們不會詢問你的姓名，也不會與任何通報連結。請不要用這個表單通報問題，請改用「通報」頁面。",
+    "formTitle": "送出你的意見",
+    "afterReportTitle": "送出通報的過程還順利嗎？",
+    "afterReportLead": "選填。你的意見是匿名的，不會與你剛送出的通報連結。",
+    "ratingLegend": "你使用 SafeSpeak 的體驗如何？",
+    "rating": {
+      "1": "非常差",
+      "2": "差",
+      "3": "普通",
+      "4": "好",
+      "5": "非常好"
+    },
+    "messageLabel": "你的意見與建議",
+    "messageHint": "哪裡不好用或讓你困惑？我們應該新增或修改什麼？",
+    "counter": "{count} / {max} 字",
+    "submit": "送出意見",
+    "sending": "傳送中…",
+    "thanksTitle": "謝謝你的意見！",
+    "thanksBody": "SafeSpeak 團隊會閱讀每一則訊息，並用來改善網站。",
+    "sendAnother": "再送出一則意見",
+    "errors": {
+      "empty": "請寫下你的意見或建議。",
+      "tooLong": "請在 {max} 字以內。",
+      "notConnected": "資料庫連線後即可送出意見。",
+      "tooMany": "訊息太多了，請一小時後再試。",
+      "generic": "發生錯誤，請再試一次。"
+    }
+  },
   "guide": {
     "title": "網路霸凌指南",
     "lead": "網路霸凌是指有人透過群組聊天、社群媒體、線上遊戲或課程平台，傷害、威脅、羞辱或排擠他人，而且往往一再發生。",
@@ -412,6 +444,11 @@
     "filterAll": "全部（含已結案）",
     "inboxEmpty": "這裡沒有通報。",
     "loadError": "無法載入通報，請重新整理頁面。",
+    "totalsTitle": "通報統計",
+    "totalReports": "通報總數",
+    "totalOpen": "尚未結案",
+    "totalUrgent": "緊急且尚未結案",
+    "totalsNote": "每份通報只計算一次。通報者為匿名，因此同一個人可能送出不只一份通報。",
     "urgent": "緊急",
     "sentOn": "送出於 {date}",
     "reportTitle": "通報",
@@ -438,6 +475,14 @@
     "actionErrors": {
       "forbidden": "你沒有這則通報的存取權限，或登入已過期。",
       "error": "操作失敗，請再試一次。"
-    }
+    },
+    "feedbackTitle": "意見與建議",
+    "feedbackCount": "{count, plural, other {# 則訊息}}",
+    "feedbackEmpty": "目前還沒有意見。",
+    "feedbackLoadError": "無法載入意見。如果這是新功能，請在 Supabase 執行 supabase/migrations/20261223000000_feedback.sql。",
+    "feedbackFromPage": "意見與建議頁面",
+    "feedbackFromReport": "送出通報後",
+    "feedbackRating": "評分 {rating}/5 · {word}",
+    "feedbackUnreadable": "無法解密這則訊息。"
   }
 }

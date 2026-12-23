@@ -23,6 +23,8 @@ export const site = {
   noteMaxLength: 500,
   /** Maximum length of one chat message. */
   messageMaxLength: 1000,
+  /** Maximum length of one feedback message (kritik dan saran). */
+  feedbackMaxLength: 1000,
 } as const;
 
 /** Schools that receive reports. Keep in step with the check constraints in supabase/migrations. */

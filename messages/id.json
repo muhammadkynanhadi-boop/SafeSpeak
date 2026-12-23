@@ -57,7 +57,8 @@
     "about": "Pelaporan anonim untuk {campus}.",
     "links": "Informasi lainnya",
     "privacy": "Privasi dan cara kerja",
-    "data": "Data di balik SafeSpeak"
+    "data": "Data di balik SafeSpeak",
+    "feedback": "Kritik dan saran"
   },
   "home": {
     "lead": "SafeSpeak memungkinkan mahasiswa melaporkan tempat yang tidak aman dan perundungan daring tanpa akun dan tanpa nama. Staf kampus melihat polanya dan menindaklanjutinya.",
@@ -281,6 +282,37 @@
     "closed": "Selesai",
     "closedHint": "Laporan ini sudah selesai."
   },
+  "feedback": {
+    "title": "Kritik dan saran",
+    "lead": "Ceritakan apa yang sudah baik, apa yang belum, dan bagaimana SafeSpeak bisa jadi lebih baik.",
+    "anonymous": "Kritik dan saranmu anonim. Kami tidak menanyakan namamu dan masukan ini tidak pernah dihubungkan dengan laporan. Jangan gunakan formulir ini untuk melaporkan masalah: gunakan halaman Lapor.",
+    "formTitle": "Kirim kritik dan saran",
+    "afterReportTitle": "Bagaimana pengalamanmu mengirim laporan?",
+    "afterReportLead": "Opsional. Kritik dan saranmu anonim dan tidak dihubungkan dengan laporan yang baru kamu kirim.",
+    "ratingLegend": "Bagaimana pengalamanmu menggunakan SafeSpeak?",
+    "rating": {
+      "1": "Sangat buruk",
+      "2": "Buruk",
+      "3": "Cukup",
+      "4": "Baik",
+      "5": "Sangat baik"
+    },
+    "messageLabel": "Kritik dan saranmu",
+    "messageHint": "Apa yang sulit atau membingungkan? Apa yang perlu kami tambah atau ubah?",
+    "counter": "{count} dari {max} karakter",
+    "submit": "Kirim kritik dan saran",
+    "sending": "Mengirim…",
+    "thanksTitle": "Terima kasih atas kritik dan saranmu!",
+    "thanksBody": "Tim SafeSpeak membaca setiap pesan dan menggunakannya untuk memperbaiki website.",
+    "sendAnother": "Kirim masukan lagi",
+    "errors": {
+      "empty": "Tuliskan kritik atau saranmu.",
+      "tooLong": "Maksimal {max} karakter.",
+      "notConnected": "Kritik dan saran bisa dikirim setelah database terhubung.",
+      "tooMany": "Terlalu banyak pesan. Coba lagi dalam satu jam.",
+      "generic": "Terjadi kesalahan. Silakan coba lagi."
+    }
+  },
   "guide": {
     "title": "Panduan perundungan daring",
     "lead": "Perundungan daring terjadi ketika seseorang memakai grup chat, media sosial, gim, atau platform kelas untuk menyakiti, mengancam, mempermalukan, atau mengucilkan orang lain, sering kali berulang-ulang.",
@@ -412,6 +444,11 @@
     "filterAll": "Semua, termasuk yang ditutup",
     "inboxEmpty": "Tidak ada laporan di sini.",
     "loadError": "Laporan tidak bisa dimuat. Silakan muat ulang halaman.",
+    "totalsTitle": "Jumlah laporan",
+    "totalReports": "Total laporan",
+    "totalOpen": "Masih terbuka",
+    "totalUrgent": "Mendesak dan masih terbuka",
+    "totalsNote": "Setiap laporan dihitung satu kali. Pelapor bersifat anonim, jadi satu orang bisa saja mengirim lebih dari satu laporan.",
     "urgent": "Mendesak",
     "sentOn": "Dikirim {date}",
     "reportTitle": "Laporan",
@@ -438,6 +475,14 @@
     "actionErrors": {
       "forbidden": "Kamu tidak punya akses ke laporan ini, atau sesi login sudah habis.",
       "error": "Gagal. Silakan coba lagi."
-    }
+    },
+    "feedbackTitle": "Kritik dan saran",
+    "feedbackCount": "{count, plural, other {# pesan}}",
+    "feedbackEmpty": "Belum ada kritik dan saran.",
+    "feedbackLoadError": "Kritik dan saran tidak bisa dimuat. Jika fitur ini baru, jalankan supabase/migrations/20261223000000_feedback.sql di Supabase.",
+    "feedbackFromPage": "Halaman kritik dan saran",
+    "feedbackFromReport": "Setelah mengirim laporan",
+    "feedbackRating": "Nilai {rating}/5 · {word}",
+    "feedbackUnreadable": "Pesan ini tidak bisa didekripsi."
   }
 }

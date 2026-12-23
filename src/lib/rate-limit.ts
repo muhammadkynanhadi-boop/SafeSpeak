@@ -11,6 +11,8 @@ export const limits = {
   badCode: 20,
   /** Chat messages from reporters. */
   message: 60,
+  /** Feedback (kritik dan saran) messages. */
+  feedback: 10,
 } as const;
 
 /**

@@ -57,7 +57,8 @@
     "about": "Anonymous reporting for {campus}.",
     "links": "More information",
     "privacy": "Privacy and how it works",
-    "data": "The data behind SafeSpeak"
+    "data": "The data behind SafeSpeak",
+    "feedback": "Feedback and suggestions"
   },
   "home": {
     "lead": "SafeSpeak lets students report unsafe places and online bullying without an account or a name. Campus staff see the patterns and act on them.",
@@ -281,6 +282,37 @@
     "closed": "Closed",
     "closedHint": "This report is finished."
   },
+  "feedback": {
+    "title": "Feedback and suggestions",
+    "lead": "Tell us what works, what does not, and how we can make SafeSpeak better.",
+    "anonymous": "Your feedback is anonymous. We do not ask for your name and it is never linked to a report. Please do not use this form to report a problem: use the Report page instead.",
+    "formTitle": "Send your feedback",
+    "afterReportTitle": "How was sending your report?",
+    "afterReportLead": "Optional. Your feedback is anonymous and is not linked to the report you just sent.",
+    "ratingLegend": "How was your experience with SafeSpeak?",
+    "rating": {
+      "1": "Very poor",
+      "2": "Poor",
+      "3": "Okay",
+      "4": "Good",
+      "5": "Very good"
+    },
+    "messageLabel": "Your feedback and suggestions",
+    "messageHint": "What was hard or confusing? What should we add or change?",
+    "counter": "{count} of {max} characters",
+    "submit": "Send feedback",
+    "sending": "Sending…",
+    "thanksTitle": "Thank you for your feedback!",
+    "thanksBody": "The SafeSpeak team reads every message and uses it to improve the website.",
+    "sendAnother": "Send more feedback",
+    "errors": {
+      "empty": "Please write your feedback or suggestion.",
+      "tooLong": "Please keep it under {max} characters.",
+      "notConnected": "Feedback will work once the database is connected.",
+      "tooMany": "Too many messages. Please try again in an hour.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
   "guide": {
     "title": "Online bullying guide",
     "lead": "Online bullying is when someone uses chats, social media, games or class platforms to hurt, threaten, shame or leave someone out, often again and again.",
@@ -412,6 +444,11 @@
     "filterAll": "All, including closed",
     "inboxEmpty": "No reports here.",
     "loadError": "The reports could not be loaded. Please reload the page.",
+    "totalsTitle": "Report totals",
+    "totalReports": "Total reports",
+    "totalOpen": "Still open",
+    "totalUrgent": "Urgent and still open",
+    "totalsNote": "Each report is counted once. Reporters are anonymous, so one person may have sent more than one report.",
     "urgent": "Urgent",
     "sentOn": "Sent {date}",
     "reportTitle": "Report",
@@ -438,6 +475,14 @@
     "actionErrors": {
       "forbidden": "You do not have access to this report, or your sign-in has expired.",
       "error": "That did not work. Please try again."
-    }
+    },
+    "feedbackTitle": "Feedback and suggestions",
+    "feedbackCount": "{count, plural, one {# message} other {# messages}}",
+    "feedbackEmpty": "No feedback yet.",
+    "feedbackLoadError": "The feedback could not be loaded. If this is new, run supabase/migrations/20261223000000_feedback.sql in Supabase.",
+    "feedbackFromPage": "Feedback page",
+    "feedbackFromReport": "After sending a report",
+    "feedbackRating": "Rating {rating}/5 · {word}",
+    "feedbackUnreadable": "This message could not be decrypted."
   }
 }

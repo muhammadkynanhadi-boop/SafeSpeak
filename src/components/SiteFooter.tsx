@@ -38,6 +38,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/feedback" className={link}>
+                {t("footer.feedback")}
+              </Link>
+            </li>
+            <li>
               <Link href="/privacy" className={link}>
                 {t("footer.privacy")}
               </Link>

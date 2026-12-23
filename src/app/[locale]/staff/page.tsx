@@ -38,7 +38,24 @@ export default async function StaffInboxPage({ params, searchParams }: PageProps
     .limit(200);
   if (schoolFilter) query = query.eq("school_id", schoolFilter);
   if (!showAll) query = query.neq("status", "closed");
-  const [{ data, error }, zones] = await Promise.all([query, getZones()]);
+
+  // Totals for the summary row: counted in the database, not limited to the 200 listed below.
+  const countReports = () => {
+    const q = db!.from("reports").select("id", { count: "exact", head: true });
+    return schoolFilter ? q.eq("school_id", schoolFilter) : q;
+  };
+  const [{ data, error }, zones, totalRes, openRes, urgentRes] = await Promise.all([
+    query,
+    getZones(),
+    countReports(),
+    countReports().neq("status", "closed"),
+    countReports().eq("urgent", true).neq("status", "closed"),
+  ]);
+  const totals = [
+    { label: t("totalReports"), value: totalRes.count },
+    { label: t("totalOpen"), value: openRes.count },
+    { label: t("totalUrgent"), value: urgentRes.count },
+  ];
   const reports = (data ?? []) as ReportRow[];
   const zoneName = Object.fromEntries(zones.map((z) => [z.id, pick(z, "name", locale)]));
   const schoolName = (id: string) => {
@@ -66,8 +83,30 @@ export default async function StaffInboxPage({ params, searchParams }: PageProps
             })}
           </p>
         </div>
-        <SignOutButton />
+        <div className="flex flex-wrap gap-2">
+          {staff.role === "admin" && (
+            <Link href="/staff/feedback" className="btn btn-secondary">
+              {t("feedbackTitle")}
+            </Link>
+          )}
+          <SignOutButton />
+        </div>
       </div>
+
+      <section aria-labelledby="totals-title" className="mb-8">
+        <h2 id="totals-title" className="sr-only">
+          {t("totalsTitle")}
+        </h2>
+        <dl className="grid gap-3 sm:grid-cols-3">
+          {totals.map((s) => (
+            <div key={s.label} className="card">
+              <dt className="text-base text-muted">{s.label}</dt>
+              <dd className="mt-1 text-4xl font-bold tabular-nums">{s.value ?? "–"}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-3 text-base text-muted">{t("totalsNote")}</p>
+      </section>
 
       <div className="mb-6 flex flex-wrap gap-2">
         {staff.role === "admin" && (
