@@ -42,11 +42,13 @@
   --danger-soft: #fdecea;
   --on-danger: #ffffff;
   --focus: #1f1410;
-  --heat-1: #ffeee6;
-  --heat-2: #ffd3bf;
-  --heat-3: #ff9c76;
-  --heat-4: #b8461a;
-  --heat-5: #7f2a0c;
+  /* Heatmap bands, same in every theme: putih 0, krem muda 1-5, krem tua 6-10,
+     coklat 11-20, coklat tua >20. */
+  --heat-1: #ffffff;
+  --heat-2: #fdf1dc;
+  --heat-3: #eed2a1;
+  --heat-4: #9c5f2c;
+  --heat-5: #5a2f17;
   --heat-ink-light: #1f1410;
   --heat-ink-dark: #ffffff;
   --night: #2a1a14;
@@ -81,13 +83,6 @@
     --danger-soft: #3b1512;
     --on-danger: #2a0400;
     --focus: #ffc247;
-    --heat-1: #3a2219;
-    --heat-2: #5c2e1c;
-    --heat-3: #8f4123;
-    --heat-4: #e8794e;
-    --heat-5: #ffc3a8;
-    --heat-ink-light: #fbf1eb;
-    --heat-ink-dark: #1f1410;
     --night: #0f0a08;
   }
 }
@@ -120,13 +115,6 @@
   --danger-soft: #3b1512;
   --on-danger: #2a0400;
   --focus: #ffc247;
-  --heat-1: #3a2219;
-  --heat-2: #5c2e1c;
-  --heat-3: #8f4123;
-  --heat-4: #e8794e;
-  --heat-5: #ffc3a8;
-  --heat-ink-light: #fbf1eb;
-  --heat-ink-dark: #1f1410;
   --night: #0f0a08;
 }
 

@@ -7,11 +7,23 @@ export function suppress(count: number, min: number): number | null {
   return count >= min ? count : null;
 }
 
-/** Maps a visible count to a 1..5 step of the sequential colour scale. */
-export function heatStep(count: number, max: number): 1 | 2 | 3 | 4 | 5 {
-  if (max <= 0) return 1;
-  const step = Math.ceil((count / max) * 5);
-  return Math.min(5, Math.max(1, step)) as 1 | 2 | 3 | 4 | 5;
+export type HeatStep = 1 | 2 | 3 | 4 | 5;
+
+/**
+ * Fixed colour bands for the heatmap: white 0, light cream 1-5, dark cream 6-10,
+ * brown 11-20, dark brown over 20. `label` is the range shown in the legend.
+ */
+export const heatBands: { step: HeatStep; upTo: number; label: string }[] = [
+  { step: 1, upTo: 0, label: "0" },
+  { step: 2, upTo: 5, label: "1–5" },
+  { step: 3, upTo: 10, label: "6–10" },
+  { step: 4, upTo: 20, label: "11–20" },
+  { step: 5, upTo: Infinity, label: ">20" },
+];
+
+/** Maps a visible count to its fixed colour band (see heatBands). */
+export function heatStep(count: number): HeatStep {
+  return heatBands.find((b) => count <= b.upTo)!.step;
 }
 
 export type HeatCell = { zoneId: string; slot: string; count: number | null };

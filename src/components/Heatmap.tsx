@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { timeSlots } from "@/config/site";
-import { heatStep, type HeatCell } from "@/lib/aggregate";
+import { heatBands, heatStep, type HeatCell } from "@/lib/aggregate";
 
 type Props = {
   zones: { id: string; name: string }[];
@@ -15,7 +15,6 @@ export function Heatmap({ zones, cells }: Props) {
   const t = useTranslations("map");
   const tr = useTranslations("report.time");
   const byKey = new Map(cells.map((c) => [`${c.zoneId}|${c.slot}`, c.count]));
-  const max = Math.max(0, ...cells.map((c) => c.count ?? 0));
 
   return (
     <figure>
@@ -53,7 +52,7 @@ export function Heatmap({ zones, cells }: Props) {
                     );
                   }
                   return (
-                    <td key={slot} className={`heat-${heatStep(count, max)} border-l border-border p-3 text-lg font-bold tabular-nums`}>
+                    <td key={slot} className={`heat-${heatStep(count)} border-l border-border p-3 text-lg font-bold tabular-nums`}>
                       {count}
                     </td>
                   );
@@ -65,13 +64,12 @@ export function Heatmap({ zones, cells }: Props) {
       </div>
       <figcaption className="mt-3 flex flex-wrap items-center gap-3 text-base text-muted">
         <span className="font-bold text-text">{t("legend")}:</span>
-        <span>{t("fewer")}</span>
-        <span className="flex" aria-hidden="true">
-          {[1, 2, 3, 4, 5].map((n) => (
-            <span key={n} className={`heat-${n} inline-block h-6 w-8 border border-border`} />
-          ))}
-        </span>
-        <span>{t("more")}</span>
+        {heatBands.map((b) => (
+          <span key={b.step} className="flex items-center gap-2">
+            <span className={`heat-${b.step} inline-block h-6 w-8 border border-border`} aria-hidden="true" />
+            <span className="tabular-nums">{b.label}</span>
+          </span>
+        ))}
         <span className="flex items-center gap-2">
           <span className="heat-hidden inline-block h-6 w-8 border border-border" aria-hidden="true" />
           {t("notEnough")}
