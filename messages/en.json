@@ -58,7 +58,10 @@
     "links": "More information",
     "privacy": "Privacy and how it works",
     "data": "The data behind SafeSpeak",
-    "feedback": "Feedback and suggestions"
+    "feedback": "Feedback and suggestions",
+    "contactTitle": "Contact the school",
+    "contactNote": "Email is not anonymous: the school will see your name and email address. To report without your name, use the Report form.",
+    "emailSchool": "Email {school}: {email}"
   },
   "home": {
     "lead": "SafeSpeak lets students report unsafe places and online bullying without an account or a name. Campus staff see the patterns and act on them.",
@@ -511,6 +514,11 @@
     "attachmentAlt": "Attachment {n} from the reporter",
     "downloadPdf": "Download PDF",
     "downloadPdfHint": "In the print window, choose “Save as PDF”.",
+    "gmail": "Send with Gmail",
+    "gmailLabel": "Send with Gmail to {email} (opens in a new tab)",
+    "gmailHint": "To {email}. Only a link to the report is sent, not the note or photos.",
+    "gmailSubject": "SafeSpeak report {id}",
+    "gmailBody": "Hello,\n\nA SafeSpeak report needs follow-up:\n{url}\n\nOpen the link and sign in as staff to read the details.\n\nRegards,\n{name}",
     "factId": "Report ID",
     "printConfidential": "Confidential. This is a report from an anonymous student. Store it securely and share it only with people who need it under your school's safeguarding procedure.",
     "printedBy": "Downloaded by {name} on {date}",

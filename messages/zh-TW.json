@@ -58,7 +58,10 @@
     "links": "更多資訊",
     "privacy": "隱私與運作方式",
     "data": "SafeSpeak 背後的數據",
-    "feedback": "意見與建議"
+    "feedback": "意見與建議",
+    "contactTitle": "聯絡學校",
+    "contactNote": "電子郵件並非匿名：學校會看到你的姓名與電子郵件地址。若要匿名通報，請使用通報表單。",
+    "emailSchool": "寄信給{school}：{email}"
   },
   "home": {
     "lead": "SafeSpeak 讓學生不用帳號、不用名字，就能通報不安全的地點與網路霸凌。校方人員會看到其中的規律，並採取行動。",
@@ -511,6 +514,11 @@
     "attachmentAlt": "通報者的附件 {n}",
     "downloadPdf": "下載 PDF",
     "downloadPdfHint": "請在列印視窗中選擇「另存為 PDF」。",
+    "gmail": "用 Gmail 寄送",
+    "gmailLabel": "用 Gmail 寄送給 {email}（在新分頁開啟）",
+    "gmailHint": "寄給 {email}。只會寄出通報連結，不含備註或照片。",
+    "gmailSubject": "SafeSpeak 通報 {id}",
+    "gmailBody": "您好：\n\n有一則 SafeSpeak 通報需要後續處理：\n{url}\n\n請開啟上方連結並以教職員身分登入查看詳細內容。\n\n{name} 敬上",
     "factId": "通報編號",
     "printConfidential": "機密文件。此為匿名學生的通報，請妥善保存，並僅依學校的學生安全保護程序分享給需要知道的人。",
     "printedBy": "由 {name} 於 {date} 下載",

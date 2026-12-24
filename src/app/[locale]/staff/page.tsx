@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getSchool, schools } from "@/content/schools";
+import { getSchool, schools, schoolTimeZone } from "@/content/schools";
 import { getZones } from "@/lib/data";
-import { formatDate, pick, pickL10n } from "@/lib/localize";
+import { formatDateTime, pick, pickL10n } from "@/lib/localize";
 import { requireStaff } from "@/lib/staff-auth";
 import { getServerSupabase } from "@/lib/supabase-server";
 import { REPORT_COLUMNS, type ReportRow } from "@/lib/threads";
@@ -137,7 +137,8 @@ export default async function StaffInboxPage({ params, searchParams }: PageProps
       <ul className="flex flex-col gap-3">
         {reports.map((r) => {
           // Names the report in the buttons' accessible names, e.g. "Dismiss report: Online · 24 Dec 2026".
-          const reportName = `${tr(`type.${r.type}`)} · ${formatDate(r.created_at, locale)}`;
+          const sentAt = formatDateTime(r.created_at, locale, schoolTimeZone(r.school_id));
+          const reportName = `${tr(`type.${r.type}`)} · ${sentAt}`;
           return (
             <li key={r.id} className="card flex flex-col gap-3 hover:border-brand sm:flex-row sm:items-center sm:justify-between">
               <Link href={`/staff/reports/${r.id}`} className="flex-1 no-underline">
@@ -153,7 +154,7 @@ export default async function StaffInboxPage({ params, searchParams }: PageProps
                 </p>
                 <p className="text-base text-muted">
                   {staff.role === "admin" && `${schoolName(r.school_id)} · `}
-                  {t("sentOn", { date: formatDate(r.created_at, locale) })}
+                  {t("sentOn", { date: sentAt })}
                 </p>
               </Link>
               <div className="flex flex-wrap items-center gap-2">

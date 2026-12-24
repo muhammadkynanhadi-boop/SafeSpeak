@@ -3,14 +3,15 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { z } from "zod";
 import { Link } from "@/i18n/navigation";
-import { getSchool } from "@/content/schools";
+import { site } from "@/config/site";
+import { getSchool, schoolTimeZone } from "@/content/schools";
 import { getZones } from "@/lib/data";
-import { pick, pickL10n } from "@/lib/localize";
+import { formatDateTime, pick, pickL10n } from "@/lib/localize";
 import { auditView, canSee, requireStaff } from "@/lib/staff-auth";
 import { getServerSupabase } from "@/lib/supabase-server";
 import { loadMessages, REPORT_COLUMNS, type ReportRow } from "@/lib/threads";
 import { listAttachments } from "@/lib/attachments";
-import { AlertIcon } from "@/components/icons";
+import { AlertIcon, MailIcon } from "@/components/icons";
 import { DeleteReportButton, StatusPicker } from "@/components/staff/ReportControls";
 import { PrintButton } from "@/components/staff/PrintReport";
 import { ReportLetter } from "@/components/staff/ReportLetter";
@@ -50,7 +51,8 @@ export default async function StaffReportPage({ params }: PageProps<"/[locale]/s
   const zone = zones.find((z) => z.id === report.zone_id);
   // Only the reporter's own note is shown; there is no chat any more.
   const notes = messages.filter((m) => m.sender === "reporter");
-  const time = (iso: string) => new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
+  // In the school's time zone, to the second (the server runs in UTC).
+  const time = (iso: string) => formatDateTime(iso, locale, schoolTimeZone(report.school_id));
 
   const facts: [string, string | null][] = [
     [t("factSchool"), schoolName],
@@ -63,6 +65,18 @@ export default async function StaffReportPage({ params }: PageProps<"/[locale]/s
     [t("factDuration"), report.duration ? tr(`duration.${report.duration}`) : null],
     [t("factScore"), report.score ? `${report.score} / 5 · ${tr(`scale.${report.score}`)}` : null],
   ];
+  // "Send with Gmail": opens Gmail's compose window to the school. Only a link to this report goes in
+  // the email, never the note or photos, because a school's general inbox may be read by many people.
+  const schoolEmail = school?.email;
+  const gmailHref = schoolEmail
+    ? `https://mail.google.com/mail/?${new URLSearchParams({
+        view: "cm",
+        fs: "1",
+        to: schoolEmail,
+        su: t("gmailSubject", { id: report.id }),
+        body: t("gmailBody", { url: `${site.url}/${locale}/staff/reports/${report.id}`, name: staff.displayName }),
+      })}`
+    : null;
   const attachmentUrls = attachmentNames.map((name) => `/api/staff/reports/${report.id}/attachments/${name}`);
   // Suggested file name for "Save as PDF", e.g. SafeSpeak-report-1a2b3c4d-2026-12-24.
   const pdfName = `SafeSpeak-report-${report.id.slice(0, 8)}-${report.created_at.slice(0, 10)}`;
@@ -100,6 +114,24 @@ export default async function StaffReportPage({ params }: PageProps<"/[locale]/s
           <h1 className="text-4xl font-bold">{t("reportTitle")}</h1>
           <div className="flex flex-wrap items-start gap-3">
             <PrintButton label={t("downloadPdf")} hint={t("downloadPdfHint")} />
+            {gmailHref && schoolEmail && (
+              <div className="flex flex-col items-start gap-1 sm:items-end">
+                <a
+                  href={gmailHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary"
+                  aria-label={t("gmailLabel", { email: schoolEmail })}
+                  aria-describedby="gmail-hint"
+                >
+                  <MailIcon />
+                  <span>{t("gmail")}</span>
+                </a>
+                <p id="gmail-hint" className="max-w-56 text-sm text-muted sm:text-right">
+                  {t("gmailHint", { email: schoolEmail })}
+                </p>
+              </div>
+            )}
             <DeleteReportButton reportId={report.id} label={t("deleteLabel", { report: `${tr(`type.${report.type}`)} · ${time(report.created_at)}` })} afterHref="/staff" />
           </div>
         </div>

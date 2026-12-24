@@ -58,7 +58,10 @@
     "links": "Informasi lainnya",
     "privacy": "Privasi dan cara kerja",
     "data": "Data di balik SafeSpeak",
-    "feedback": "Kritik dan saran"
+    "feedback": "Kritik dan saran",
+    "contactTitle": "Hubungi sekolah",
+    "contactNote": "Email tidak anonim: sekolah akan melihat nama dan alamat emailmu. Untuk melapor tanpa nama, pakai formulir Lapor.",
+    "emailSchool": "Kirim email ke {school}: {email}"
   },
   "home": {
     "lead": "SafeSpeak memungkinkan mahasiswa melaporkan tempat yang tidak aman dan perundungan daring tanpa akun dan tanpa nama. Staf kampus melihat polanya dan menindaklanjutinya.",
@@ -511,6 +514,11 @@
     "attachmentAlt": "Lampiran {n} dari pelapor",
     "downloadPdf": "Unduh PDF",
     "downloadPdfHint": "Di jendela cetak, pilih “Simpan sebagai PDF”.",
+    "gmail": "Kirim lewat Gmail",
+    "gmailLabel": "Kirim lewat Gmail ke {email} (terbuka di tab baru)",
+    "gmailHint": "Ke {email}. Hanya tautan laporan yang dikirim, bukan isi catatan atau foto.",
+    "gmailSubject": "Laporan SafeSpeak {id}",
+    "gmailBody": "Halo,\n\nAda laporan SafeSpeak yang perlu ditindaklanjuti:\n{url}\n\nBuka tautan di atas dan masuk sebagai staf untuk membaca detailnya.\n\nSalam,\n{name}",
     "factId": "ID laporan",
     "printConfidential": "Rahasia. Ini laporan dari siswa anonim. Simpan dengan aman dan bagikan hanya kepada pihak yang perlu tahu sesuai prosedur perlindungan siswa di sekolahmu.",
     "printedBy": "Diunduh oleh {name} pada {date}",

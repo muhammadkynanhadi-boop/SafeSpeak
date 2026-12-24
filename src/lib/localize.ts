@@ -15,3 +15,21 @@ export function pickL10n(value: { en: string; id: string; zh: string }, locale: 
 export function formatDate(iso: string, locale: string): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "Asia/Taipei" }).format(new Date(iso));
 }
+
+/**
+ * Date and time to the second, with the time zone, e.g. "24 Desember 2026 pukul 14.30.12 WIB".
+ * Pass the school's time zone (schoolTimeZone): the server itself runs in UTC.
+ */
+export function formatDateTime(iso: string, locale: string, timeZone: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+    timeZone,
+    timeZoneName: "short",
+  }).format(new Date(iso));
+}
