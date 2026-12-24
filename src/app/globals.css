@@ -609,3 +609,58 @@ textarea.input {
   margin-bottom: 0.5rem;
 }
 }
+
+/* ---------- Print / "Save as PDF" ----------
+ * Used by the staff report's "Download PDF" button. Always prints in the light palette
+ * (the triple :root beats the dark-theme selectors), on plain white paper.
+ */
+@media print {
+  :root:root:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f8ece5;
+    --text: #1f1410;
+    --muted: #5c4a42;
+    --border: #d9c6bb;
+    --border-strong: #8a7066;
+    --brand: #b13c12;
+    --brand-strong: #8c2e0c;
+    --brand-soft: #ffe7dc;
+    --danger: #b42318;
+    --danger-soft: #fdecea;
+  }
+
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #app {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+
+  .container-page {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .card,
+  .callout {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  h1,
+  h2 {
+    break-after: avoid;
+  }
+}

@@ -11,6 +11,7 @@ import { getServerSupabase } from "@/lib/supabase-server";
 import { loadMessages, REPORT_COLUMNS, type ReportRow } from "@/lib/threads";
 import { AlertIcon } from "@/components/icons";
 import { StatusPicker } from "@/components/staff/ReportControls";
+import { PrintButton, PrintStamp } from "@/components/staff/PrintReport";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/staff/reports/[id]">): Promise<Metadata> {
   const { locale } = await params;
@@ -57,15 +58,29 @@ export default async function StaffReportPage({ params }: PageProps<"/[locale]/s
     [t("factDuration"), report.duration ? tr(`duration.${report.duration}`) : null],
     [t("factScore"), report.score ? `${report.score} / 5 · ${tr(`scale.${report.score}`)}` : null],
   ];
+  // Suggested file name for "Save as PDF", e.g. SafeSpeak-report-1a2b3c4d-2026-12-24.
+  const pdfName = `SafeSpeak-report-${report.id.slice(0, 8)}-${report.created_at.slice(0, 10)}`;
 
   return (
     <>
-      <p className="pt-8">
+      <p className="pt-8 print:hidden">
         <Link href="/staff" className="inline-flex min-h-11 items-center font-bold">
           ← {t("backToInbox")}
         </Link>
       </p>
-      <h1 className="mt-2 text-4xl font-bold">{t("reportTitle")}</h1>
+      <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
+        <h1 className="text-4xl font-bold">{t("reportTitle")}</h1>
+        <PrintButton label={t("downloadPdf")} hint={t("downloadPdfHint")} />
+      </div>
+
+      {/* Only in the PDF / printout. */}
+      <div className="mt-3 hidden text-base print:block">
+        <p className="font-bold">{t("printConfidential")}</p>
+        <p className="mt-1 text-muted">
+          {t("factId")}: <span dir="ltr">{report.id}</span> ·{" "}
+          <PrintStamp template={t("printedBy", { name: staff.displayName, date: "{date}" })} fileName={pdfName} />
+        </p>
+      </div>
 
       {report.urgent && (
         <p className="callout callout-danger mt-6 flex gap-3 font-bold">
@@ -95,13 +110,16 @@ export default async function StaffReportPage({ params }: PageProps<"/[locale]/s
             <h2 id="status-title" className="text-xl font-bold">
               {t("statusTitle")}
             </h2>
-            <p className="mt-1 text-muted">{t("statusHint")}</p>
-            <StatusPicker reportId={report.id} current={report.status} labels={{
-              received: ts("received"),
-              reviewing: ts("reviewing"),
-              action_taken: ts("action_taken"),
-              closed: ts("closed"),
-            }} />
+            <p className="mt-1 text-muted print:hidden">{t("statusHint")}</p>
+            <p className="mt-2 hidden font-bold print:block">{ts(report.status)}</p>
+            <div className="print:hidden">
+              <StatusPicker reportId={report.id} current={report.status} labels={{
+                received: ts("received"),
+                reviewing: ts("reviewing"),
+                action_taken: ts("action_taken"),
+                closed: ts("closed"),
+              }} />
+            </div>
           </section>
         </aside>
 

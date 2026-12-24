@@ -13,7 +13,7 @@ export function SiteHeader() {
   const t = useTranslations();
 
   return (
-    <header className="sticky top-0 z-40 px-2 pt-2 sm:px-3 sm:pt-3">
+    <header className="sticky top-0 z-40 px-2 pt-2 sm:px-3 sm:pt-3 print:hidden">
       <div className="container-wide px-0">
         <div className="relative flex min-h-16 items-center gap-2 rounded-full border border-border bg-surface/95 py-2 pr-2 pl-4 shadow-[0_10px_30px_-18px_rgb(31_20_16/0.35)] backdrop-blur sm:pl-6">
           <Link href="/" className="mr-auto inline-flex min-h-11 flex-none items-center rounded-lg no-underline xl:mr-4">

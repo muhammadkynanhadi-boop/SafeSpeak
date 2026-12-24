@@ -471,6 +471,11 @@
     "threadTitle": "Catatan dari pelapor",
     "threadHint": "Pelapor anonim. Jangan menanyakan namanya; dia bisa bercerita lebih banyak hanya jika dia mau.",
     "threadEmpty": "Pelapor tidak menulis catatan.",
+    "downloadPdf": "Unduh PDF",
+    "downloadPdfHint": "Di jendela cetak, pilih “Simpan sebagai PDF”.",
+    "factId": "ID laporan",
+    "printConfidential": "Rahasia. Ini laporan dari siswa anonim. Simpan dengan aman dan bagikan hanya kepada pihak yang perlu tahu sesuai prosedur perlindungan siswa di sekolahmu.",
+    "printedBy": "Diunduh oleh {name} pada {date}",
     "reporter": "Pelapor",
     "actionErrors": {
       "forbidden": "Kamu tidak punya akses ke laporan ini, atau sesi login sudah habis.",

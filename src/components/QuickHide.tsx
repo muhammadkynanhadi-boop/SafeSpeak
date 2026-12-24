@@ -102,7 +102,7 @@ export function QuickHideButton({ floating = false }: { floating?: boolean }) {
   const t = useTranslations("quickHide");
   const hide = useContext(QuickHideContext);
   const className = floating
-    ? "btn btn-secondary btn-sm fixed right-4 bottom-4 z-50 shadow-lg sm:hidden"
+    ? "btn btn-secondary btn-sm fixed right-4 bottom-4 z-50 shadow-lg sm:hidden print:hidden"
     : "btn btn-secondary btn-sm hidden whitespace-nowrap sm:inline-flex";
   return (
     <button type="button" onClick={hide} className={className} title={t("hint")}>

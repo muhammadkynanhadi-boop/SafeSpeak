@@ -471,6 +471,11 @@
     "threadTitle": "通報者的備註",
     "threadHint": "通報者是匿名的。請不要詢問對方的名字；要不要透露更多由對方決定。",
     "threadEmpty": "通報者沒有留下備註。",
+    "downloadPdf": "下載 PDF",
+    "downloadPdfHint": "請在列印視窗中選擇「另存為 PDF」。",
+    "factId": "通報編號",
+    "printConfidential": "機密文件。此為匿名學生的通報，請妥善保存，並僅依學校的學生安全保護程序分享給需要知道的人。",
+    "printedBy": "由 {name} 於 {date} 下載",
     "reporter": "通報者",
     "actionErrors": {
       "forbidden": "你沒有這則通報的存取權限，或登入已過期。",

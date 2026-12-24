@@ -471,6 +471,11 @@
     "threadTitle": "Note from the reporter",
     "threadHint": "The reporter is anonymous. Do not ask for their name; they can share more only if they choose to.",
     "threadEmpty": "The reporter did not write a note.",
+    "downloadPdf": "Download PDF",
+    "downloadPdfHint": "In the print window, choose “Save as PDF”.",
+    "factId": "Report ID",
+    "printConfidential": "Confidential. This is a report from an anonymous student. Store it securely and share it only with people who need it under your school's safeguarding procedure.",
+    "printedBy": "Downloaded by {name} on {date}",
     "reporter": "Reporter",
     "actionErrors": {
       "forbidden": "You do not have access to this report, or your sign-in has expired.",

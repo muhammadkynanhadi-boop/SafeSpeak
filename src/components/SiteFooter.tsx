@@ -10,7 +10,7 @@ export function SiteFooter() {
   const t = useTranslations();
   const link = "inline-flex min-h-11 items-center text-on-pop underline decoration-1 underline-offset-4 hover:decoration-2";
   return (
-    <footer className="container-wide mt-20 pb-4 sm:pb-6">
+    <footer className="container-wide mt-20 pb-4 sm:pb-6 print:hidden">
       <div className="grid gap-10 rounded-[2.5rem] bg-pop px-6 py-10 text-on-pop sm:px-10 sm:py-14 lg:grid-cols-[1.3fr_1fr_auto]">
         <div>
           <div className="inline-flex rounded-2xl bg-surface p-2">
