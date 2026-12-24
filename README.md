@@ -65,6 +65,22 @@ select id, 'admin', null, 'SafeSpeak admin' from auth.users where email = 'admin
 Staff sign in at `/<language>/staff` (for example `/id/staff`). To remove someone, delete their row
 from `public.staff` (or the user itself).
 
+### Photo attachments
+
+Reporters can attach up to 3 photos (`site.attachmentMax`). No SQL is needed: the server creates a
+private Storage bucket, `report-attachments`, on the first upload.
+
+- The browser shrinks each photo, then the server decodes and re-encodes it as a plain JPEG with
+  `sharp`. That removes all metadata (GPS location, phone model, dates) and refuses anything that is
+  not an image. The JPEG is then encrypted with `SAFESPEAK_SECRET` before it is stored.
+- Staff see photos only through `/api/staff/reports/<id>/attachments/<name>`, which checks their
+  school like the report page. Thumbnails stay blurred until staff choose to show them.
+- Photos are deleted after `site.noteRetentionMonths`, by a Vercel Cron job (`vercel.json`) that
+  calls `/api/cron/attachments` every night. Set `CRON_SECRET` (any long random string) in the
+  Vercel project's environment variables so only Vercel can call it.
+- The form warns reporters not to upload private or nude photos. Schools should still agree what
+  staff do if one arrives (do not download or forward it; follow the safeguarding procedure).
+
 ### Who can see what
 
 - Reporters: only their own report and chat, using the follow-up code. The code is never stored in plain text.

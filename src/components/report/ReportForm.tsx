@@ -11,6 +11,7 @@ import { submitReport, type SubmitResult } from "@/app/[locale]/report/actions";
 import { CopyButton } from "../CopyButton";
 import { FeedbackForm } from "../FeedbackForm";
 import { AlertIcon } from "../icons";
+import { AttachmentPicker, type Photo } from "./AttachmentPicker";
 import { RadioGroup, ScaleGroup } from "./fields";
 
 type Props = {
@@ -31,7 +32,7 @@ type Draft = {
   note: string;
 };
 
-const fieldOrder: (keyof FieldErrors)[] = ["schoolId", "type", "setting", "zoneId", "channel", "timeSlot", "duration", "score", "note"];
+const fieldOrder: (keyof FieldErrors)[] = ["schoolId", "type", "setting", "zoneId", "channel", "timeSlot", "duration", "score", "note", "attachments"];
 const fieldId: Record<keyof FieldErrors, string> = {
   schoolId: "f-school",
   type: "f-type",
@@ -42,6 +43,7 @@ const fieldId: Record<keyof FieldErrors, string> = {
   duration: "f-duration",
   setting: "f-setting",
   note: "f-note",
+  attachments: "f-files",
 };
 
 /** Keeps only the fields that belong to the chosen report type. */
@@ -67,6 +69,11 @@ function toPayload(draft: Draft, language: string) {
   }
 }
 
+/** Which of the three comforting messages to show after sending ("1" to "3"). */
+function comfortKey(code: string) {
+  return String((code.charCodeAt(code.length - 1) % 3) + 1) as "1" | "2" | "3";
+}
+
 export function ReportForm({ zones, urgentNumbers }: Props) {
   const t = useTranslations("report");
   const tc = useTranslations("common");
@@ -78,6 +85,8 @@ export function ReportForm({ zones, urgentNumbers }: Props) {
   const [formError, setFormError] = useState<string>();
   const [result, setResult] = useState<SubmitResult>();
   const [pending, startTransition] = useTransition();
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [photosBusy, setPhotosBusy] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const [summaryTick, setSummaryTick] = useState(0);
@@ -109,8 +118,13 @@ export function ReportForm({ zones, urgentNumbers }: Props) {
     setErrors({});
     startTransition(async () => {
       let res: SubmitResult;
+      let files: FormData | undefined;
+      if (photos.length) {
+        files = new FormData();
+        photos.forEach((p, i) => files!.append("attachments", p.blob, `photo-${i + 1}.jpg`));
+      }
       try {
-        res = await submitReport(payload);
+        res = await submitReport(payload, files);
       } catch {
         res = { ok: false, error: "generic", urgent: false };
       }
@@ -128,6 +142,8 @@ export function ReportForm({ zones, urgentNumbers }: Props) {
   }
 
   function reset() {
+    photos.forEach((p) => URL.revokeObjectURL(p.url));
+    setPhotos([]);
     setDraft((d) => ({ note: "", schoolId: d.schoolId }));
     setErrors({});
     setResult(undefined);
@@ -138,7 +154,8 @@ export function ReportForm({ zones, urgentNumbers }: Props) {
   const errorText = (key: keyof FieldErrors) => {
     const code = errors[key];
     if (!code) return undefined;
-    return code === "noteTooLong" ? t("errors.noteTooLong", { max: site.noteMaxLength }) : t(`errors.${code}`);
+    if (code === "noteTooLong") return t("errors.noteTooLong", { max: site.noteMaxLength });
+    return t(`errors.${code}`);
   };
 
   const showUrgent = result && "urgent" in result && result.urgent;
@@ -177,6 +194,16 @@ export function ReportForm({ zones, urgentNumbers }: Props) {
           </div>
           <p className="mt-6 text-base text-muted">{t("done.next")}</p>
         </section>
+        <figure className="callout callout-info">
+          <figcaption className="font-bold">{t("done.comfortLabel")}</figcaption>
+          <blockquote className="mt-2 flex gap-3 font-heading text-xl leading-snug sm:text-2xl">
+            <span aria-hidden="true" className="text-4xl leading-none text-brand">
+              “
+            </span>
+            {/* One of three messages, picked from the code so it stays the same on re-render. */}
+            <p>{t(`done.comfort.${comfortKey(result.code)}`)}</p>
+          </blockquote>
+        </figure>
         <FeedbackForm source="after_report" title={tf("afterReportTitle")} lead={tf("afterReportLead")} />
       </div>
     );
@@ -393,8 +420,25 @@ export function ReportForm({ zones, urgentNumbers }: Props) {
       )}
 
       {draft.type && (
+        <AttachmentPicker
+          photos={photos}
+          onChange={(next) => {
+            setPhotos(next);
+            if (errors.attachments) setErrors((e) => ({ ...e, attachments: undefined }));
+          }}
+          onBusyChange={setPhotosBusy}
+          error={errorText("attachments")}
+        />
+      )}
+
+      {draft.type && (
         <div>
-          <button type="submit" className="btn btn-primary w-full text-lg sm:w-auto" disabled={pending} aria-disabled={pending}>
+          <button
+            type="submit"
+            className="btn btn-primary w-full text-lg sm:w-auto"
+            disabled={pending || photosBusy}
+            aria-disabled={pending || photosBusy}
+          >
             {pending ? t("sending") : t("submit")}
           </button>
           <p className="sr-only" aria-live="polite">

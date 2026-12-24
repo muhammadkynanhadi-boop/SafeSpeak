@@ -1,6 +1,7 @@
 "use server";
 
 import { OTHER_ZONE } from "@/config/site";
+import { prepareAttachments, saveAttachments } from "@/lib/attachments";
 import { getZones } from "@/lib/data";
 import { generateFollowUpCode } from "@/lib/follow-up-code";
 import { underLimit } from "@/lib/rate-limit";
@@ -19,7 +20,11 @@ export type SubmitResult =
 /** Postgres unique_violation: the follow-up code is already taken, so try another. */
 const UNIQUE_VIOLATION = "23505";
 
-export async function submitReport(input: unknown): Promise<SubmitResult> {
+/**
+ * @param input  the report fields (checked again here with the shared schema)
+ * @param files  optional FormData with up to site.attachmentMax photos under "attachments"
+ */
+export async function submitReport(input: unknown, files?: FormData): Promise<SubmitResult> {
   const parsed = reportSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, error: "validation", fieldErrors: toFieldErrors(parsed.error) };
@@ -40,6 +45,11 @@ export async function submitReport(input: unknown): Promise<SubmitResult> {
   const db = getServerSupabase();
   if (!db || !hasSecret()) return { ok: false, error: "notConnected", urgent };
   if (!(await underLimit("submit"))) return { ok: false, error: "tooMany", urgent };
+
+  // Photos are cleaned (metadata removed) before anything is stored.
+  const uploads = (files?.getAll("attachments") ?? []).filter((f): f is File => f instanceof File);
+  const prepared = await prepareAttachments(uploads);
+  if (!prepared.ok) return { ok: false, error: "validation", fieldErrors: { attachments: "attachments" } };
 
   const row = {
     school_id: report.schoolId,
@@ -67,14 +77,13 @@ export async function submitReport(input: unknown): Promise<SubmitResult> {
         console.error("submitReport insert failed", error.code);
         break;
       }
-      // The note is kept for the school's staff to read.
-      if (report.note) {
-        try {
-          await addMessage(db, data.id as string, "reporter", redact(report.note));
-        } catch (err) {
-          await db.from("reports").delete().eq("id", data.id);
-          throw err;
-        }
+      // The note and photos are kept for the school's staff. If either fails, nothing is kept.
+      try {
+        if (report.note) await addMessage(db, data.id as string, "reporter", redact(report.note));
+        if (prepared.photos.length) await saveAttachments(db, data.id as string, prepared.photos);
+      } catch (err) {
+        await db.from("reports").delete().eq("id", data.id);
+        throw err;
       }
       return { ok: true, code, urgent, schoolId: report.schoolId };
     }

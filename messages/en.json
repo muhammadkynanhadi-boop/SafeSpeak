@@ -222,6 +222,17 @@
       "labelRequired": "What happened?",
       "counter": "{count} of {max} characters"
     },
+    "files": {
+      "label": "Attach photos",
+      "hint": "Screenshots or photos, up to {max}. Location and device details are removed from every photo automatically.",
+      "warningTitle": "Do not upload private or nude photos, including photos of yourself.",
+      "warningBody": "Describe it in the note instead. Before uploading, consider cropping out names, faces or numbers that could identify you.",
+      "add": "Add photo",
+      "processing": "Preparing photos…",
+      "count": "{count} of {max} photos",
+      "photo": "Photo {n}",
+      "remove": "Remove photo {n}"
+    },
     "submit": "Send report",
     "sending": "Sending",
     "errors": {
@@ -233,7 +244,11 @@
       "generic": "Something went wrong and your report was not sent. Please try again.",
       "tooMany": "Too many reports were sent from this connection. Please try again in an hour.",
       "challenge": "The safety check did not finish. Please try again.",
-      "notConnected": "Reports cannot be sent yet because the database is not connected."
+      "notConnected": "Reports cannot be sent yet because the database is not connected.",
+      "tooManyFiles": "You can attach up to {max} photos.",
+      "fileUnsupported": "This file could not be read as an image. Use a screenshot or a JPG/PNG photo.",
+      "fileTooBig": "This photo is too large. Try cropping it or taking a screenshot.",
+      "attachments": "The photos could not be processed. Remove them and try again."
     },
     "harassmentHelp": {
       "title": "If you are not safe right now",
@@ -246,7 +261,13 @@
       "copyCode": "Copy code",
       "checkStatus": "Check the status later",
       "another": "Send another report",
-      "next": "Teachers and counsellors look at reports on school days. This is not watched around the clock. You can check your report's status any time with your code, on the Check status page."
+      "next": "Teachers and counsellors look at reports on school days. This is not watched around the clock. You can check your report's status any time with your code, on the Check status page.",
+      "comfortLabel": "A message for you",
+      "comfort": {
+        "1": "Whatever happened, it is not your fault. Speaking up takes courage, and you are not alone.",
+        "2": "Your feelings are valid. Take it one step at a time; you deserve to feel safe and to be heard.",
+        "3": "You did something brave today. Be gentle with yourself. You matter."
+      }
     },
     "urgent": {
       "title": "You do not have to handle this alone",
@@ -394,6 +415,7 @@
     "storedItems": [
       "The type of report, the area and time of day, your rating, and for online bullying the type of platform and how long it has lasted.",
       "Your note, if you write one. It is encrypted and deleted automatically after {months} months. Emails, phone numbers and long numbers are removed before it is saved.",
+      "Photos you attach, if any. Location, device details and other hidden data are removed from them; they are encrypted and deleted automatically after {months} months.",
       "A scrambled version of your follow-up code, so we can match it later. We cannot turn it back into the code.",
       "The date, the language you used, and the report status."
     ],
@@ -471,6 +493,12 @@
     "threadTitle": "Note from the reporter",
     "threadHint": "The reporter is anonymous. Do not ask for their name; they can share more only if they choose to.",
     "threadEmpty": "The reporter did not write a note.",
+    "attachmentsTitle": "Attachments from the reporter",
+    "attachmentsHint": "Photos are blurred until you choose to view them. Location and device details have been removed.",
+    "attachmentsShow": "Show photos",
+    "attachmentsHide": "Blur again",
+    "attachmentOpen": "Open attachment {n} in a new tab",
+    "attachmentAlt": "Attachment {n} from the reporter",
     "downloadPdf": "Download PDF",
     "downloadPdfHint": "In the print window, choose “Save as PDF”.",
     "factId": "Report ID",

@@ -222,6 +222,17 @@
       "labelRequired": "Apa yang terjadi?",
       "counter": "{count} dari {max} karakter"
     },
+    "files": {
+      "label": "Lampiran foto",
+      "hint": "Tangkapan layar atau foto, maksimal {max}. Lokasi dan info perangkat dihapus otomatis dari setiap foto.",
+      "warningTitle": "Jangan unggah foto pribadi atau telanjang, termasuk fotomu sendiri.",
+      "warningBody": "Ceritakan saja di catatan. Sebelum mengunggah, sebaiknya potong nama, wajah, atau nomor yang bisa mengenali dirimu.",
+      "add": "Tambah foto",
+      "processing": "Menyiapkan foto…",
+      "count": "{count} dari {max} foto",
+      "photo": "Foto {n}",
+      "remove": "Hapus foto {n}"
+    },
     "submit": "Kirim laporan",
     "sending": "Mengirim",
     "errors": {
@@ -233,7 +244,11 @@
       "generic": "Terjadi kesalahan dan laporanmu belum terkirim. Silakan coba lagi.",
       "tooMany": "Terlalu banyak laporan dari koneksi ini. Silakan coba lagi dalam satu jam.",
       "challenge": "Pemeriksaan keamanan belum selesai. Silakan coba lagi.",
-      "notConnected": "Laporan belum bisa dikirim karena basis data belum terhubung."
+      "notConnected": "Laporan belum bisa dikirim karena basis data belum terhubung.",
+      "tooManyFiles": "Maksimal {max} foto.",
+      "fileUnsupported": "File ini tidak bisa dibaca sebagai gambar. Pakai tangkapan layar atau foto JPG/PNG.",
+      "fileTooBig": "Foto ini terlalu besar. Coba potong dulu atau ambil tangkapan layar.",
+      "attachments": "Foto tidak bisa diproses. Hapus fotonya lalu coba lagi."
     },
     "harassmentHelp": {
       "title": "Jika kamu tidak aman saat ini",
@@ -246,7 +261,13 @@
       "copyCode": "Salin kode",
       "checkStatus": "Cek status nanti",
       "another": "Kirim laporan lain",
-      "next": "Guru dan guru BK memeriksa laporan pada hari sekolah. Layanan ini tidak dipantau sepanjang waktu. Kamu bisa cek status laporanmu kapan saja dengan kodemu, di halaman Cek status."
+      "next": "Guru dan guru BK memeriksa laporan pada hari sekolah. Layanan ini tidak dipantau sepanjang waktu. Kamu bisa cek status laporanmu kapan saja dengan kodemu, di halaman Cek status.",
+      "comfortLabel": "Pesan untukmu",
+      "comfort": {
+        "1": "Apa pun yang terjadi, itu bukan salahmu. Bersuara butuh keberanian, dan kamu tidak sendirian.",
+        "2": "Perasaanmu itu valid. Pelan-pelan saja; kamu berhak merasa aman dan didengar.",
+        "3": "Kamu sudah melakukan hal yang berani hari ini. Bersikap lembutlah pada dirimu sendiri. Kamu berharga."
+      }
     },
     "urgent": {
       "title": "Kamu tidak harus menghadapinya sendirian",
@@ -394,6 +415,7 @@
     "storedItems": [
       "Jenis laporan, area dan waktu, penilaianmu, serta untuk perundungan daring: jenis platform dan berapa lama sudah terjadi.",
       "Catatanmu, jika kamu menulisnya. Catatan dienkripsi dan dihapus otomatis setelah {months} bulan. Email, nomor telepon, dan angka panjang dihapus sebelum disimpan.",
+      "Foto yang kamu lampirkan, jika ada. Lokasi, info perangkat, dan data tersembunyi lainnya dihapus dari foto, lalu foto dienkripsi dan dihapus otomatis setelah {months} bulan.",
       "Versi acak dari kode tindak lanjutmu, agar kami bisa mencocokkannya nanti. Kami tidak bisa mengubahnya kembali menjadi kode.",
       "Tanggal, bahasa yang kamu pakai, dan status laporan."
     ],
@@ -471,6 +493,12 @@
     "threadTitle": "Catatan dari pelapor",
     "threadHint": "Pelapor anonim. Jangan menanyakan namanya; dia bisa bercerita lebih banyak hanya jika dia mau.",
     "threadEmpty": "Pelapor tidak menulis catatan.",
+    "attachmentsTitle": "Lampiran dari pelapor",
+    "attachmentsHint": "Foto disamarkan sampai kamu memilih untuk melihatnya. Info lokasi dan perangkat sudah dihapus.",
+    "attachmentsShow": "Tampilkan foto",
+    "attachmentsHide": "Samarkan lagi",
+    "attachmentOpen": "Buka lampiran {n} di tab baru",
+    "attachmentAlt": "Lampiran {n} dari pelapor",
     "downloadPdf": "Unduh PDF",
     "downloadPdfHint": "Di jendela cetak, pilih “Simpan sebagai PDF”.",
     "factId": "ID laporan",

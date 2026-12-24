@@ -52,7 +52,9 @@ export const reportSchema = z.discriminatedUnion("type", [
 export type ReportInput = z.infer<typeof reportSchema>;
 
 /** Field names the form shows errors for, mapped to translation keys under report.errors. */
-export type FieldErrors = Partial<Record<"schoolId" | "type" | "zoneId" | "timeSlot" | "score" | "channel" | "duration" | "setting" | "note", string>>;
+export type FieldErrors = Partial<
+  Record<"schoolId" | "type" | "zoneId" | "timeSlot" | "score" | "channel" | "duration" | "setting" | "note" | "attachments", string>
+>;
 
 export function toFieldErrors(error: z.ZodError): FieldErrors {
   const out: FieldErrors = {};

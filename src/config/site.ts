@@ -25,6 +25,12 @@ export const site = {
   messageMaxLength: 1000,
   /** Maximum length of one feedback message (kritik dan saran). */
   feedbackMaxLength: 1000,
+  /** Photos a reporter can attach to one report. They are deleted after noteRetentionMonths too. */
+  attachmentMax: 3,
+  /** Longest side of an attached photo, in pixels, after it is shrunk. */
+  attachmentMaxPixels: 2048,
+  /** Largest photo the server accepts, in bytes, after the browser has shrunk it. */
+  attachmentMaxBytes: 1_200_000,
 } as const;
 
 /** Schools that receive reports. Keep in step with the check constraints in supabase/migrations. */
