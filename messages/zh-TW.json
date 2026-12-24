@@ -61,7 +61,9 @@
     "feedback": "意見與建議",
     "contactTitle": "聯絡學校",
     "contactNote": "電子郵件並非匿名：學校會看到你的姓名與電子郵件地址。若要匿名通報，請使用通報表單。",
-    "emailSchool": "寄信給{school}：{email}"
+    "emailSchool": "寄信給{school}：{email}",
+    "followTitle": "追蹤我們",
+    "instagram": "SafeSpeak 的 Instagram：@{handle}"
   },
   "home": {
     "lead": "SafeSpeak 讓學生不用帳號、不用名字，就能通報不安全的地點與網路霸凌。校方人員會看到其中的規律，並採取行動。",

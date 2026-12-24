@@ -61,7 +61,9 @@
     "feedback": "Kritik dan saran",
     "contactTitle": "Hubungi sekolah",
     "contactNote": "Email tidak anonim: sekolah akan melihat nama dan alamat emailmu. Untuk melapor tanpa nama, pakai formulir Lapor.",
-    "emailSchool": "Kirim email ke {school}: {email}"
+    "emailSchool": "Kirim email ke {school}: {email}",
+    "followTitle": "Ikuti kami",
+    "instagram": "Instagram SafeSpeak @{handle}"
   },
   "home": {
     "lead": "SafeSpeak memungkinkan mahasiswa melaporkan tempat yang tidak aman dan perundungan daring tanpa akun dan tanpa nama. Staf kampus melihat polanya dan menindaklanjutinya.",

@@ -5,7 +5,7 @@ import { site } from "@/config/site";
 import { schools } from "@/content/schools";
 import { pickL10n } from "@/lib/localize";
 import logo from "../../public/brand/logo.png";
-import { MailIcon } from "./icons";
+import { InstagramIcon, MailIcon } from "./icons";
 import { ThemeSelect } from "./ThemeSelect";
 
 /** A big rounded coral panel. Links use the dark ink colour so they stay readable on coral. */
@@ -48,6 +48,22 @@ export function SiteFooter() {
               })}
             </ul>
             <p className="mt-3 max-w-md text-base">{t("footer.contactNote")}</p>
+          </section>
+
+          <section aria-labelledby="footer-follow" className="mt-8">
+            <h2 id="footer-follow" className="text-xl font-bold">
+              {t("footer.followTitle")}
+            </h2>
+            <a
+              href={site.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${link} mt-1 gap-2 font-bold`}
+              aria-label={`${t("footer.instagram", { handle: site.instagram.handle })} ${t("common.opensNewTab")}`}
+            >
+              <InstagramIcon className="flex-none" />
+              <span dir="ltr">@{site.instagram.handle}</span>
+            </a>
           </section>
         </div>
         <nav aria-label={t("footer.links")}>

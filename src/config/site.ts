@@ -25,6 +25,8 @@ export const site = {
   messageMaxLength: 1000,
   /** Maximum length of one feedback message (kritik dan saran). */
   feedbackMaxLength: 1000,
+  /** SafeSpeak's Instagram account, linked in the footer. */
+  instagram: { handle: "safespeak_", url: "https://www.instagram.com/safespeak_/" },
   /** Photos a reporter can attach to one report. They are deleted after noteRetentionMonths too. */
   attachmentMax: 3,
   /** Longest side of an attached photo, in pixels, after it is shrunk. */

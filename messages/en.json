@@ -61,7 +61,9 @@
     "feedback": "Feedback and suggestions",
     "contactTitle": "Contact the school",
     "contactNote": "Email is not anonymous: the school will see your name and email address. To report without your name, use the Report form.",
-    "emailSchool": "Email {school}: {email}"
+    "emailSchool": "Email {school}: {email}",
+    "followTitle": "Follow us",
+    "instagram": "SafeSpeak on Instagram, @{handle}"
   },
   "home": {
     "lead": "SafeSpeak lets students report unsafe places and online bullying without an account or a name. Campus staff see the patterns and act on them.",
