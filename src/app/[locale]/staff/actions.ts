@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { statuses, type Status } from "@/config/site";
 import { redirect } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { deleteAttachments } from "@/lib/attachments";
 import { audit, authConfigured, canSee, createAuthClient, getStaff } from "@/lib/staff-auth";
 import { getServerSupabase } from "@/lib/supabase-server";
 
@@ -86,6 +87,29 @@ export async function setReportStatus(reportId: string, status: string): Promise
     return { ok: true };
   } catch (err) {
     console.error("setReportStatus failed", err instanceof Error ? err.message : "unknown");
+    return { ok: false, error: "error" };
+  }
+}
+
+/**
+ * Deletes a report for good: its photos, notes and the report itself. The reporter's
+ * follow-up code stops working. Any staff member of the report's school may do this.
+ *
+ * The audit entry is written first (if it cannot be written, nothing is deleted). The log has
+ * no "delete" action, so it is recorded as set_status "deleted"; once the report is gone its
+ * report_id becomes null, so the id and school are kept in the detail text.
+ */
+export async function deleteReport(reportId: string): Promise<StaffActionResult> {
+  try {
+    const ctx = await authorise(reportId);
+    if (!ctx) return { ok: false, error: "forbidden" };
+    await audit(ctx.staff, "set_status", reportId, `deleted report ${reportId} (${ctx.report.school_id})`);
+    await deleteAttachments(ctx.db, [reportId]);
+    const { error } = await ctx.db.from("reports").delete().eq("id", reportId); // notes go with it (on delete cascade)
+    if (error) throw new Error(error.code);
+    return { ok: true };
+  } catch (err) {
+    console.error("deleteReport failed", err instanceof Error ? err.message : "unknown");
     return { ok: false, error: "error" };
   }
 }

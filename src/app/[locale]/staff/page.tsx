@@ -9,6 +9,7 @@ import { getServerSupabase } from "@/lib/supabase-server";
 import { REPORT_COLUMNS, type ReportRow } from "@/lib/threads";
 import { AlertIcon } from "@/components/icons";
 import { SignOutButton } from "@/components/staff/SignOutButton";
+import { DeleteReportButton, DismissButton } from "@/components/staff/ReportControls";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/staff">): Promise<Metadata> {
   const { locale } = await params;
@@ -135,32 +136,31 @@ export default async function StaffInboxPage({ params, searchParams }: PageProps
 
       <ul className="flex flex-col gap-3">
         {reports.map((r) => {
+          // Names the report in the buttons' accessible names, e.g. "Dismiss report: Online · 24 Dec 2026".
+          const reportName = `${tr(`type.${r.type}`)} · ${formatDate(r.created_at, locale)}`;
           return (
-            <li key={r.id}>
-              <Link
-                href={`/staff/reports/${r.id}`}
-                className="card flex flex-col gap-2 no-underline hover:border-brand sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div>
-                  <p className="flex flex-wrap items-center gap-2 text-lg font-bold text-text">
-                    {r.urgent && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-danger-soft px-2 text-base text-danger">
-                        <AlertIcon size={18} />
-                        {t("urgent")}
-                      </span>
-                    )}
-                    {tr(`type.${r.type}`)}
-                    {r.zone_id && <span className="font-normal text-muted">· {zoneName[r.zone_id] ?? r.zone_id}</span>}
-                  </p>
-                  <p className="text-base text-muted">
-                    {staff.role === "admin" && `${schoolName(r.school_id)} · `}
-                    {t("sentOn", { date: formatDate(r.created_at, locale) })}
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-md bg-surface-2 px-2 text-text">{ts(r.status)}</span>
-                </div>
+            <li key={r.id} className="card flex flex-col gap-3 hover:border-brand sm:flex-row sm:items-center sm:justify-between">
+              <Link href={`/staff/reports/${r.id}`} className="flex-1 no-underline">
+                <p className="flex flex-wrap items-center gap-2 text-lg font-bold text-text">
+                  {r.urgent && (
+                    <span className="inline-flex items-center gap-1 rounded-md bg-danger-soft px-2 text-base text-danger">
+                      <AlertIcon size={18} />
+                      {t("urgent")}
+                    </span>
+                  )}
+                  {tr(`type.${r.type}`)}
+                  {r.zone_id && <span className="font-normal text-muted">· {zoneName[r.zone_id] ?? r.zone_id}</span>}
+                </p>
+                <p className="text-base text-muted">
+                  {staff.role === "admin" && `${schoolName(r.school_id)} · `}
+                  {t("sentOn", { date: formatDate(r.created_at, locale) })}
+                </p>
               </Link>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-md bg-surface-2 px-2 text-text">{ts(r.status)}</span>
+                {r.status !== "closed" && <DismissButton reportId={r.id} label={t("dismissLabel", { report: reportName })} />}
+                <DeleteReportButton reportId={r.id} label={t("deleteLabel", { report: reportName })} />
+              </div>
             </li>
           );
         })}

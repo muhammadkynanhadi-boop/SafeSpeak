@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { channels, durations, OTHER_ZONE, reportTypes, settings, site, timeSlots, type ReportType } from "@/config/site";
@@ -11,6 +12,7 @@ import { submitReport, type SubmitResult } from "@/app/[locale]/report/actions";
 import { CopyButton } from "../CopyButton";
 import { FeedbackForm } from "../FeedbackForm";
 import { AlertIcon } from "../icons";
+import mascot from "../../../public/brand/mascot.png";
 import { AttachmentPicker, type Photo } from "./AttachmentPicker";
 import { RadioGroup, ScaleGroup } from "./fields";
 
@@ -194,15 +196,19 @@ export function ReportForm({ zones, urgentNumbers }: Props) {
           </div>
           <p className="mt-6 text-base text-muted">{t("done.next")}</p>
         </section>
-        <figure className="callout callout-info">
-          <figcaption className="font-bold">{t("done.comfortLabel")}</figcaption>
-          <blockquote className="mt-2 flex gap-3 font-heading text-xl leading-snug sm:text-2xl">
-            <span aria-hidden="true" className="text-4xl leading-none text-brand">
-              “
-            </span>
-            {/* One of three messages, picked from the code so it stays the same on re-render. */}
-            <p>{t(`done.comfort.${comfortKey(result.code)}`)}</p>
-          </blockquote>
+        <figure className="callout callout-info flex items-center gap-4 sm:gap-6">
+          <div className="flex-1">
+            <figcaption className="font-bold">{t("done.comfortLabel")}</figcaption>
+            <blockquote className="mt-2 flex gap-3 font-heading text-xl leading-snug sm:text-2xl">
+              <span aria-hidden="true" className="text-4xl leading-none text-brand">
+                “
+              </span>
+              {/* One of three messages, picked from the code so it stays the same on re-render. */}
+              <p>{t(`done.comfort.${comfortKey(result.code)}`)}</p>
+            </blockquote>
+          </div>
+          {/* The SafeSpeak bear waving: decorative, so no alt text. */}
+          <Image src={mascot} alt="" sizes="128px" className="h-28 w-auto flex-none sm:h-36" />
         </figure>
         <FeedbackForm source="after_report" title={tf("afterReportTitle")} lead={tf("afterReportLead")} />
       </div>

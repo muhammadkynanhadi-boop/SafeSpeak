@@ -11,7 +11,7 @@ import { getServerSupabase } from "@/lib/supabase-server";
 import { loadMessages, REPORT_COLUMNS, type ReportRow } from "@/lib/threads";
 import { listAttachments } from "@/lib/attachments";
 import { AlertIcon } from "@/components/icons";
-import { StatusPicker } from "@/components/staff/ReportControls";
+import { DeleteReportButton, StatusPicker } from "@/components/staff/ReportControls";
 import { PrintButton } from "@/components/staff/PrintReport";
 import { ReportLetter } from "@/components/staff/ReportLetter";
 import { AttachmentGallery } from "@/components/staff/AttachmentGallery";
@@ -98,7 +98,10 @@ export default async function StaffReportPage({ params }: PageProps<"/[locale]/s
         </p>
         <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
           <h1 className="text-4xl font-bold">{t("reportTitle")}</h1>
-          <PrintButton label={t("downloadPdf")} hint={t("downloadPdfHint")} />
+          <div className="flex flex-wrap items-start gap-3">
+            <PrintButton label={t("downloadPdf")} hint={t("downloadPdfHint")} />
+            <DeleteReportButton reportId={report.id} label={t("deleteLabel", { report: `${tr(`type.${report.type}`)} · ${time(report.created_at)}` })} afterHref="/staff" />
+          </div>
         </div>
 
         {report.urgent && (
