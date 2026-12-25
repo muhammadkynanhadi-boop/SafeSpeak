@@ -8,8 +8,8 @@ import type { SongMeta, WallSong } from "@/lib/song-types";
 import { QUICK_HIDE_EVENT, useQuickHide } from "../QuickHide";
 import { LeaveSongDialog } from "./LeaveSongDialog";
 import { SongTicker } from "./SongTicker";
-import { addListen, emptyTaste, hasTaste, pickWeighted, quoteIndexFor, readTaste, TASTE_KEY, type Taste } from "@/lib/taste";
-import { searchQuotes, type Quote } from "@/content/search-quotes";
+import { addListen, emptyTaste, hasTaste, pickWeighted, quotesFor, rankByTaste, readTaste, tasteSequence, TASTE_KEY, type Taste } from "@/lib/taste";
+import type { Quote } from "@/content/search-quotes";
 import { SongCard } from "./SongCard";
 import { SongPlayer } from "./SongPlayer";
 import { SongWall } from "./SongWall";
@@ -63,10 +63,10 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   const toListened = useCallback(
     (metas: SongMeta[], onWall: Set<string>): WallSong[] => {
       const fresh = metas.filter((m) => !onWall.has(`${m.country}-${m.trackId}`));
-      const quotes = quoteIndexFor(fresh, searchQuotes.length);
+      const quotes = quotesFor(fresh, lang);
       return fresh.map((m) => {
         const key = `${m.country}-${m.trackId}`;
-        return { ...m, id: `listened-${key}`, note: searchQuotes[quotes.get(key) ?? 0][lang], listened: true };
+        return { ...m, id: `listened-${key}`, note: quotes.get(key) ?? "", listened: true };
       });
     },
     [lang],
@@ -340,7 +340,9 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   const overlay = current !== null || leaving;
   const n = songs.length;
   // Songs students left (approved, plus this visitor's own still waiting); never the team's picks.
-  const fromStudents = useMemo(() => songs.filter((s) => !s.curated && !s.listened), [songs]);
+  const fromStudents = useMemo(() => rankByTaste(songs.filter((s) => !s.curated && !s.listened), taste), [songs, taste]);
+  // The wall leans towards what this visitor plays, a bit more with every play.
+  const wallSongs = useMemo(() => tasteSequence(songs, taste), [songs, taste]);
   const tasteOn = hasTaste(taste);
 
   return (
@@ -393,7 +395,7 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
             ))}
           </div>
         ) : (
-          <SongWall songs={songs} onOpen={openSong} paused={overlay} reducedMotion={reducedMotion} />
+          <SongWall songs={wallSongs} onOpen={openSong} paused={overlay} reducedMotion={reducedMotion} />
         )}
 
         <SongTicker songs={fromStudents} paused={overlay} onOpen={openSong} />
@@ -447,6 +449,7 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
           }}
           onClose={closePlayer}
           onHide={() => hideSong(current)}
+          reducedMotion={reducedMotion}
           onQuickHide={quickHide}
         />
       )}

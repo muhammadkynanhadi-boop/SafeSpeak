@@ -1,13 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getWallSongs } from "@/lib/songs";
-import { artworkAt } from "@/lib/song-types";
 import { ArrowRightIcon } from "./icons";
 import { SongsPromo } from "./SongsPromo";
+import { HomeSongsStrip } from "./HomeSongsStrip";
 import "./home-songs.css";
 
-/** How many covers the home page strip shows. */
-const STRIP_SONGS = 14;
+/** Songs handed to the strip, so it can pick the ones that fit what the visitor plays. */
+const STRIP_POOL = 40;
 
 /**
  * The Songs entry on the home page: a slow strip of real covers with their notes, plus the
@@ -17,32 +17,8 @@ const STRIP_SONGS = 14;
  */
 export async function HomeSongs({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "songs.promo" });
-  const songs = (await getWallSongs(locale).catch(() => [])).slice(0, STRIP_SONGS);
+  const songs = (await getWallSongs(locale).catch(() => [])).slice(0, STRIP_POOL);
   if (songs.length < 6) return <SongsPromo />;
-
-  // Drawn twice so the strip can loop without a gap; the copy is hidden from screen readers.
-  const strip = (copy: boolean) => (
-    <ul className="home-songs-row" aria-hidden={copy || undefined}>
-      {songs.map((s) => (
-        <li key={s.id} className="home-songs-item">
-          {/* eslint-disable-next-line @next/next/no-img-element -- loaded straight from Apple, never stored or proxied */}
-          <img
-            src={artworkAt(s.artwork, 400)}
-            alt=""
-            className="home-songs-cover"
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            draggable={false}
-          />
-          <p className="home-songs-note">{s.note}</p>
-          <p className="sr-only">
-            {s.title} · {s.artist}
-          </p>
-        </li>
-      ))}
-    </ul>
-  );
 
   return (
     <section aria-labelledby="home-songs-title" className="home-songs">
@@ -58,13 +34,7 @@ export async function HomeSongs({ locale }: { locale: string }) {
           <ArrowRightIcon />
         </Link>
       </div>
-      {/* The whole strip is a second way in; the button above is the one keyboards and screen readers use. */}
-      <Link href="/songs" tabIndex={-1} aria-hidden="true" className="home-songs-strip">
-        <div className="home-songs-track">
-          {strip(false)}
-          {strip(true)}
-        </div>
-      </Link>
+      <HomeSongsStrip songs={songs} />
       <p className="home-songs-credit">{t("credit")}</p>
     </section>
   );

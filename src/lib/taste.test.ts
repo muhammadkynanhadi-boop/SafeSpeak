@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { addListen, artistsOf, emptyTaste, genreFamily, pickWeighted, quoteIndexFor, readTaste, regionOf, scoreSong } from "./taste";
+import { addListen, artistsOf, cleanTitle, emptyTaste, genreFamily, pickWeighted, quotesFor, readTaste, rankByTaste, regionOf, scoreSong, songQuotes, tasteSequence } from "./taste";
+import { genreQuotes, themeQuotes } from "@/content/song-quotes";
 import { searchQuotes } from "@/content/search-quotes";
 import { songNoteError } from "./song-note";
 import { detectUrgent } from "./urgent";
@@ -69,18 +70,85 @@ describe("taste", () => {
 
   it("gives each song the same quote every time, and different songs different quotes", () => {
     const songs = Array.from({ length: 24 }, (_, i) => ({ ...song(`s${i}`, "A", "Pop"), trackId: 1000 + i * 7919 }));
-    const a = quoteIndexFor(songs, searchQuotes.length);
-    const b = quoteIndexFor([...songs].reverse(), searchQuotes.length);
+    const a = quotesFor(songs, "en");
+    const b = quotesFor([...songs].reverse(), "en");
     expect([...a.entries()].sort()).toEqual([...b.entries()].sort());
     expect(new Set(a.values()).size).toBe(24);
-    // On its own, a song gets the same quote as when it's among others (unless it had to move).
-    const alone = quoteIndexFor([songs[0]], searchQuotes.length);
-    expect(alone.size).toBe(1);
+  });
+
+  it("connects quotes to the song's title, then its genre", () => {
+    const rain = { ...song("r", "Bruno Mars", "Pop"), title: "It Will Rain", trackId: 11 };
+    const home = { ...song("h", "Float", "Indie Pop", "id"), title: "Pulang", trackId: 12 };
+    const sunny = { ...song("s", "周杰倫", "華語流行樂", "tw"), title: "晴天", trackId: 13 };
+    const rock = { ...song("k", "Band", "Rock"), title: "Something Else", trackId: 14 };
+    const q = quotesFor([rain, home, sunny, rock], "en");
+    const fill = (line: string, t: { title: string; artist: string }) => line.replaceAll("{title}", cleanTitle(t.title)).replaceAll("{artist}", t.artist);
+    const songsByKey: Record<string, { title: string; artist: string }> = { "us-11": rain, "id-12": home, "tw-13": sunny, "us-14": rock };
+    const fromPool = (key: string, pool: { en: string }[]) => pool.some((p) => fill(p.en, songsByKey[key]) === q.get(key));
+    const theme = (name: string) => themeQuotes.find((t) => t.theme === name)!.quotes;
+    expect(fromPool("us-11", theme("rain")), q.get("us-11")).toBe(true);
+    expect(fromPool("id-12", theme("home")), q.get("id-12")).toBe(true);
+    expect(fromPool("tw-13", theme("sun")), q.get("tw-13")).toBe(true);
+    expect(fromPool("us-14", genreQuotes.rock), q.get("us-14")).toBe(true);
+    // Five rain songs still get five different quotes.
+    const rains = Array.from({ length: 5 }, (_, i) => ({ ...rain, trackId: 100 + i }));
+    expect(new Set(quotesFor(rains, "id").values()).size).toBe(5);
+  });
+
+  it("gives one song several connected quotes, its own note first", () => {
+    const rain = { ...song("r", "Bruno Mars", "Pop"), title: "It Will Rain", trackId: 11 };
+    const list = songQuotes(rain, "en", "A student's note.");
+    expect(list[0]).toBe("A student's note.");
+    expect(list).toHaveLength(5);
+    expect(new Set(list).size).toBe(5);
+    // All four rain lines come before anything else.
+    const rainLines = themeQuotes.find((t) => t.theme === "rain")!.quotes.map((q) => q.en.replaceAll("{title}", "It Will Rain"));
+    expect(list.slice(1).every((l) => rainLines.includes(l))).toBe(true);
+    // Same song, same list; another rain song starts somewhere else.
+    expect(songQuotes(rain, "en", "A student's note.")).toEqual(list);
+    const other = songQuotes({ ...rain, trackId: 99 }, "en");
+    expect(other).not.toEqual(list.slice(1));
+    // A song with no theme word still gets genre lines first.
+    const rock = songQuotes({ ...song("k", "Band", "Rock"), title: "Something", trackId: 5 }, "id");
+    expect(rock.slice(0, 3).every((l) => genreQuotes.rock.some((q) => q.id.replaceAll("{title}", "Something") === l))).toBe(true);
+  });
+
+  it("lets the wall lean more and more towards what is played", () => {
+    const pool = [
+      ...Array.from({ length: 30 }, (_, i) => song(`mando${i}`, `Singer ${i}`, "華語流行樂", "tw")),
+      ...Array.from({ length: 30 }, (_, i) => song(`rock${i}`, `Band ${i}`, "Rock", "us")),
+    ].map((s, i) => ({ ...s, trackId: 5000 + i }));
+    const share = (list: WallSong[]) => list.filter((s) => s.country === "tw").length / list.length;
+    expect(tasteSequence(pool, emptyTaste())).toBe(pool);
+    let t = emptyTaste();
+    t = addListen(t, { ...song("x", "Jay Chou", "Mandopop", "id"), trackId: 1 }, 2);
+    const few = share(tasteSequence(pool, t));
+    for (let i = 0; i < 10; i++) t = addListen(t, { ...song("x", "Jay Chou", "Mandopop", "id"), trackId: 1 }, 1);
+    const many = share(tasteSequence(pool, t));
+    expect(few).toBeGreaterThan(0.5);
+    expect(many).toBeGreaterThan(few);
+    // Every song is still on the wall, and copies are never side by side.
+    const seq = tasteSequence(pool, t);
+    expect(new Set(seq.map((s) => s.id)).size).toBe(pool.length);
+    for (let i = 1; i < seq.length; i++) expect(seq[i].id).not.toBe(seq[i - 1].id);
+    // The students band puts the closest fits first.
+    expect(rankByTaste(pool, t)[0].country).toBe("tw");
+  });
+
+  it("cleans titles before naming them", () => {
+    expect(cleanTitle("小幸運 (電影《我的少女時代》主題曲)")).toBe("小幸運");
+    expect(cleanTitle("Yellow - Live at Glastonbury")).toBe("Yellow");
+    expect(cleanTitle("Fix You")).toBe("Fix You");
   });
 
   it("has search quotes that are short, clean and calm in every language", () => {
     expect(searchQuotes.length).toBeGreaterThanOrEqual(50);
-    for (const q of searchQuotes) {
+    const all = [...searchQuotes, ...themeQuotes.flatMap((t) => t.quotes), ...Object.values(genreQuotes).flat()].map((q) => ({
+      en: q.en.replaceAll("{title}", "Fix You").replaceAll("{artist}", "Coldplay"),
+      id: q.id.replaceAll("{title}", "Fix You").replaceAll("{artist}", "Coldplay"),
+      "zh-TW": q["zh-TW"].replaceAll("{title}", "晴天").replaceAll("{artist}", "周杰倫"),
+    }));
+    for (const q of all) {
       for (const line of [q.en, q.id, q["zh-TW"]]) {
         expect(songNoteError(line), line).toBeUndefined();
         expect(detectUrgent(line).urgent, line).toBe(false);

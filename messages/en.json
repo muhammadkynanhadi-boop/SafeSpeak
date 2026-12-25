@@ -429,6 +429,11 @@
       "on": "Play me one follows what you play",
       "forget": "Forget",
       "forgetLabel": "Forget what you've played in this tab"
+    },
+    "quotes": {
+      "label": "Quotes for this song",
+      "show": "Show quote {n} of {total}",
+      "fromTeam": "A line from the SafeSpeak team"
     }
   },
   "guide": {
