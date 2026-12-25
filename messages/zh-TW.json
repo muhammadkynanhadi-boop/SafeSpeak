@@ -431,8 +431,6 @@
       "forgetLabel": "忘掉這個分頁裡播過的歌"
     },
     "quotes": {
-      "label": "這首歌的句子",
-      "show": "顯示第 {n} 句，共 {total} 句",
       "fromTeam": "來自 SafeSpeak 團隊的一句話"
     }
   },

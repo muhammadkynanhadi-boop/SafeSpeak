@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { songQuotes } from "@/lib/taste";
+import { hashKey, songQuotes } from "@/lib/taste";
 import { artworkAt, type WallSong } from "@/lib/song-types";
 import { CloseIcon, EyeOffIcon } from "../icons";
 import { Cover } from "./SongCard";
@@ -18,8 +18,8 @@ type Props = {
   onClose: () => void;
   /** Takes this song off the visitor's own wall. */
   onHide: () => void;
-  /** No automatic changing of quotes when the visitor asked for less motion. */
-  reducedMotion?: boolean;
+  /** New each time the page opens: picks this visit's quote for every song. */
+  visit: number;
   onQuickHide: () => void;
 };
 
@@ -27,10 +27,7 @@ const RING_R = 38;
 const RING_C = 2 * Math.PI * RING_R;
 
 /** Full-screen player: blurred cover behind, the record slides out and spins while playing. */
-/** How long each quote stays while the song plays. */
-const QUOTE_MS = 9000;
-
-export function SongPlayer({ song, playing, failed, audioRef, onToggle, onAnother, onClose, onHide, onQuickHide, reducedMotion }: Props) {
+export function SongPlayer({ song, playing, failed, audioRef, onToggle, onAnother, onClose, onHide, onQuickHide, visit }: Props) {
   const t = useTranslations("songs");
   const tq = useTranslations("quickHide");
   const tc = useTranslations("common");
@@ -42,17 +39,11 @@ export function SongPlayer({ song, playing, failed, audioRef, onToggle, onAnothe
   const lang = locale === "id" ? "id" : locale === "zh-TW" ? "zh-TW" : "en";
   // The song's own note first, then lines that connect to it. The same list for the same song.
   const quotes = useMemo(() => songQuotes(song, lang, song.note), [song, lang]);
-  const [quoteAt, setQuoteAt] = useState({ id: song.id, i: 0 });
-  const quoteIndex = quoteAt.id === song.id ? quoteAt.i : 0;
-  // Students write only the first line; the rest are labelled as the team's.
+  // One quote per song for the whole visit; a refresh can bring another one. Songs from search
+  // keep the quote their wall card shows (that one already changes per visit).
+  const quoteIndex = song.listened || quotes.length < 2 ? 0 : hashKey(`${song.id}|${visit}`) % quotes.length;
+  // Students write only their own note; any other line is labelled as the team's.
   const fromStudent = !song.curated && !song.listened;
-
-  // Move to the next quote every few seconds while playing.
-  useEffect(() => {
-    if (!playing || reducedMotion || quotes.length < 2) return;
-    const timer = setInterval(() => setQuoteAt((q) => ({ id: song.id, i: ((q.id === song.id ? q.i : 0) + 1) % quotes.length })), QUOTE_MS);
-    return () => clearInterval(timer);
-  }, [playing, reducedMotion, quotes.length, song.id, quoteIndex]);
 
   useFocusTrap(rootRef, playRef);
 
@@ -112,20 +103,6 @@ export function SongPlayer({ song, playing, failed, audioRef, onToggle, onAnothe
             {quotes[quoteIndex] ?? song.note}
           </p>
           {fromStudent && quoteIndex > 0 && <p className="song-quote-source">{t("quotes.fromTeam")}</p>}
-          {quotes.length > 1 && (
-            <div className="song-quote-dots" role="group" aria-label={t("quotes.label")}>
-              {quotes.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  className="song-quote-dot"
-                  aria-pressed={i === quoteIndex}
-                  aria-label={t("quotes.show", { n: i + 1, total: quotes.length })}
-                  onClick={() => setQuoteAt({ id: song.id, i })}
-                />
-              ))}
-            </div>
-          )}
           <p className="song-title">{song.title}</p>
           <p className="song-artist">{song.artist}</p>
           {song.pending && <p className="song-pending">{t("pendingNote")}</p>}

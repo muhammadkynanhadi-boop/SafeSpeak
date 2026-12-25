@@ -1299,7 +1299,7 @@ textarea.song-input {
   white-space: nowrap;
 }
 
-/* Several quotes per song in the player: they change while it plays; dots pick one. */
+/* Each song's quote for this visit fades in when the player opens. */
 .song-quote-in {
   animation: song-quote-in 0.45s ease both;
 }
@@ -1319,35 +1319,4 @@ textarea.song-input {
   color: rgb(255 255 255 / 0.75);
   font-size: 14px;
   font-weight: 600;
-}
-.song-quote-dots {
-  display: flex;
-  gap: 2px;
-  margin: 12px 0 0 -10px;
-}
-.song-quote-dot {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  cursor: pointer;
-}
-.song-quote-dot::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.4);
-  transition: width 0.2s ease, background 0.2s ease;
-}
-.song-quote-dot[aria-pressed="true"]::before {
-  width: 22px;
-  background: #ffffff;
-}
-.song-quote-dot:hover::before {
-  background: rgb(255 255 255 / 0.8);
 }

@@ -431,8 +431,6 @@
       "forgetLabel": "Forget what you've played in this tab"
     },
     "quotes": {
-      "label": "Quotes for this song",
-      "show": "Show quote {n} of {total}",
       "fromTeam": "A line from the SafeSpeak team"
     }
   },

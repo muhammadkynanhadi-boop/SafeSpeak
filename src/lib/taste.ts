@@ -177,7 +177,7 @@ export function pickWeighted<T extends WallSong>(pool: T[], taste: Taste, random
 }
 
 /** A small, stable number for a song: the same song always gives the same number. */
-function hashKey(key: string): number {
+export function hashKey(key: string): number {
   let h = 2166136261;
   for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
   return h >>> 0;
@@ -224,14 +224,15 @@ function quoteById(id: string): Quote {
 /**
  * The quote for each song played from search, in the page language. It connects to the song
  * (a theme word in its title, or its genre), the same song always gets the same quote, and
- * songs on the same wall get different quotes whenever possible. Songs are handled in a fixed
- * order, so the result doesn't depend on the order they were played in.
+ * songs on the same wall get different quotes whenever possible. Within one visit the same song
+ * keeps its quote; a new visit (a refresh) can give it another one.
  */
-export function quotesFor(songs: SongMeta[], lang: keyof Quote): Map<string, string> {
+export function quotesFor(songs: SongMeta[], lang: keyof Quote, visit = 0): Map<string, string> {
   const out = new Map<string, string>();
   const used = new Set<string>();
   const keyed = songs
-    .map((s) => ({ s, key: `${s.country}-${s.trackId}`, h: hashKey(`${s.country}-${s.trackId}`) }))
+    // `visit` is new each time the page opens, so the quotes change on a refresh but not during a visit.
+    .map((s) => ({ s, key: `${s.country}-${s.trackId}`, h: hashKey(`${s.country}-${s.trackId}|${visit}`) }))
     .sort((a, b) => a.h - b.h || a.key.localeCompare(b.key));
   for (const { s, key, h } of keyed) {
     if (out.has(key)) continue;

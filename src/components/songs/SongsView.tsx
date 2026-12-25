@@ -58,18 +58,21 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   // Saved back to the tab only after something was played or forgotten, never on first load.
   const tasteDirty = useRef(false);
   const locale = useLocale();
+  // A new number each time the page opens, so each song's quote can change on a refresh but
+  // stays the same during a visit. Only used in the browser (player, songs from search).
+  const [visit] = useState(() => Math.floor(Math.random() * 2 ** 31));
   const lang: keyof Quote = locale === "id" ? "id" : locale === "zh-TW" ? "zh-TW" : "en";
   /** Songs played from search, as wall songs with their own quote (the same quote every time). */
   const toListened = useCallback(
     (metas: SongMeta[], onWall: Set<string>): WallSong[] => {
       const fresh = metas.filter((m) => !onWall.has(`${m.country}-${m.trackId}`));
-      const quotes = quotesFor(fresh, lang);
+      const quotes = quotesFor(fresh, lang, visit);
       return fresh.map((m) => {
         const key = `${m.country}-${m.trackId}`;
         return { ...m, id: `listened-${key}`, note: quotes.get(key) ?? "", listened: true };
       });
     },
-    [lang],
+    [lang, visit],
   );
   const songs = useMemo(() => {
     const onWall = new Set([...own, ...initialSongs].map((s) => `${s.country}-${s.trackId}`));
@@ -449,7 +452,7 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
           }}
           onClose={closePlayer}
           onHide={() => hideSong(current)}
-          reducedMotion={reducedMotion}
+          visit={visit}
           onQuickHide={quickHide}
         />
       )}

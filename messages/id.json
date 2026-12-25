@@ -431,8 +431,6 @@
       "forgetLabel": "Lupakan lagu yang kamu putar di tab ini"
     },
     "quotes": {
-      "label": "Kutipan untuk lagu ini",
-      "show": "Tampilkan kutipan {n} dari {total}",
       "fromTeam": "Kalimat dari tim SafeSpeak"
     }
   },
