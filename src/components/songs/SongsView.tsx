@@ -11,7 +11,7 @@ import { SongTicker } from "./SongTicker";
 import { addListen, emptyTaste, hasTaste, pickWeighted, quoteIndexFor, readTaste, TASTE_KEY, type Taste } from "@/lib/taste";
 import { searchQuotes, type Quote } from "@/content/search-quotes";
 import { SongCard } from "./SongCard";
-import { SongPlayer, type ClipLength } from "./SongPlayer";
+import { SongPlayer } from "./SongPlayer";
 import { SongWall } from "./SongWall";
 
 /** Below this many songs, a calm row looks better than an endless wall that repeats them. */
@@ -89,15 +89,6 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   const [top, setTop] = useState(0);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  // Which part of the 30-second preview plays: from clipStart, for clipLength seconds (null = to
-  // the end), and whether it repeats. Kept for the next song too, but never saved.
-  const clipStart = useRef(0);
-  const [clipLength, setClipLength] = useState<ClipLength>(null);
-  const [repeat, setRepeat] = useState(false);
-  const clipRef = useRef<{ length: ClipLength; repeat: boolean }>({ length: null, repeat: false });
-  useEffect(() => {
-    clipRef.current = { length: clipLength, repeat };
-  }, [clipLength, repeat]);
   const currentRef = useRef<WallSong | null>(null);
   const songsRef = useRef(songs);
   const played = useRef(new Set<string>());
@@ -187,7 +178,6 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   const start = useCallback((song: WallSong) => {
     const a = audioRef.current;
     if (!a) return;
-    clipStart.current = 0;
     currentRef.current = song;
     played.current.add(song.id);
     recordListen(song);
@@ -220,23 +210,11 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
     audioRef.current = a;
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
-    /** The chosen part is over: play it again when repeating, otherwise move on. */
-    const partDone = () => {
-      if (clipRef.current.repeat) {
-        a.currentTime = clipStart.current;
-        a.play().catch(() => setPlaying(false));
-        return;
-      }
+    const onEnded = () => {
       if (currentRef.current) recordListen(currentRef.current, 1);
       const next = pickNext(currentRef.current?.id);
       if (next) start(next);
     };
-    const onEnded = () => partDone();
-    const onTime = () => {
-      const { length } = clipRef.current;
-      if (length !== null && !a.paused && a.currentTime >= clipStart.current + length) partDone();
-    };
-    a.addEventListener("timeupdate", onTime);
     const onError = async () => {
       const song = currentRef.current;
       if (!song || !a.getAttribute("src")) return;
@@ -275,7 +253,6 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
       a.removeEventListener("play", onPlay);
       a.removeEventListener("pause", onPause);
       a.removeEventListener("ended", onEnded);
-      a.removeEventListener("timeupdate", onTime);
       a.removeEventListener("error", onError);
       a.pause();
       a.removeAttribute("src");
@@ -469,17 +446,6 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
             if (next) start(next);
           }}
           onClose={closePlayer}
-          clipStart={clipStart}
-          clipLength={clipLength}
-          repeat={repeat}
-          onSeek={(time) => {
-            const a = audioRef.current;
-            if (!a) return;
-            a.currentTime = time;
-            clipStart.current = time;
-          }}
-          onClipLength={setClipLength}
-          onRepeat={() => setRepeat((r) => !r)}
           onHide={() => hideSong(current)}
           onQuickHide={quickHide}
         />

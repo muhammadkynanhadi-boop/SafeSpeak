@@ -429,13 +429,6 @@
       "on": "Putarkan satu ngikutin lagu yang kamu putar",
       "forget": "Lupakan",
       "forgetLabel": "Lupakan lagu yang kamu putar di tab ini"
-    },
-    "clip": {
-      "bar": "Pilih bagian lagu yang diputar",
-      "playFor": "Putar selama",
-      "full": "Penuh",
-      "seconds": "{n} dtk",
-      "repeat": "Ulangi"
     }
   },
   "guide": {
