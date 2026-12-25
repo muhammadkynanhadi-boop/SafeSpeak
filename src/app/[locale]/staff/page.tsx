@@ -85,6 +85,9 @@ export default async function StaffInboxPage({ params, searchParams }: PageProps
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Link href="/staff/songs" className="btn btn-secondary">
+            {t("songsTitle")}
+          </Link>
           {staff.role === "admin" && (
             <Link href="/staff/feedback" className="btn btn-secondary">
               {t("feedbackTitle")}

@@ -35,6 +35,7 @@
     "status": "Check status",
     "help": "Get help",
     "guide": "Online bullying guide",
+    "songs": "Songs",
     "map": "Campus map",
     "data": "The data",
     "privacy": "Privacy",
@@ -339,6 +340,69 @@
       "generic": "Something went wrong. Please try again."
     }
   },
+  "songs": {
+    "title": "Songs",
+    "heading": "Songs for anyone having a hard day.",
+    "reportProblem": "Report a problem",
+    "playOne": "Play me one",
+    "leave": "Leave a song",
+    "wallLabel": "Wall of songs. Drag, scroll or use the arrow keys to move around.",
+    "fewLabel": "Songs",
+    "songBy": "{title} by {artist}",
+    "emptyTitle": "No songs here yet.",
+    "emptyBody": "Leave the first one.",
+    "play": "Play",
+    "pause": "Pause",
+    "another": "Another one",
+    "close": "Close",
+    "deadLink": "This one won't play right now. Try another.",
+    "pendingNote": "Only you can see this until a teacher checks it.",
+    "courtesy": "Preview provided courtesy of iTunes.",
+    "searchLabel": "Which song helped you?",
+    "searchPlaceholder": "Title or artist",
+    "searching": "Searching…",
+    "noResults": "No clean version found. Try another song.",
+    "offline": "Search needs internet. Check your connection.",
+    "searchError": "Search isn't working right now. Try again in a minute.",
+    "resultsLabel": "Search results",
+    "change": "Change",
+    "changeLabel": "Change song: {title}",
+    "noteLabel": "Say something to whoever finds it",
+    "notePlaceholder": "Sing it badly.",
+    "counter": "{count} of {max} characters",
+    "submit": "Leave it on the wall",
+    "sending": "Sending…",
+    "reassure": "No name needed. A teacher checks it before others see it.",
+    "errors": {
+      "empty": "Write a few words first.",
+      "contact": "Leave out links, usernames and phone numbers.",
+      "tooLong": "Keep it to {max} characters.",
+      "unavailable": "This song can't be added. Pick another one.",
+      "tooMany": "You've left a few songs already. Try again in an hour.",
+      "busy": "Teachers have a lot of songs to check right now. Try again tomorrow.",
+      "notConnected": "Songs can't be saved right now. Try again later.",
+      "generic": "Something went wrong. Try again."
+    },
+    "urgent": {
+      "title": "It sounds like things are really hard right now.",
+      "body": "You don't have to carry this alone. Talk to someone you trust today, or call one of these numbers.",
+      "continue": "See my song"
+    },
+    "promo": {
+      "title": "A song for a hard day",
+      "body": "A small playlist put together by people who get it. Hit play when you need a breather.",
+      "button": "Open Songs"
+    },
+    "intro": {
+      "text": "A small playlist put together by people who get it. Hit play whenever you need a breather, or drop a track that helped you get through.",
+      "hide": "Hide",
+      "show": "About this playlist"
+    },
+    "curatedNote": "Picked by the SafeSpeak team.",
+    "hideSong": "Hide this song",
+    "hiddenToast": "Hidden from your wall: {title}",
+    "undo": "Undo"
+  },
   "guide": {
     "title": "Online bullying guide",
     "lead": "Online bullying is when someone uses chats, social media, games or class platforms to hurt, threaten, shame or leave someone out, often again and again.",
@@ -536,6 +600,23 @@
     "feedbackFromPage": "Feedback page",
     "feedbackFromReport": "After sending a report",
     "feedbackRating": "Rating {rating}/5 · {word}",
-    "feedbackUnreadable": "This message could not be decrypted."
+    "feedbackUnreadable": "This message could not be decrypted.",
+    "songsTitle": "Songs",
+    "songsLead": "Songs left on the public Songs page. Nothing shows on the wall until someone here approves it.",
+    "songsUrgentNote": "Songs marked urgent were flagged by an automatic word check. Automatic checks can miss things, so read every note before you approve it. If a note worries you, follow your school's safeguarding steps.",
+    "songsTab": {
+      "pending": "Waiting",
+      "approved": "On the wall",
+      "rejected": "Rejected"
+    },
+    "songsEmpty": "Nothing here.",
+    "songsLoadError": "Could not load songs. If this is a new setup, run supabase/migrations/20261225000000_songs.sql.",
+    "songsPlay": "Play",
+    "songsPause": "Pause",
+    "songsApprove": "Approve",
+    "songsReject": "Reject",
+    "songsRemove": "Remove",
+    "songsRemoveTitle": "Remove this song?",
+    "songsRemoveBody": "It is deleted for good and cannot be brought back."
   }
 }

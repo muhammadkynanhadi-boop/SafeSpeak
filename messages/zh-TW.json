@@ -35,6 +35,7 @@
     "status": "查詢進度",
     "help": "立即求助",
     "guide": "網路霸凌指南",
+    "songs": "歌曲",
     "map": "校園地圖",
     "data": "相關數據",
     "privacy": "隱私",
@@ -339,6 +340,69 @@
       "generic": "發生錯誤，請再試一次。"
     }
   },
+  "songs": {
+    "title": "歌曲",
+    "heading": "送給今天過得很辛苦的你。",
+    "reportProblem": "回報問題",
+    "playOne": "幫我放一首",
+    "leave": "留下一首歌",
+    "wallLabel": "歌曲牆。拖曳、捲動或使用方向鍵來移動。",
+    "fewLabel": "歌曲",
+    "songBy": "{artist}〈{title}〉",
+    "emptyTitle": "這裡還沒有歌。",
+    "emptyBody": "留下第一首吧。",
+    "play": "播放",
+    "pause": "暫停",
+    "another": "換一首",
+    "close": "關閉",
+    "deadLink": "這首現在無法播放，換一首試試。",
+    "pendingNote": "在老師確認之前，只有你看得到這首歌。",
+    "courtesy": "試聽片段由 iTunes 提供。",
+    "searchLabel": "哪首歌幫助過你？",
+    "searchPlaceholder": "歌名或歌手",
+    "searching": "搜尋中…",
+    "noResults": "找不到非限制級的版本，換一首試試。",
+    "offline": "搜尋需要網路，請檢查連線。",
+    "searchError": "搜尋暫時無法使用，請稍後再試。",
+    "resultsLabel": "搜尋結果",
+    "change": "更換",
+    "changeLabel": "更換歌曲：{title}",
+    "noteLabel": "對發現這首歌的人說句話",
+    "notePlaceholder": "唱得難聽也沒關係。",
+    "counter": "{count}／{max} 個字",
+    "submit": "貼到牆上",
+    "sending": "傳送中…",
+    "reassure": "不用留名字。老師確認後，其他人才看得到。",
+    "errors": {
+      "empty": "先寫幾個字吧。",
+      "contact": "請不要寫連結、帳號或電話號碼。",
+      "tooLong": "最多 {max} 個字。",
+      "unavailable": "這首歌無法加入，請選另一首。",
+      "tooMany": "你已經留了好幾首歌，請一小時後再試。",
+      "busy": "老師現在有很多歌要確認，請明天再試。",
+      "notConnected": "目前無法儲存歌曲，請稍後再試。",
+      "generic": "發生錯誤，請再試一次。"
+    },
+    "urgent": {
+      "title": "聽起來你現在真的很辛苦。",
+      "body": "你不需要一個人扛著。今天就找一個你信任的人聊聊，或撥打以下的電話。",
+      "continue": "看我的歌"
+    },
+    "promo": {
+      "title": "給辛苦日子的一首歌",
+      "body": "一份小小的歌單，由懂你的人一起整理。需要喘口氣的時候就按下播放。",
+      "button": "打開歌曲牆"
+    },
+    "intro": {
+      "text": "一份小小的歌單，由懂你的人一起整理。需要喘口氣的時候就按下播放，或留下一首陪你撐過來的歌。",
+      "hide": "收起",
+      "show": "關於這份歌單"
+    },
+    "curatedNote": "由 SafeSpeak 團隊挑選。",
+    "hideSong": "隱藏這首歌",
+    "hiddenToast": "已從你的牆上隱藏：{title}",
+    "undo": "復原"
+  },
   "guide": {
     "title": "網路霸凌指南",
     "lead": "網路霸凌是指有人透過群組聊天、社群媒體、線上遊戲或課程平台，傷害、威脅、羞辱或排擠他人，而且往往一再發生。",
@@ -536,6 +600,23 @@
     "feedbackFromPage": "意見與建議頁面",
     "feedbackFromReport": "送出通報後",
     "feedbackRating": "評分 {rating}/5 · {word}",
-    "feedbackUnreadable": "無法解密這則訊息。"
+    "feedbackUnreadable": "無法解密這則訊息。",
+    "songsTitle": "歌曲",
+    "songsLead": "同學在公開歌曲頁留下的歌。經這裡核准前，不會出現在牆上。",
+    "songsUrgentNote": "標示為緊急的歌曲是由自動關鍵字檢查標記的。自動檢查可能會遺漏，所以核准前請閱讀每一則留言。如果留言讓你擔心，請依照學校的學生保護程序處理。",
+    "songsTab": {
+      "pending": "待確認",
+      "approved": "已上牆",
+      "rejected": "已拒絕"
+    },
+    "songsEmpty": "這裡沒有內容。",
+    "songsLoadError": "無法載入歌曲。如果是新的設定，請執行 supabase/migrations/20261225000000_songs.sql。",
+    "songsPlay": "播放",
+    "songsPause": "暫停",
+    "songsApprove": "核准",
+    "songsReject": "拒絕",
+    "songsRemove": "刪除",
+    "songsRemoveTitle": "要刪除這首歌嗎？",
+    "songsRemoveBody": "刪除後將永久移除，無法復原。"
   }
 }

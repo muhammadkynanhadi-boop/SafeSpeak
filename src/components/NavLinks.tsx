@@ -8,6 +8,7 @@ export const navItems = [
   { href: "/status", key: "status" },
   { href: "/help", key: "help" },
   { href: "/guide", key: "guide" },
+  { href: "/songs", key: "songs" },
   { href: "/map", key: "map" },
   { href: "/data", key: "data" },
   { href: "/privacy", key: "privacy" },

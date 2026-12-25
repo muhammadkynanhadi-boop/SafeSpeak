@@ -7,6 +7,14 @@ import { EyeOffIcon } from "./icons";
 
 const QuickHideContext = createContext<() => void>(() => {});
 
+/** Fired on window the moment Quick hide covers the screen, before React re-renders. */
+export const QUICK_HIDE_EVENT = "safespeak:quickhide";
+
+/** The Quick hide action, for pages that need their own button (for example inside a full-screen player). */
+export function useQuickHide(): () => void {
+  return useContext(QuickHideContext);
+}
+
 /**
  * Covers the whole screen with a neutral, blank "notes" page.
  * Triggered by the Quick hide button or the Esc key (unless another component
@@ -19,6 +27,8 @@ export function QuickHideProvider({ children }: { children: ReactNode }) {
   const continueRef = useRef<HTMLButtonElement>(null);
 
   const hide = useCallback(() => {
+    // Lets pages stop sound or video at once (the Songs page pauses its music).
+    window.dispatchEvent(new Event(QUICK_HIDE_EVENT));
     previousTitle.current = document.title;
     document.title = t("coverTitle");
     setHidden(true);

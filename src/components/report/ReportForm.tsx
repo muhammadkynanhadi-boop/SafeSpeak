@@ -11,6 +11,7 @@ import { reportSchema, toFieldErrors, type FieldErrors } from "@/lib/report-sche
 import { submitReport, type SubmitResult } from "@/app/[locale]/report/actions";
 import { CopyButton } from "../CopyButton";
 import { FeedbackForm } from "../FeedbackForm";
+import { SongsPromo } from "../SongsPromo";
 import { AlertIcon } from "../icons";
 import mascot from "../../../public/brand/mascot.png";
 import { AttachmentPicker, type Photo } from "./AttachmentPicker";
@@ -211,6 +212,7 @@ export function ReportForm({ zones, urgentNumbers }: Props) {
           <Image src={mascot} alt="" sizes="128px" className="h-28 w-auto flex-none sm:h-36" />
         </figure>
         <FeedbackForm source="after_report" title={tf("afterReportTitle")} lead={tf("afterReportLead")} />
+        <SongsPromo />
       </div>
     );
   }

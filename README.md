@@ -89,6 +89,38 @@ private Storage bucket, `report-attachments`, on the first upload.
   `site.minimumGroupSize` (5). Message text is never shown publicly.
 - All tables are closed to the browser (RLS on, no grants); only this server reads and writes them.
 
+### Songs page
+
+`/<language>/songs` is a wall of songs students leave for anyone having a hard day. Nobody sends a
+song to a specific person: there is no name, account, like or reply.
+
+1. In the SQL editor, run `supabase/migrations/20261225000000_songs.sql` (only adds a `songs` table).
+2. Staff check songs at `/<language>/staff/songs` (every signed-in staff member, behind the same
+   login). New songs are `pending`; the wall and `GET /api/songs` show `approved` songs only.
+3. The browser sends only Apple's song ID, the store country and a note (90 characters). The server
+   gets the title, cover and links from Apple's iTunes Search API, so nobody can submit a fake cover
+   or link. Links, usernames and phone numbers are refused, in the browser and on the server.
+   Notes with danger words show the help numbers and are marked urgent for staff.
+4. Spam without storing IPs: the same hourly scrambled-connection counter as reports
+   (`limits.song` in `src/lib/rate-limit.ts`), a hidden field that only bots fill in, and no new
+   songs while `site.songPendingMax` (300) are still waiting.
+5. Covers and 30-second previews load straight from Apple in the visitor's browser and are never
+   stored here. Apple's terms (performance-partners.apple.com/search-api) require the
+   "courtesy of iTunes" line and a link to the song, which the player shows. Search results are
+   cached (Apple allows about 20 calls a minute).
+6. One language per page: every note is shown only on the language it belongs to. Student notes
+   are saved with the page language they were written on (`songs.language`), and each team note
+   is written in all three languages. Song titles and artist names stay as Apple has them.
+   Visitors can hide a song from their own wall ("Hide this song", with Undo); that is kept only
+   in the open tab (sessionStorage) and never sent to the server.
+7. Starter playlist: 96 English, Indonesian and Mandarin songs picked by the SafeSpeak team
+   (`src/content/starter-playlist.ts`) fill the wall until students add their own. The player
+   labels them "Picked by the SafeSpeak team", so nobody takes them for student notes. Turn them off
+   with `site.starterPlaylist`. Locally, `SONGS_STARTER_LIMIT=0` or `=3` previews the empty wall
+   or a wall with only a few songs.
+8. Spotify is not used: its API needs a key and no longer gives 30-second previews to new apps,
+   and Apple's terms do not allow its previews to promote another service.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

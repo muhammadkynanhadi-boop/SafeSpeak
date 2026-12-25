@@ -1,0 +1,283 @@
+"use client";
+
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { site } from "@/config/site";
+import { Link } from "@/i18n/navigation";
+import { leaveSong, type LeaveSongResult } from "@/app/[locale]/songs/actions";
+import { songNoteError } from "@/lib/song-note";
+import type { SongMeta, WallSong } from "@/lib/song-types";
+import { detectUrgent } from "@/lib/urgent";
+import { AlertIcon, CloseIcon, EyeOffIcon } from "../icons";
+import { Cover } from "./SongCard";
+import { useFocusTrap } from "./useFocusTrap";
+
+type Props = {
+  onClose: () => void;
+  onSent: (song: WallSong) => void;
+  onQuickHide: () => void;
+  urgentNumbers: ReactNode;
+};
+
+type SearchState = "idle" | "loading" | "results" | "none" | "offline" | "error";
+
+const SEARCH_DELAY_MS = 350;
+const MIN_CHARS = 2;
+
+/** "Leave a song": search Apple, pick a song, write a short note. No name, no "To" field. */
+export function LeaveSongDialog({ onClose, onSent, onQuickHide, urgentNumbers }: Props) {
+  const t = useTranslations("songs");
+  const tq = useTranslations("quickHide");
+  const tc = useTranslations("common");
+  const locale = useLocale();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const noteRef = useRef<HTMLTextAreaElement>(null);
+  const ids = { title: useId(), search: useId(), note: useId(), noteMsg: useId(), counter: useId() };
+
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState<SongMeta[]>([]);
+  const [searchState, setSearchState] = useState<SearchState>("idle");
+  const [chosen, setChosen] = useState<SongMeta | null>(null);
+  const [note, setNote] = useState("");
+  const [noteError, setNoteError] = useState<string>();
+  const [sending, setSending] = useState(false);
+  const [urgent, setUrgent] = useState<{ song?: WallSong; error?: string } | null>(null);
+  const honeypot = useRef<HTMLInputElement>(null);
+
+  useFocusTrap(rootRef, searchRef);
+
+  // Search 350 ms after typing stops, from 2 characters.
+  useEffect(() => {
+    const q = query.trim();
+    if ([...q].length < MIN_CHARS) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- clearing results when the query gets too short
+      setSearchState("idle");
+      setResults([]);
+      return;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      if (!navigator.onLine) {
+        setSearchState("offline");
+        return;
+      }
+      setSearchState("loading");
+      try {
+        const res = await fetch(`/api/songs/search?${new URLSearchParams({ q, locale })}`, { signal: controller.signal });
+        if (!res.ok) throw new Error(String(res.status));
+        const body = (await res.json()) as { results: SongMeta[] };
+        setResults(body.results);
+        setSearchState(body.results.length ? "results" : "none");
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        // fetch throws a TypeError when there is no connection at all.
+        setSearchState(err instanceof TypeError || !navigator.onLine ? "offline" : "error");
+      }
+    }, SEARCH_DELAY_MS);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query, locale]);
+
+  function choose(song: SongMeta) {
+    setChosen(song);
+    setNoteError(undefined);
+    requestAnimationFrame(() => noteRef.current?.focus());
+  }
+
+  function change() {
+    setChosen(null);
+    requestAnimationFrame(() => searchRef.current?.focus());
+  }
+
+  function errorText(code: Exclude<LeaveSongResult, { ok: true }>["error"]): string {
+    if (code === "tooLong") return t("errors.tooLong", { max: site.songNoteMaxLength });
+    return t(`errors.${code}`);
+  }
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!chosen || sending) return;
+    const localError = songNoteError(note);
+    // Danger words show help even when the note has another problem.
+    const looksUrgent = detectUrgent(note).urgent;
+    if (localError && !looksUrgent) {
+      setNoteError(errorText(localError));
+      noteRef.current?.focus();
+      return;
+    }
+    setNoteError(undefined);
+    setSending(true);
+    let res: LeaveSongResult;
+    try {
+      res = await leaveSong({
+        trackId: chosen.trackId,
+        country: chosen.country,
+        note,
+        language: locale,
+        website: honeypot.current?.value || undefined,
+      });
+    } catch {
+      res = { ok: false, urgent: looksUrgent, error: navigator.onLine ? "generic" : "notConnected" };
+    }
+    setSending(false);
+    if (res.urgent || looksUrgent) {
+      setUrgent(res.ok ? { song: res.song } : { error: errorText(res.error) });
+      return;
+    }
+    if (res.ok) {
+      onSent(res.song);
+      return;
+    }
+    setNoteError(errorText(res.error));
+    noteRef.current?.focus();
+  }
+
+  const length = [...note].length;
+  const searchMessage =
+    searchState === "loading"
+      ? t("searching")
+      : searchState === "none"
+        ? t("noResults")
+        : searchState === "offline"
+          ? t("offline")
+          : searchState === "error"
+            ? t("searchError")
+            : "";
+
+  return (
+    <div className="song-backdrop">
+      <div ref={rootRef} className="song-dialog" role="dialog" aria-modal="true" aria-labelledby={ids.title}>
+        <div className="song-dialog-head">
+          <h2 id={ids.title} className="song-dialog-title">
+            {t("leave")}
+          </h2>
+          <button type="button" className="song-hide" onClick={onQuickHide} title={tq("hint")}>
+            <EyeOffIcon size={18} />
+            <span className="sr-only sm:not-sr-only">{tq("button")}</span>
+          </button>
+          <button type="button" className="song-round" onClick={onClose} aria-label={t("close")}>
+            <CloseIcon />
+          </button>
+        </div>
+
+        {urgent ? (
+          <section className="mt-5" aria-labelledby="song-urgent-title">
+            <h3 id="song-urgent-title" className="flex items-start gap-2 text-2xl font-bold">
+              <AlertIcon className="mt-1 flex-none text-danger" size={24} />
+              {t("urgent.title")}
+            </h3>
+            <p className="mt-2">{t("urgent.body")}</p>
+            {urgent.error && <p className="song-message song-message-error">{urgent.error}</p>}
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link href="/help" className="song-btn song-btn-primary no-underline">
+                {tc("getHelpNow")}
+              </Link>
+              {urgent.song && (
+                <button type="button" className="song-btn song-btn-dark" onClick={() => onSent(urgent.song!)}>
+                  {t("urgent.continue")}
+                </button>
+              )}
+            </div>
+            {urgentNumbers}
+          </section>
+        ) : !chosen ? (
+          <div>
+            <label htmlFor={ids.search} className="song-field-label">
+              {t("searchLabel")}
+            </label>
+            <input
+              ref={searchRef}
+              id={ids.search}
+              className="song-input"
+              type="search"
+              placeholder={t("searchPlaceholder")}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="search"
+              aria-describedby={`${ids.search}-msg`}
+            />
+            <p id={`${ids.search}-msg`} className="song-message" role="status" aria-live="polite">
+              {searchMessage}
+            </p>
+            {searchState === "results" && (
+              <ul className="song-results" aria-label={t("resultsLabel")}>
+                {results.map((s) => (
+                  <li key={`${s.country}-${s.trackId}`}>
+                    <button type="button" className="song-result" onClick={() => choose(s)}>
+                      <Cover song={{ ...s, id: String(s.trackId), note: "" }} size={100} className="song-thumb" />
+                      <span className="song-result-text">
+                        <span className="song-result-title">{s.title}</span>
+                        <span className="song-result-artist">{s.artist}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ) : (
+          <form onSubmit={onSubmit} noValidate>
+            <div className="song-chosen">
+              <Cover song={{ ...chosen, id: String(chosen.trackId), note: "" }} size={100} className="song-thumb" />
+              <span className="song-result-text">
+                <span className="song-result-title">{chosen.title}</span>
+                <span className="song-result-artist">{chosen.artist}</span>
+              </span>
+              <button type="button" className="song-link-btn" onClick={change} aria-label={t("changeLabel", { title: chosen.title })}>
+                {t("change")}
+              </button>
+            </div>
+
+            <label htmlFor={ids.note} className="song-field-label">
+              {t("noteLabel")}
+            </label>
+            <textarea
+              ref={noteRef}
+              id={ids.note}
+              className="song-input"
+              placeholder={t("notePlaceholder")}
+              value={note}
+              maxLength={site.songNoteMaxLength}
+              rows={3}
+              onChange={(e) => {
+                setNote(e.target.value);
+                if (noteError) setNoteError(undefined);
+              }}
+              aria-invalid={noteError ? true : undefined}
+              aria-describedby={`${ids.counter}${noteError ? ` ${ids.noteMsg}` : ""}`}
+            />
+            <p id={ids.counter} className="song-counter">
+              <span aria-hidden="true">
+                {length}/{site.songNoteMaxLength}
+              </span>
+              <span className="sr-only">{t("counter", { count: length, max: site.songNoteMaxLength })}</span>
+            </p>
+            {noteError && (
+              <p id={ids.noteMsg} className="song-message song-message-error" role="alert">
+                {noteError}
+              </p>
+            )}
+
+            {/* Hidden from people; bots that fill every field get a fake "done" and nothing is saved. */}
+            <div className="song-honeypot" aria-hidden="true">
+              <label>
+                Website
+                <input ref={honeypot} type="text" name="website" tabIndex={-1} autoComplete="off" />
+              </label>
+            </div>
+
+            <button type="submit" className="song-btn song-btn-primary mt-5 w-full" disabled={sending}>
+              {sending ? t("sending") : t("submit")}
+            </button>
+            <p className="song-reassure">{t("reassure")}</p>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}

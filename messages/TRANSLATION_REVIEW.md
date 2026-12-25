@@ -17,6 +17,8 @@ Other machine-translated text outside these files:
 - `src/content/contacts.ts`: contact titles and notes (`*_id`, `*_zh`)
 - `src/content/research.ts`: `statement.id`, `statement.zh` and the who/where/when/sample labels
 - `src/lib/urgent.ts`: the Indonesian and Chinese urgent-word lists (ask a counsellor as well)
+- The `songs` section and the `staff.songs*` keys (Songs page, added 2026-12-25). Song notes
+  themselves are never translated: they show in the language the student wrote them in.
 
 ## What to check
 

@@ -33,6 +33,15 @@ export const site = {
   attachmentMaxPixels: 2048,
   /** Largest photo the server accepts, in bytes, after the browser has shrunk it. */
   attachmentMaxBytes: 1_200_000,
+  /** Longest note someone can leave with a song on the Songs page. */
+  songNoteMaxLength: 90,
+  /** New songs are refused while this many are still waiting for a teacher (stops a flood). */
+  songPendingMax: 300,
+  /**
+   * Show the SafeSpeak team's starter playlist (src/content/starter-playlist.ts) on the Songs page,
+   * labelled as picked by the team. Turn off once students have left enough songs.
+   */
+  starterPlaylist: true,
 } as const;
 
 /** Schools that receive reports. Keep in step with the check constraints in supabase/migrations. */

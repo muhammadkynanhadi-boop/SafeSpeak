@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { statuses } from "@/config/site";
 import { checkStatus, type StatusResult } from "@/app/[locale]/status/actions";
 import { followUpCodeSchema } from "@/lib/report-schema";
+import { SongsPromo } from "./SongsPromo";
 
 export function StatusForm() {
   const t = useTranslations("status");
@@ -101,6 +102,8 @@ export function StatusForm() {
           </section>
         )}
       </div>
+      {/* Outside the live region, so screen readers announce only the status. */}
+      {result?.ok && <SongsPromo />}
     </div>
   );
 }

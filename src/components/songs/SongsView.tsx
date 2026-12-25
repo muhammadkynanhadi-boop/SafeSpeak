@@ -1,0 +1,347 @@
+"use client";
+
+import "./songs.css";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import type { WallSong } from "@/lib/song-types";
+import { QUICK_HIDE_EVENT, useQuickHide } from "../QuickHide";
+import { LeaveSongDialog } from "./LeaveSongDialog";
+import { SongCard } from "./SongCard";
+import { SongPlayer } from "./SongPlayer";
+import { SongWall } from "./SongWall";
+
+/** Below this many songs, a calm row looks better than an endless wall that repeats them. */
+const WALL_MIN_SONGS = 5;
+const HIDDEN_KEY = "safespeak-songs-hidden";
+
+function subscribeReducedMotion(cb: () => void) {
+  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+const useReducedMotion = () =>
+  useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  );
+
+type Props = { initialSongs: WallSong[]; urgentNumbers: ReactNode };
+
+export function SongsView({ initialSongs, urgentNumbers }: Props) {
+  const t = useTranslations("songs");
+  const quickHide = useQuickHide();
+  const reducedMotion = useReducedMotion();
+
+  // The visitor's own pending songs: only in this tab, gone when they leave the page.
+  const [own, setOwn] = useState<WallSong[]>([]);
+  // Preview links that were dead and looked up again.
+  const [fixedPreview, setFixedPreview] = useState<Record<string, string>>({});
+  // Songs this visitor chose to hide. Kept only in this tab (sessionStorage), never sent anywhere.
+  const [hiddenIds, setHiddenIds] = useState<string[]>([]);
+  const [toast, setToast] = useState<WallSong | null>(null);
+  const songs = useMemo(
+    () =>
+      [...own, ...initialSongs]
+        .filter((s) => !hiddenIds.includes(s.id))
+        .map((s) => (fixedPreview[s.id] ? { ...s, preview: fixedPreview[s.id] } : s)),
+    [own, initialSongs, fixedPreview, hiddenIds],
+  );
+
+  const [current, setCurrent] = useState<WallSong | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [top, setTop] = useState(0);
+
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const currentRef = useRef<WallSong | null>(null);
+  const songsRef = useRef(songs);
+  const played = useRef(new Set<string>());
+  const retried = useRef(new Set<string>());
+  const opener = useRef<HTMLElement | null>(null);
+  const leaveButton = useRef<HTMLButtonElement>(null);
+  const playButton = useRef<HTMLButtonElement>(null);
+  // The short explanation under the title. Open every time the page opens; not remembered,
+  // so nothing on the device shows that this page was visited.
+  const [aboutOpen, setAboutOpen] = useState(true);
+
+  useEffect(() => {
+    songsRef.current = songs;
+  }, [songs]);
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(HIDDEN_KEY) ?? "[]");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from this tab's storage after hydration
+      if (Array.isArray(saved)) setHiddenIds(saved.filter((x) => typeof x === "string"));
+    } catch {
+      // Storage blocked (private mode): hiding still works for this visit.
+    }
+  }, []);
+
+  const saveHidden = useCallback((next: string[]) => {
+    setHiddenIds(next);
+    try {
+      sessionStorage.setItem(HIDDEN_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), 7000);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  // The page never scrolls; the wall starts right under the site header.
+  useLayoutEffect(() => {
+    document.documentElement.classList.add("songs-lock");
+    window.scrollTo(0, 0);
+    const header = document.querySelector<HTMLElement>("#app > header");
+    const measure = () => setTop(header ? Math.round(header.getBoundingClientRect().bottom) : 0);
+    measure();
+    const ro = header ? new ResizeObserver(measure) : null;
+    if (header) ro!.observe(header);
+    window.addEventListener("resize", measure);
+    return () => {
+      document.documentElement.classList.remove("songs-lock");
+      ro?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  /** Starts a song. Called from a tap or click, so the browser allows the sound. */
+  const start = useCallback((song: WallSong) => {
+    const a = audioRef.current;
+    if (!a) return;
+    currentRef.current = song;
+    played.current.add(song.id);
+    setCurrent(song);
+    setFailed(false);
+    a.src = song.preview;
+    a.play().catch(() => setPlaying(false));
+  }, []);
+
+  /** A random song, not repeating any until all have been played. */
+  const pickNext = useCallback((exceptId?: string): WallSong | null => {
+    const all = songsRef.current;
+    if (all.length === 0) return null;
+    let pool = all.filter((s) => s.id !== exceptId && !played.current.has(s.id));
+    if (pool.length === 0) {
+      played.current = new Set(exceptId ? [exceptId] : []);
+      pool = all.filter((s) => s.id !== exceptId);
+    }
+    if (pool.length === 0) pool = all;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }, []);
+
+  // One audio element for the whole page.
+  useEffect(() => {
+    const a = new Audio();
+    a.preload = "auto";
+    audioRef.current = a;
+    const onPlay = () => setPlaying(true);
+    const onPause = () => setPlaying(false);
+    const onEnded = () => {
+      const next = pickNext(currentRef.current?.id);
+      if (next) start(next);
+    };
+    const onError = async () => {
+      const song = currentRef.current;
+      if (!song || !a.getAttribute("src")) return;
+      setPlaying(false);
+      // A dead preview link: look the song up again by ID and retry once.
+      if (retried.current.has(song.id)) {
+        setFailed(true);
+        return;
+      }
+      retried.current.add(song.id);
+      try {
+        const res = await fetch(`/api/songs/lookup?${new URLSearchParams({ id: String(song.trackId), country: song.country })}`);
+        const body = (await res.json()) as { song: { preview: string } | null };
+        if (currentRef.current?.id !== song.id) return;
+        if (!res.ok || !body.song?.preview) throw new Error("no preview");
+        setFixedPreview((m) => ({ ...m, [song.id]: body.song!.preview }));
+        const fixed = { ...song, preview: body.song.preview };
+        currentRef.current = fixed;
+        setCurrent(fixed);
+        a.src = fixed.preview;
+        await a.play();
+      } catch {
+        if (currentRef.current?.id === song.id && a.paused) setFailed(true);
+      }
+    };
+    a.addEventListener("play", onPlay);
+    a.addEventListener("pause", onPause);
+    a.addEventListener("ended", onEnded);
+    a.addEventListener("error", onError);
+
+    // Quick hide stops the music at once, whatever is open.
+    const stop = () => a.pause();
+    window.addEventListener(QUICK_HIDE_EVENT, stop);
+    return () => {
+      window.removeEventListener(QUICK_HIDE_EVENT, stop);
+      a.removeEventListener("play", onPlay);
+      a.removeEventListener("pause", onPause);
+      a.removeEventListener("ended", onEnded);
+      a.removeEventListener("error", onError);
+      a.pause();
+      a.removeAttribute("src");
+      a.load();
+    };
+  }, [pickNext, start]);
+
+  function openSong(song: WallSong, from: HTMLElement) {
+    opener.current = from;
+    start(song);
+  }
+
+  function playMeOne(from: HTMLElement) {
+    const next = pickNext(currentRef.current?.id);
+    if (next) openSong(next, from);
+  }
+
+  function toggle() {
+    const a = audioRef.current;
+    if (!a || !current) return;
+    if (a.paused) {
+      setFailed(false);
+      if (!a.getAttribute("src")) a.src = current.preview;
+      a.play().catch(() => setPlaying(false));
+    } else {
+      a.pause();
+    }
+  }
+
+  /** Closing the player stops the music straight away. */
+  function closePlayer() {
+    audioRef.current?.pause();
+    currentRef.current = null;
+    setCurrent(null);
+    setPlaying(false);
+    setFailed(false);
+    const back = opener.current;
+    requestAnimationFrame(() => (back?.isConnected ? back : playButton.current)?.focus({ preventScroll: true }));
+  }
+
+  /** Takes a song off this visitor's wall. It stays hidden until the tab is closed. */
+  function hideSong(song: WallSong) {
+    saveHidden([...hiddenIds.filter((id) => id !== song.id), song.id]);
+    setToast(song);
+    closePlayer();
+  }
+
+  function undoHide() {
+    if (!toast) return;
+    saveHidden(hiddenIds.filter((id) => id !== toast.id));
+    setToast(null);
+  }
+
+  function closeLeave() {
+    setLeaving(false);
+    requestAnimationFrame(() => leaveButton.current?.focus({ preventScroll: true }));
+  }
+
+  function onSent(song: WallSong) {
+    setOwn((prev) => [song, ...prev]);
+    setLeaving(false);
+    opener.current = leaveButton.current;
+    start(song);
+  }
+
+  const overlay = current !== null || leaving;
+  const n = songs.length;
+
+  return (
+    <>
+      {/* The overlays sit outside .songs-root, whose own layer is under the site header. */}
+      <div className="songs-root" style={{ paddingTop: top }} inert={overlay || undefined}>
+        <div className="songs-bar">
+          <h1 className="songs-heading">{t("heading")}</h1>
+          <Link href="/report" className="songs-report">
+            {t("reportProblem")}
+          </Link>
+        </div>
+
+        {/* Always under the title; folds away with one tap, and opens again the same way. */}
+        <div className={`songs-about${aboutOpen ? "" : " is-closed"}`}>
+          <p id="songs-about-text" className="songs-about-text" hidden={!aboutOpen}>
+            {t("intro.text")}
+          </p>
+          <button
+            type="button"
+            className="songs-about-toggle"
+            aria-expanded={aboutOpen}
+            aria-controls="songs-about-text"
+            onClick={() => setAboutOpen((v) => !v)}
+          >
+            <span>{aboutOpen ? t("intro.hide") : t("intro.show")}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" className="songs-about-chevron">
+              <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        {n === 0 ? (
+          <div className="songs-empty">
+            <h2>{t("emptyTitle")}</h2>
+            <p>{t("emptyBody")}</p>
+          </div>
+        ) : n < WALL_MIN_SONGS ? (
+          <div className="songs-few" role="region" aria-label={t("fewLabel")}>
+            {songs.map((s) => (
+              <SongCard key={s.id} song={s} onClick={(e) => openSong(s, e.currentTarget)} />
+            ))}
+          </div>
+        ) : (
+          <SongWall songs={songs} onOpen={openSong} paused={overlay} reducedMotion={reducedMotion} />
+        )}
+
+        <p className="songs-toast" role="status" aria-live="polite" hidden={!toast}>
+          {toast && (
+            <>
+              <span>{t("hiddenToast", { title: toast.title })}</span>
+              <button type="button" className="songs-toast-undo" onClick={undoHide}>
+                {t("undo")}
+              </button>
+            </>
+          )}
+        </p>
+
+        <div className="songs-fab">
+          {n > 0 && (
+            <button ref={playButton} type="button" className="song-btn song-btn-primary" onClick={(e) => playMeOne(e.currentTarget)}>
+              {t("playOne")}
+            </button>
+          )}
+          <button ref={leaveButton} type="button" className="song-btn song-btn-dark" aria-haspopup="dialog" onClick={() => setLeaving(true)}>
+            {t("leave")}
+          </button>
+        </div>
+      </div>
+
+      {current && (
+        <SongPlayer
+          song={current}
+          playing={playing}
+          failed={failed}
+          audioRef={audioRef}
+          onToggle={toggle}
+          onAnother={() => {
+            const next = pickNext(current.id);
+            if (next) start(next);
+          }}
+          onClose={closePlayer}
+          onHide={() => hideSong(current)}
+          onQuickHide={quickHide}
+        />
+      )}
+      {leaving && !current && (
+        <LeaveSongDialog onClose={closeLeave} onSent={onSent} onQuickHide={quickHide} urgentNumbers={urgentNumbers} />
+      )}
+    </>
+  );
+}

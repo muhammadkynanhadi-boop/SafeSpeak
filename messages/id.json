@@ -35,6 +35,7 @@
     "status": "Cek status",
     "help": "Cari bantuan",
     "guide": "Panduan perundungan daring",
+    "songs": "Lagu",
     "map": "Peta kampus",
     "data": "Data",
     "privacy": "Privasi",
@@ -339,6 +340,69 @@
       "generic": "Terjadi kesalahan. Silakan coba lagi."
     }
   },
+  "songs": {
+    "title": "Lagu",
+    "heading": "Lagu untuk siapa pun yang lagi berat harinya.",
+    "reportProblem": "Laporkan masalah",
+    "playOne": "Putarkan satu",
+    "leave": "Tinggalkan lagu",
+    "wallLabel": "Dinding lagu. Geser, scroll, atau pakai tombol panah untuk berpindah.",
+    "fewLabel": "Lagu",
+    "songBy": "{title} oleh {artist}",
+    "emptyTitle": "Belum ada lagu di sini.",
+    "emptyBody": "Tinggalkan yang pertama.",
+    "play": "Putar",
+    "pause": "Jeda",
+    "another": "Lagu lain",
+    "close": "Tutup",
+    "deadLink": "Lagu ini lagi nggak bisa diputar. Coba yang lain.",
+    "pendingNote": "Cuma kamu yang bisa lihat ini sampai guru mengeceknya.",
+    "courtesy": "Cuplikan disediakan oleh iTunes.",
+    "searchLabel": "Lagu apa yang membantumu?",
+    "searchPlaceholder": "Judul atau penyanyi",
+    "searching": "Mencari…",
+    "noResults": "Versi yang bersih nggak ketemu. Coba lagu lain.",
+    "offline": "Pencarian butuh internet. Cek koneksimu.",
+    "searchError": "Pencarian lagi nggak jalan. Coba lagi sebentar lagi.",
+    "resultsLabel": "Hasil pencarian",
+    "change": "Ganti",
+    "changeLabel": "Ganti lagu: {title}",
+    "noteLabel": "Tulis sesuatu untuk siapa pun yang menemukannya",
+    "notePlaceholder": "Nyanyikan aja, fals juga nggak apa-apa.",
+    "counter": "{count} dari {max} karakter",
+    "submit": "Tempel di dinding",
+    "sending": "Mengirim…",
+    "reassure": "Nggak perlu nama. Guru mengeceknya dulu sebelum orang lain bisa lihat.",
+    "errors": {
+      "empty": "Tulis beberapa kata dulu.",
+      "contact": "Jangan tulis link, username, atau nomor HP.",
+      "tooLong": "Maksimal {max} karakter.",
+      "unavailable": "Lagu ini nggak bisa ditambahkan. Pilih lagu lain.",
+      "tooMany": "Kamu sudah meninggalkan beberapa lagu. Coba lagi satu jam lagi.",
+      "busy": "Guru lagi punya banyak lagu untuk dicek. Coba lagi besok.",
+      "notConnected": "Lagu belum bisa disimpan sekarang. Coba lagi nanti.",
+      "generic": "Ada yang salah. Coba lagi."
+    },
+    "urgent": {
+      "title": "Kedengarannya kamu lagi berat banget sekarang.",
+      "body": "Kamu nggak harus menanggungnya sendirian. Ngobrol sama orang yang kamu percaya hari ini, atau hubungi salah satu nomor ini.",
+      "continue": "Lihat laguku"
+    },
+    "promo": {
+      "title": "Lagu untuk hari yang berat",
+      "body": "Playlist kecil dari orang-orang yang ngerti rasanya. Putar kapan pun kamu butuh jeda.",
+      "button": "Buka Lagu"
+    },
+    "intro": {
+      "text": "Playlist kecil yang dikumpulkan oleh orang-orang yang ngerti rasanya. Putar kapan pun kamu butuh jeda, atau tinggalkan lagu yang pernah bantu kamu bertahan.",
+      "hide": "Tutup",
+      "show": "Tentang playlist ini"
+    },
+    "curatedNote": "Dipilih oleh tim SafeSpeak.",
+    "hideSong": "Sembunyikan lagu ini",
+    "hiddenToast": "Disembunyikan dari dindingmu: {title}",
+    "undo": "Batalkan"
+  },
   "guide": {
     "title": "Panduan perundungan daring",
     "lead": "Perundungan daring terjadi ketika seseorang memakai grup chat, media sosial, gim, atau platform kelas untuk menyakiti, mengancam, mempermalukan, atau mengucilkan orang lain, sering kali berulang-ulang.",
@@ -536,6 +600,23 @@
     "feedbackFromPage": "Halaman kritik dan saran",
     "feedbackFromReport": "Setelah mengirim laporan",
     "feedbackRating": "Nilai {rating}/5 · {word}",
-    "feedbackUnreadable": "Pesan ini tidak bisa didekripsi."
+    "feedbackUnreadable": "Pesan ini tidak bisa didekripsi.",
+    "songsTitle": "Lagu",
+    "songsLead": "Lagu yang ditinggalkan di halaman Lagu. Tidak ada yang tampil di dinding sebelum disetujui di sini.",
+    "songsUrgentNote": "Lagu bertanda mendesak ditandai oleh pengecekan kata otomatis. Pengecekan otomatis bisa terlewat, jadi baca setiap pesan sebelum menyetujuinya. Jika ada pesan yang mengkhawatirkan, ikuti prosedur perlindungan siswa di sekolah Anda.",
+    "songsTab": {
+      "pending": "Menunggu",
+      "approved": "Di dinding",
+      "rejected": "Ditolak"
+    },
+    "songsEmpty": "Tidak ada apa-apa di sini.",
+    "songsLoadError": "Lagu tidak bisa dimuat. Jika ini pengaturan baru, jalankan supabase/migrations/20261225000000_songs.sql.",
+    "songsPlay": "Putar",
+    "songsPause": "Jeda",
+    "songsApprove": "Setujui",
+    "songsReject": "Tolak",
+    "songsRemove": "Hapus",
+    "songsRemoveTitle": "Hapus lagu ini?",
+    "songsRemoveBody": "Lagu dihapus permanen dan tidak bisa dikembalikan."
   }
 }

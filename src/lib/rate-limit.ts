@@ -13,6 +13,8 @@ export const limits = {
   message: 60,
   /** Feedback (kritik dan saran) messages. */
   feedback: 10,
+  /** Songs left on the Songs page. */
+  song: 3,
 } as const;
 
 /**
