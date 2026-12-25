@@ -65,7 +65,8 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   /** Songs played from search, as wall songs with their own quote (the same quote every time). */
   const toListened = useCallback(
     (metas: SongMeta[], onWall: Set<string>): WallSong[] => {
-      const fresh = metas.filter((m) => !onWall.has(`${m.country}-${m.trackId}`));
+      // Oldest first, so earlier songs keep their quotes when new ones are played.
+      const fresh = metas.filter((m) => !onWall.has(`${m.country}-${m.trackId}`)).reverse();
       const quotes = quotesFor(fresh, lang, visit);
       return fresh.map((m) => {
         const key = `${m.country}-${m.trackId}`;
@@ -277,7 +278,8 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
     const onWall = songsRef.current.find((s) => `${s.country}-${s.trackId}` === key && !s.listened);
     // Worked out the same way as the wall, so the player and the card show the same quote.
     const wallKeys = new Set(songsRef.current.filter((s) => !s.listened).map((s) => `${s.country}-${s.trackId}`));
-    const withThis = [meta, ...tasteRef.current.listened.filter((m) => `${m.country}-${m.trackId}` !== key)];
+    const known = tasteRef.current.listened.some((m) => `${m.country}-${m.trackId}` === key);
+    const withThis = known ? tasteRef.current.listened : [meta, ...tasteRef.current.listened];
     const song: WallSong = onWall ?? toListened(withThis, wallKeys).find((s) => s.id === `listened-${key}`)!;
     // start() records the play; this also puts it on the visitor's own wall.
     if (!onWall) recordListen(meta, 0, true);

@@ -54,7 +54,8 @@ describe("taste", () => {
     t = addListen(t, song("a", "A", "Pop"), 1, true);
     t = addListen(t, song("bb", "B", "Pop"), 1, true);
     t = addListen(t, song("a", "A", "Pop"), 1, true);
-    expect(t.listened.map((s) => s.title)).toEqual(["a", "bb"]);
+    // Playing "a" again doesn't move it: the list keeps the order songs were first played in.
+    expect(t.listened.map((s) => s.title)).toEqual(["bb", "a"]);
   });
 
   it("matches the same artist and genre across stores", () => {
@@ -70,10 +71,16 @@ describe("taste", () => {
 
   it("gives each song the same quote every time, and different songs different quotes", () => {
     const songs = Array.from({ length: 24 }, (_, i) => ({ ...song(`s${i}`, "A", "Pop"), trackId: 1000 + i * 7919 }));
-    const a = quotesFor(songs, "en");
-    const b = quotesFor([...songs].reverse(), "en");
-    expect([...a.entries()].sort()).toEqual([...b.entries()].sort());
+    const a = quotesFor(songs, "en", 7);
     expect(new Set(a.values()).size).toBe(24);
+    // Adding songs never changes the quotes earlier songs already have.
+    for (let n = 1; n < songs.length; n++) {
+      const part = quotesFor(songs.slice(0, n), "en", 7);
+      for (const [k, v] of part) expect(a.get(k)).toBe(v);
+    }
+    // The same visit gives the same quotes; another visit can give other ones.
+    expect([...quotesFor(songs, "en", 7)]).toEqual([...a]);
+    expect([...quotesFor(songs, "en", 8)]).not.toEqual([...a]);
   });
 
   it("connects quotes to the song's title, then its genre", () => {

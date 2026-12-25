@@ -11,7 +11,7 @@ export type Taste = {
   artists: Record<string, number>;
   genres: Record<string, number>;
   countries: Record<string, number>;
-  /** Songs played from search, newest first, shown on this visitor's own wall. */
+  /** Songs played from search, newest first (by first play), shown on this visitor's own wall. */
   listened: SongMeta[];
 };
 
@@ -83,9 +83,10 @@ function bump(map: Record<string, number>, key: string | undefined, by: number):
 export function addListen(taste: Taste, song: SongMeta, weight = 1, fromSearch = false): Taste {
   let artists = taste.artists;
   for (const a of artistKeys(song)) artists = bump(artists, a, weight);
-  const listened = fromSearch
-    ? [song, ...taste.listened.filter((s) => !(s.trackId === song.trackId && s.country === song.country))].slice(0, MAX_LISTENED)
-    : taste.listened;
+  // Newest first, by when a song was first played; playing it again doesn't move it, so the
+  // quotes already shown for earlier songs never change during a visit.
+  const known = taste.listened.some((s) => s.trackId === song.trackId && s.country === song.country);
+  const listened = fromSearch && !known ? [song, ...taste.listened].slice(0, MAX_LISTENED) : taste.listened;
   return {
     artists,
     genres: bump(taste.genres, genreFamily(song.genre), weight),
@@ -224,16 +225,16 @@ function quoteById(id: string): Quote {
 /**
  * The quote for each song played from search, in the page language. It connects to the song
  * (a theme word in its title, or its genre), the same song always gets the same quote, and
- * songs on the same wall get different quotes whenever possible. Within one visit the same song
- * keeps its quote; a new visit (a refresh) can give it another one.
+ * songs on the same wall get different quotes whenever possible. Pass the songs oldest first:
+ * within one visit a song keeps its quote; a new visit (a refresh) can give it another one.
  */
 export function quotesFor(songs: SongMeta[], lang: keyof Quote, visit = 0): Map<string, string> {
   const out = new Map<string, string>();
   const used = new Set<string>();
-  const keyed = songs
-    // `visit` is new each time the page opens, so the quotes change on a refresh but not during a visit.
-    .map((s) => ({ s, key: `${s.country}-${s.trackId}`, h: hashKey(`${s.country}-${s.trackId}|${visit}`) }))
-    .sort((a, b) => a.h - b.h || a.key.localeCompare(b.key));
+  // `visit` is new each time the page opens, so the quotes change on a refresh but not during a
+  // visit. Songs come oldest first: one that already has a quote keeps it, a newer one takes the
+  // next free quote.
+  const keyed = songs.map((s) => ({ s, key: `${s.country}-${s.trackId}`, h: hashKey(`${s.country}-${s.trackId}|${visit}`) }));
   for (const { s, key, h } of keyed) {
     if (out.has(key)) continue;
     let chosen: string | undefined;
