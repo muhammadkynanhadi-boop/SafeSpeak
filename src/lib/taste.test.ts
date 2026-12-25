@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { addListen, artistsOf, emptyTaste, genreFamily, pickWeighted, readTaste, regionOf, scoreSong } from "./taste";
+import { addListen, artistsOf, emptyTaste, genreFamily, pickWeighted, quoteIndexFor, readTaste, regionOf, scoreSong } from "./taste";
+import { searchQuotes } from "@/content/search-quotes";
+import { songNoteError } from "./song-note";
+import { detectUrgent } from "./urgent";
 import type { WallSong } from "./song-types";
 
 const song = (id: string, artist: string, genre: string, country: "id" | "tw" | "us" = "us"): WallSong => ({
@@ -62,6 +65,28 @@ describe("taste", () => {
     expect(regionOf(fromSearch)).toBe("zh");
     const t = addListen(emptyTaste(), fromSearch, 1, true);
     expect(scoreSong(t, onWall)).toBeGreaterThan(scoreSong(t, song("c", "Tulus", "Pop", "id")) + 10);
+  });
+
+  it("gives each song the same quote every time, and different songs different quotes", () => {
+    const songs = Array.from({ length: 24 }, (_, i) => ({ ...song(`s${i}`, "A", "Pop"), trackId: 1000 + i * 7919 }));
+    const a = quoteIndexFor(songs, searchQuotes.length);
+    const b = quoteIndexFor([...songs].reverse(), searchQuotes.length);
+    expect([...a.entries()].sort()).toEqual([...b.entries()].sort());
+    expect(new Set(a.values()).size).toBe(24);
+    // On its own, a song gets the same quote as when it's among others (unless it had to move).
+    const alone = quoteIndexFor([songs[0]], searchQuotes.length);
+    expect(alone.size).toBe(1);
+  });
+
+  it("has search quotes that are short, clean and calm in every language", () => {
+    expect(searchQuotes.length).toBeGreaterThanOrEqual(50);
+    for (const q of searchQuotes) {
+      for (const line of [q.en, q.id, q["zh-TW"]]) {
+        expect(songNoteError(line), line).toBeUndefined();
+        expect(detectUrgent(line).urgent, line).toBe(false);
+      }
+    }
+    expect(new Set(searchQuotes.map((q) => q.en)).size).toBe(searchQuotes.length);
   });
 
   it("ignores malformed stored data", () => {

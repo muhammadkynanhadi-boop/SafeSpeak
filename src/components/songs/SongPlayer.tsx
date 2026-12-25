@@ -15,22 +15,64 @@ type Props = {
   onToggle: () => void;
   onAnother: () => void;
   onClose: () => void;
+  /** Where the chosen part starts, in seconds (set by dragging the bar). */
+  clipStart: RefObject<number>;
+  clipLength: ClipLength;
+  repeat: boolean;
+  onSeek: (seconds: number) => void;
+  onClipLength: (length: ClipLength) => void;
+  onRepeat: () => void;
   /** Takes this song off the visitor's own wall. */
   onHide: () => void;
   onQuickHide: () => void;
+};
+
+/** How long the chosen part plays: 10 or 20 seconds, or null for the rest of the preview. */
+export type ClipLength = 10 | 20 | null;
+const LENGTHS: ClipLength[] = [10, 20, null];
+/** Apple previews are about 30 seconds; used until the real length is known. */
+const PREVIEW_S = 30;
+
+const clock = (s: number) => {
+  const v = Math.max(0, Math.floor(s));
+  return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}`;
 };
 
 const RING_R = 38;
 const RING_C = 2 * Math.PI * RING_R;
 
 /** Full-screen player: blurred cover behind, the record slides out and spins while playing. */
-export function SongPlayer({ song, playing, failed, audioRef, onToggle, onAnother, onClose, onHide, onQuickHide }: Props) {
+export function SongPlayer({
+  song,
+  playing,
+  failed,
+  audioRef,
+  onToggle,
+  onAnother,
+  onClose,
+  clipStart,
+  clipLength,
+  repeat,
+  onSeek,
+  onClipLength,
+  onRepeat,
+  onHide,
+  onQuickHide,
+}: Props) {
   const t = useTranslations("songs");
   const tq = useTranslations("quickHide");
   const tc = useTranslations("common");
   const rootRef = useRef<HTMLDivElement>(null);
   const playRef = useRef<HTMLButtonElement>(null);
   const ringRef = useRef<SVGCircleElement>(null);
+  const barRef = useRef<HTMLInputElement>(null);
+  const nowRef = useRef<HTMLSpanElement>(null);
+  const totalRef = useRef<HTMLSpanElement>(null);
+  const dragging = useRef(false);
+  const lengthRef = useRef(clipLength);
+  useEffect(() => {
+    lengthRef.current = clipLength;
+  }, [clipLength]);
   const [out, setOut] = useState(false);
 
   useFocusTrap(rootRef, playRef);
@@ -53,12 +95,26 @@ export function SongPlayer({ song, playing, failed, audioRef, onToggle, onAnothe
         const total = Number.isFinite(a.duration) && a.duration > 0 ? a.duration : 30;
         const p = Math.min(1, a.currentTime / total);
         ring.style.strokeDashoffset = String(RING_C * (1 - p));
+        // The bar: where the song is now, and the part that will play highlighted.
+        const bar = barRef.current;
+        if (bar) {
+          bar.max = String(Math.round(total * 10) / 10);
+          if (!dragging.current) bar.value = String(a.currentTime);
+          const from = clipStart.current ?? 0;
+          const to = lengthRef.current === null ? total : Math.min(total, from + lengthRef.current);
+          bar.style.setProperty("--from", `${(from / total) * 100}%`);
+          bar.style.setProperty("--to", `${(to / total) * 100}%`);
+          bar.style.setProperty("--now", `${p * 100}%`);
+          bar.setAttribute("aria-valuetext", `${clock(a.currentTime)} / ${clock(total)}`);
+        }
+        if (nowRef.current) nowRef.current.textContent = clock(a.currentTime);
+        if (totalRef.current) totalRef.current.textContent = clock(total);
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [audioRef]);
+  }, [audioRef, clipStart]);
 
   const label = playing ? t("pause") : t("play");
 
@@ -87,11 +143,10 @@ export function SongPlayer({ song, playing, failed, audioRef, onToggle, onAnothe
         </div>
 
         <div className="song-text">
-          {/* A song opened from search has no note: its title is the big line instead. */}
           <p id="song-player-note" className="song-big-note">
-            {song.listened ? song.title : song.note}
+            {song.note}
           </p>
-          {!song.listened && <p className="song-title">{song.title}</p>}
+          <p className="song-title">{song.title}</p>
           <p className="song-artist">{song.artist}</p>
           {song.pending && <p className="song-pending">{t("pendingNote")}</p>}
           {song.curated && <p className="song-curated">{t("curatedNote")}</p>}
@@ -133,6 +188,50 @@ export function SongPlayer({ song, playing, failed, audioRef, onToggle, onAnothe
             <a className="song-apple" href={song.url} target="_blank" rel="noopener noreferrer">
               Apple Music<span className="sr-only"> {tc("opensNewTab")}</span>
             </a>
+          </div>
+
+          {/* Which part plays, and for how long. Apple previews are 30 seconds. */}
+          <div className="song-scrub">
+            <input
+              ref={barRef}
+              type="range"
+              className="song-bar"
+              min={0}
+              max={PREVIEW_S}
+              step={0.5}
+              defaultValue={0}
+              aria-label={t("clip.bar")}
+              onPointerDown={() => (dragging.current = true)}
+              onPointerUp={() => (dragging.current = false)}
+              onPointerCancel={() => (dragging.current = false)}
+              onChange={(e) => onSeek(Number(e.currentTarget.value))}
+            />
+            <p className="song-times" aria-hidden="true">
+              <span ref={nowRef}>0:00</span>
+              <span ref={totalRef}>{clock(PREVIEW_S)}</span>
+            </p>
+          </div>
+          <div className="song-clip" role="group" aria-label={t("clip.playFor")}>
+            <span className="song-clip-label" aria-hidden="true">
+              {t("clip.playFor")}
+            </span>
+            {LENGTHS.map((len) => (
+              <button
+                key={String(len)}
+                type="button"
+                className="song-chip"
+                aria-pressed={clipLength === len}
+                onClick={() => onClipLength(len)}
+              >
+                {len === null ? t("clip.full") : t("clip.seconds", { n: len })}
+              </button>
+            ))}
+            <button type="button" className="song-chip song-chip-repeat" aria-pressed={repeat} onClick={onRepeat}>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 11V9a3 3 0 0 1 3-3h11m0 0-3-3m3 3-3 3M20 13v2a3 3 0 0 1-3 3H6m0 0 3 3m-3-3 3-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {t("clip.repeat")}
+            </button>
           </div>
 
           <button type="button" className="song-hide-song" onClick={onHide}>

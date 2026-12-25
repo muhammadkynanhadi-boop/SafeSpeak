@@ -429,6 +429,13 @@
       "on": "Play me one follows what you play",
       "forget": "Forget",
       "forgetLabel": "Forget what you've played in this tab"
+    },
+    "clip": {
+      "bar": "Choose which part of the song plays",
+      "playFor": "Play for",
+      "full": "Full",
+      "seconds": "{n}s",
+      "repeat": "Repeat"
     }
   },
   "guide": {

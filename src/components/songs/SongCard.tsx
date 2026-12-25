@@ -48,6 +48,7 @@ export const SongCard = forwardRef<HTMLButtonElement, CardProps>(function SongCa
     <button ref={ref} type="button" className="song-card" {...props}>
       <span className="song-cover">
         <Cover song={song} size={400} className="song-cover-img" style={{ width: "100%", height: "100%" }} />
+        {song.listened && <span className="song-card-tag">{t("listened.note")}</span>}
       </span>
       <span className="song-card-note">{song.note}</span>
       <span className="sr-only">. {t("songBy", { title: song.title, artist: song.artist })}</span>

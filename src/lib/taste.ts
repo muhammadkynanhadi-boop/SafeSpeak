@@ -123,6 +123,35 @@ export function pickWeighted<T extends WallSong>(pool: T[], taste: Taste, random
   return pool[pool.length - 1];
 }
 
+/** A small, stable number for a song: the same song always gives the same number. */
+function hashKey(key: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+/**
+ * Which quote each song gets. A song keeps its own quote; when two songs on the same wall would
+ * share one, the second moves on to the next free quote (songs are handled in a fixed order, so
+ * the result doesn't depend on the order they were played in).
+ */
+export function quoteIndexFor(songs: SongMeta[], quoteCount: number): Map<string, number> {
+  const out = new Map<string, number>();
+  if (quoteCount <= 0) return out;
+  const keyed = songs
+    .map((s) => ({ key: `${s.country}-${s.trackId}`, h: hashKey(`${s.country}-${s.trackId}`) }))
+    .sort((a, b) => a.h - b.h || a.key.localeCompare(b.key));
+  const used = new Set<number>();
+  for (const { key, h } of keyed) {
+    if (out.has(key)) continue;
+    let i = h % quoteCount;
+    for (let tries = 0; used.has(i) && tries < quoteCount; tries++) i = (i + 1) % quoteCount;
+    used.add(i);
+    out.set(key, i);
+  }
+  return out;
+}
+
 /** Reads the profile back from this tab, ignoring anything malformed. */
 export function readTaste(raw: string | null): Taste {
   try {

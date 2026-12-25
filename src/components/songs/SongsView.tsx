@@ -2,15 +2,16 @@
 
 import "./songs.css";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { SongMeta, WallSong } from "@/lib/song-types";
 import { QUICK_HIDE_EVENT, useQuickHide } from "../QuickHide";
 import { LeaveSongDialog } from "./LeaveSongDialog";
 import { SongTicker } from "./SongTicker";
-import { addListen, emptyTaste, hasTaste, pickWeighted, readTaste, TASTE_KEY, type Taste } from "@/lib/taste";
+import { addListen, emptyTaste, hasTaste, pickWeighted, quoteIndexFor, readTaste, TASTE_KEY, type Taste } from "@/lib/taste";
+import { searchQuotes, type Quote } from "@/content/search-quotes";
 import { SongCard } from "./SongCard";
-import { SongPlayer } from "./SongPlayer";
+import { SongPlayer, type ClipLength } from "./SongPlayer";
 import { SongWall } from "./SongWall";
 
 /** Below this many songs, a calm row looks better than an endless wall that repeats them. */
@@ -56,16 +57,28 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   const tasteRef = useRef(taste);
   // Saved back to the tab only after something was played or forgotten, never on first load.
   const tasteDirty = useRef(false);
+  const locale = useLocale();
+  const lang: keyof Quote = locale === "id" ? "id" : locale === "zh-TW" ? "zh-TW" : "en";
+  /** Songs played from search, as wall songs with their own quote (the same quote every time). */
+  const toListened = useCallback(
+    (metas: SongMeta[], onWall: Set<string>): WallSong[] => {
+      const fresh = metas.filter((m) => !onWall.has(`${m.country}-${m.trackId}`));
+      const quotes = quoteIndexFor(fresh, searchQuotes.length);
+      return fresh.map((m) => {
+        const key = `${m.country}-${m.trackId}`;
+        return { ...m, id: `listened-${key}`, note: searchQuotes[quotes.get(key) ?? 0][lang], listened: true };
+      });
+    },
+    [lang],
+  );
   const songs = useMemo(() => {
     const onWall = new Set([...own, ...initialSongs].map((s) => `${s.country}-${s.trackId}`));
     // Songs played from search show on this visitor's own wall only, unless they're already on it.
-    const listened: WallSong[] = taste.listened
-      .filter((m) => !onWall.has(`${m.country}-${m.trackId}`))
-      .map((m) => ({ ...m, id: `listened-${m.country}-${m.trackId}`, note: t("listened.note"), listened: true }));
+    const listened = toListened(taste.listened, onWall);
     return [...own, ...listened, ...initialSongs]
       .filter((s) => !hiddenIds.includes(s.id))
       .map((s) => (fixedPreview[s.id] ? { ...s, preview: fixedPreview[s.id] } : s));
-  }, [own, initialSongs, fixedPreview, hiddenIds, taste.listened, t]);
+  }, [own, initialSongs, fixedPreview, hiddenIds, taste.listened, toListened]);
 
   const [current, setCurrent] = useState<WallSong | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -76,6 +89,15 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   const [top, setTop] = useState(0);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  // Which part of the 30-second preview plays: from clipStart, for clipLength seconds (null = to
+  // the end), and whether it repeats. Kept for the next song too, but never saved.
+  const clipStart = useRef(0);
+  const [clipLength, setClipLength] = useState<ClipLength>(null);
+  const [repeat, setRepeat] = useState(false);
+  const clipRef = useRef<{ length: ClipLength; repeat: boolean }>({ length: null, repeat: false });
+  useEffect(() => {
+    clipRef.current = { length: clipLength, repeat };
+  }, [clipLength, repeat]);
   const currentRef = useRef<WallSong | null>(null);
   const songsRef = useRef(songs);
   const played = useRef(new Set<string>());
@@ -165,6 +187,7 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   const start = useCallback((song: WallSong) => {
     const a = audioRef.current;
     if (!a) return;
+    clipStart.current = 0;
     currentRef.current = song;
     played.current.add(song.id);
     recordListen(song);
@@ -197,11 +220,23 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
     audioRef.current = a;
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
-    const onEnded = () => {
+    /** The chosen part is over: play it again when repeating, otherwise move on. */
+    const partDone = () => {
+      if (clipRef.current.repeat) {
+        a.currentTime = clipStart.current;
+        a.play().catch(() => setPlaying(false));
+        return;
+      }
       if (currentRef.current) recordListen(currentRef.current, 1);
       const next = pickNext(currentRef.current?.id);
       if (next) start(next);
     };
+    const onEnded = () => partDone();
+    const onTime = () => {
+      const { length } = clipRef.current;
+      if (length !== null && !a.paused && a.currentTime >= clipStart.current + length) partDone();
+    };
+    a.addEventListener("timeupdate", onTime);
     const onError = async () => {
       const song = currentRef.current;
       if (!song || !a.getAttribute("src")) return;
@@ -240,6 +275,7 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
       a.removeEventListener("play", onPlay);
       a.removeEventListener("pause", onPause);
       a.removeEventListener("ended", onEnded);
+      a.removeEventListener("timeupdate", onTime);
       a.removeEventListener("error", onError);
       a.pause();
       a.removeAttribute("src");
@@ -259,7 +295,10 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   function openFromSearch(meta: SongMeta) {
     const key = `${meta.country}-${meta.trackId}`;
     const onWall = songsRef.current.find((s) => `${s.country}-${s.trackId}` === key && !s.listened);
-    const song: WallSong = onWall ?? { ...meta, id: `listened-${key}`, note: t("listened.note"), listened: true };
+    // Worked out the same way as the wall, so the player and the card show the same quote.
+    const wallKeys = new Set(songsRef.current.filter((s) => !s.listened).map((s) => `${s.country}-${s.trackId}`));
+    const withThis = [meta, ...tasteRef.current.listened.filter((m) => `${m.country}-${m.trackId}` !== key)];
+    const song: WallSong = onWall ?? toListened(withThis, wallKeys).find((s) => s.id === `listened-${key}`)!;
     // start() records the play; this also puts it on the visitor's own wall.
     if (!onWall) recordListen(meta, 0, true);
     setDialog(null);
@@ -430,6 +469,17 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
             if (next) start(next);
           }}
           onClose={closePlayer}
+          clipStart={clipStart}
+          clipLength={clipLength}
+          repeat={repeat}
+          onSeek={(time) => {
+            const a = audioRef.current;
+            if (!a) return;
+            a.currentTime = time;
+            clipStart.current = time;
+          }}
+          onClipLength={setClipLength}
+          onRepeat={() => setRepeat((r) => !r)}
           onHide={() => hideSong(current)}
           onQuickHide={quickHide}
         />
