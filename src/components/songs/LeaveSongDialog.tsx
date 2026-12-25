@@ -16,6 +16,8 @@ import { useFocusTrap } from "./useFocusTrap";
 type Props = {
   /** "leave": pick a song and write a note. "listen": search and play previews only; nothing is saved. */
   mode?: "leave" | "listen";
+  /** Called when a preview starts, so "Play me one" can follow what this visitor plays (in this tab only). */
+  onListen?: (song: SongMeta) => void;
   onClose: () => void;
   onSent: (song: WallSong) => void;
   onQuickHide: () => void;
@@ -33,7 +35,7 @@ const keyOf = (s: SongMeta) => `${s.country}-${s.trackId}`;
  * Listening before choosing: one Apple preview at a time, streamed and never stored. It stops
  * at once on Quick hide, and when the dialog closes (including after the song is sent).
  */
-function usePreview() {
+function usePreview(onStart?: (song: SongMeta) => void) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const [playingKey, setPlayingKey] = useState<string | null>(null);
   const [failedKey, setFailedKey] = useState<string | null>(null);
@@ -72,20 +74,21 @@ function usePreview() {
       setFailedKey(null);
       // Show "playing" straight away; previews can take a moment to start.
       setPlayingKey(key);
+      onStart?.(song);
       a.play().catch((err: unknown) => {
         if (err instanceof DOMException && err.name === "AbortError") return; // another song was started
         setPlayingKey(null);
         setFailedKey(key);
       });
     },
-    [playingKey, stop],
+    [playingKey, stop, onStart],
   );
 
   return { playingKey, failedKey, toggle, stop };
 }
 
 /** "Leave a song": search Apple, pick a song, write a short note. No name, no "To" field. */
-export function LeaveSongDialog({ mode: startMode = "leave", onClose, onSent, onQuickHide, urgentNumbers }: Props) {
+export function LeaveSongDialog({ mode: startMode = "leave", onListen, onClose, onSent, onQuickHide, urgentNumbers }: Props) {
   const t = useTranslations("songs");
   const tq = useTranslations("quickHide");
   const tc = useTranslations("common");
@@ -108,7 +111,7 @@ export function LeaveSongDialog({ mode: startMode = "leave", onClose, onSent, on
   const honeypot = useRef<HTMLInputElement>(null);
 
   useFocusTrap(rootRef, searchRef);
-  const preview = usePreview();
+  const preview = usePreview(onListen);
 
   /** Round play/pause button for one song. */
   const playButton = (song: SongMeta) => {

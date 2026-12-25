@@ -417,8 +417,17 @@
       "label": "搜尋任何一首想聽的歌",
       "leaveIt": "留下它",
       "leaveItLabel": "把 {title} 留在牆上並寫一句話",
-      "reassure": "只是聽聽：不會儲存，也不會出現在牆上。",
+      "reassure": "只是聽聽：SafeSpeak 不會儲存。你在這裡播的歌只會影響你自己的推薦，而且只在這個分頁。",
       "credit": "試聽由 Apple Music 提供。"
+    },
+    "listened": {
+      "note": "你播過這首",
+      "player": "只有你看得到這首，它來自你的搜尋。"
+    },
+    "taste": {
+      "on": "「幫我放一首」會跟著你聽的歌走",
+      "forget": "忘掉",
+      "forgetLabel": "忘掉這個分頁裡播過的歌"
     }
   },
   "guide": {

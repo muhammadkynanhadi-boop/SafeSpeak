@@ -417,8 +417,17 @@
       "label": "Cari lagu apa aja buat didengerin",
       "leaveIt": "Tinggalkan",
       "leaveItLabel": "Tinggalkan {title} di dinding dengan catatan",
-      "reassure": "Cuma dengerin: gak ada yang disimpan dan gak ada yang masuk ke dinding.",
+      "reassure": "Cuma dengerin: gak ada yang disimpan di SafeSpeak. Lagu yang kamu putar di sini cuma ngatur pilihan lagu buat kamu sendiri, di tab ini.",
       "credit": "Cuplikan lagu dari Apple Music."
+    },
+    "listened": {
+      "note": "Kamu putar lagu ini",
+      "player": "Cuma kamu yang lihat ini. Kamu memutarnya dari pencarian."
+    },
+    "taste": {
+      "on": "Putarkan satu ngikutin lagu yang kamu putar",
+      "forget": "Lupakan",
+      "forgetLabel": "Lupakan lagu yang kamu putar di tab ini"
     }
   },
   "guide": {

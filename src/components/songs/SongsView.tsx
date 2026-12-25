@@ -4,10 +4,11 @@ import "./songs.css";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type { WallSong } from "@/lib/song-types";
+import type { SongMeta, WallSong } from "@/lib/song-types";
 import { QUICK_HIDE_EVENT, useQuickHide } from "../QuickHide";
 import { LeaveSongDialog } from "./LeaveSongDialog";
 import { SongTicker } from "./SongTicker";
+import { addListen, emptyTaste, hasTaste, pickWeighted, readTaste, TASTE_KEY, type Taste } from "@/lib/taste";
 import { SongCard } from "./SongCard";
 import { SongPlayer } from "./SongPlayer";
 import { SongWall } from "./SongWall";
@@ -15,6 +16,14 @@ import { SongWall } from "./SongWall";
 /** Below this many songs, a calm row looks better than an endless wall that repeats them. */
 const WALL_MIN_SONGS = 5;
 const HIDDEN_KEY = "safespeak-songs-hidden";
+
+function safeGet(key: string): string | null {
+  try {
+    return sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
 
 function subscribeReducedMotion(cb: () => void) {
   const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -42,13 +51,21 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   // Songs this visitor chose to hide. Kept only in this tab (sessionStorage), never sent anywhere.
   const [hiddenIds, setHiddenIds] = useState<string[]>([]);
   const [toast, setToast] = useState<WallSong | null>(null);
-  const songs = useMemo(
-    () =>
-      [...own, ...initialSongs]
-        .filter((s) => !hiddenIds.includes(s.id))
-        .map((s) => (fixedPreview[s.id] ? { ...s, preview: fixedPreview[s.id] } : s)),
-    [own, initialSongs, fixedPreview, hiddenIds],
-  );
+  // "Your algorithm": what this visitor plays, kept only in this tab (sessionStorage).
+  const [taste, setTaste] = useState<Taste>(emptyTaste);
+  const tasteRef = useRef(taste);
+  // Saved back to the tab only after something was played or forgotten, never on first load.
+  const tasteDirty = useRef(false);
+  const songs = useMemo(() => {
+    const onWall = new Set([...own, ...initialSongs].map((s) => `${s.country}-${s.trackId}`));
+    // Songs played from search show on this visitor's own wall only, unless they're already on it.
+    const listened: WallSong[] = taste.listened
+      .filter((m) => !onWall.has(`${m.country}-${m.trackId}`))
+      .map((m) => ({ ...m, id: `listened-${m.country}-${m.trackId}`, note: t("listened.note"), listened: true }));
+    return [...own, ...listened, ...initialSongs]
+      .filter((s) => !hiddenIds.includes(s.id))
+      .map((s) => (fixedPreview[s.id] ? { ...s, preview: fixedPreview[s.id] } : s));
+  }, [own, initialSongs, fixedPreview, hiddenIds, taste.listened, t]);
 
   const [current, setCurrent] = useState<WallSong | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -84,6 +101,33 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
       // Storage blocked (private mode): hiding still works for this visit.
     }
   }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read once from this tab's storage after hydration
+    setTaste(readTaste(safeGet(TASTE_KEY)));
+  }, []);
+
+  useEffect(() => {
+    tasteRef.current = taste;
+    if (!tasteDirty.current) return;
+    try {
+      if (hasTaste(taste) || taste.listened.length) sessionStorage.setItem(TASTE_KEY, JSON.stringify(taste));
+      else sessionStorage.removeItem(TASTE_KEY);
+    } catch {
+      // Storage blocked: the picks still follow what is played during this visit.
+    }
+  }, [taste]);
+
+  /** Every play teaches "Play me one" a little; listening to the end teaches it more. */
+  const recordListen = useCallback((song: SongMeta, weight = 1, fromSearch = false) => {
+    tasteDirty.current = true;
+    setTaste((prev) => addListen(prev, song, weight, fromSearch));
+  }, []);
+
+  function forgetTaste() {
+    tasteDirty.current = true;
+    setTaste(emptyTaste());
+  }
 
   const saveHidden = useCallback((next: string[]) => {
     setHiddenIds(next);
@@ -123,13 +167,17 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
     if (!a) return;
     currentRef.current = song;
     played.current.add(song.id);
+    recordListen(song);
     setCurrent(song);
     setFailed(false);
     a.src = song.preview;
     a.play().catch(() => setPlaying(false));
-  }, []);
+  }, [recordListen]);
 
-  /** A random song, not repeating any until all have been played. */
+  /**
+   * The next song: not repeating any until all have been played, and leaning towards songs like
+   * the ones this visitor has been playing (same artist, genre or language).
+   */
   const pickNext = useCallback((exceptId?: string): WallSong | null => {
     const all = songsRef.current;
     if (all.length === 0) return null;
@@ -139,7 +187,7 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
       pool = all.filter((s) => s.id !== exceptId);
     }
     if (pool.length === 0) pool = all;
-    return pool[Math.floor(Math.random() * pool.length)];
+    return pickWeighted(pool, tasteRef.current);
   }, []);
 
   // One audio element for the whole page.
@@ -150,6 +198,7 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
     const onEnded = () => {
+      if (currentRef.current) recordListen(currentRef.current, 1);
       const next = pickNext(currentRef.current?.id);
       if (next) start(next);
     };
@@ -196,7 +245,7 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
       a.removeAttribute("src");
       a.load();
     };
-  }, [pickNext, start]);
+  }, [pickNext, start, recordListen]);
 
   function openSong(song: WallSong, from: HTMLElement) {
     opener.current = from;
@@ -260,7 +309,8 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   const overlay = current !== null || leaving;
   const n = songs.length;
   // Songs students left (approved, plus this visitor's own still waiting); never the team's picks.
-  const fromStudents = useMemo(() => songs.filter((s) => !s.curated), [songs]);
+  const fromStudents = useMemo(() => songs.filter((s) => !s.curated && !s.listened), [songs]);
+  const tasteOn = hasTaste(taste);
 
   return (
     <>
@@ -278,6 +328,14 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
           <p id="songs-about-text" className="songs-about-text" hidden={!aboutOpen}>
             {t("intro.text")}
           </p>
+          {tasteOn && (
+            <p className="songs-taste">
+              <span>{t("taste.on")}</span>
+              <button type="button" className="songs-taste-forget" aria-label={t("taste.forgetLabel")} onClick={forgetTaste}>
+                {t("taste.forget")}
+              </button>
+            </p>
+          )}
           <button
             type="button"
             className="songs-about-toggle"
@@ -362,7 +420,7 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
         />
       )}
       {leaving && !current && (
-        <LeaveSongDialog mode={dialog ?? "leave"} onClose={closeLeave} onSent={onSent} onQuickHide={quickHide} urgentNumbers={urgentNumbers} />
+        <LeaveSongDialog mode={dialog ?? "leave"} onListen={(s) => recordListen(s, 1, true)} onClose={closeLeave} onSent={onSent} onQuickHide={quickHide} urgentNumbers={urgentNumbers} />
       )}
     </>
   );

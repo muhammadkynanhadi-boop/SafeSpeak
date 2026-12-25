@@ -417,8 +417,17 @@
       "label": "Find any song to listen to",
       "leaveIt": "Leave it",
       "leaveItLabel": "Leave {title} on the wall with a note",
-      "reassure": "Just listening: nothing is saved and nothing goes on the wall.",
+      "reassure": "Just listening: nothing is saved to SafeSpeak. What you play here only shapes your own picks, in this tab.",
       "credit": "Previews courtesy of Apple Music."
+    },
+    "listened": {
+      "note": "You played this",
+      "player": "Only you can see this here. You played it from search."
+    },
+    "taste": {
+      "on": "Play me one follows what you play",
+      "forget": "Forget",
+      "forgetLabel": "Forget what you've played in this tab"
     }
   },
   "guide": {

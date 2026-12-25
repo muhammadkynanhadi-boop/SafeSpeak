@@ -94,6 +94,7 @@ export function SongPlayer({ song, playing, failed, audioRef, onToggle, onAnothe
           <p className="song-artist">{song.artist}</p>
           {song.pending && <p className="song-pending">{t("pendingNote")}</p>}
           {song.curated && <p className="song-curated">{t("curatedNote")}</p>}
+          {song.listened && <p className="song-curated">{t("listened.player")}</p>}
 
           <div className="song-controls">
             <span className="song-play">

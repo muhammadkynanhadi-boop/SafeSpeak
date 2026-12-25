@@ -25,6 +25,8 @@ type AppleTrack = {
   previewUrl?: string;
   trackViewUrl?: string;
   trackExplicitness?: string;
+  primaryGenreName?: string;
+  artistId?: number;
 };
 
 const memory = new Map<string, { until: number; value: SongMeta[] }>();
@@ -64,6 +66,8 @@ function toSong(t: AppleTrack, country: SongCountry): SongMeta | null {
     artwork,
     preview,
     url,
+    ...(t.primaryGenreName ? { genre: t.primaryGenreName.slice(0, 60) } : {}),
+    ...(Number.isSafeInteger(t.artistId) ? { artistId: t.artistId } : {}),
   };
 }
 

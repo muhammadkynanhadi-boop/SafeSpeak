@@ -15,6 +15,10 @@ export type SongMeta = {
   preview: string;
   /** Apple Music page for the song. */
   url: string;
+  /** Apple's main genre ("Pop", "Mandopop"), when known. Used only for picks in the visitor's own tab. */
+  genre?: string;
+  /** Apple's artist ID: the same in every store, unlike the name ("Jay Chou" / "周杰倫"). */
+  artistId?: number;
 };
 
 /** A song on the public wall. */
@@ -26,6 +30,8 @@ export type WallSong = SongMeta & {
   pending?: boolean;
   /** True for the SafeSpeak team's starter playlist (not written by students). */
   curated?: boolean;
+  /** True for a song this visitor played from search. Only on their own wall, in this tab. */
+  listened?: boolean;
 };
 
 export type SongStatus = "pending" | "approved" | "rejected";
