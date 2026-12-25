@@ -391,7 +391,8 @@
     "promo": {
       "title": "A song for a hard day",
       "body": "A small playlist put together by people who get it. Hit play when you need a breather.",
-      "button": "Open Songs"
+      "button": "Open Songs",
+      "credit": "Covers courtesy of Apple Music."
     },
     "intro": {
       "text": "A small playlist put together by people who get it. Hit play whenever you need a breather, or drop a track that helped you get through.",
@@ -401,7 +402,15 @@
     "curatedNote": "Picked by the SafeSpeak team.",
     "hideSong": "Hide this song",
     "hiddenToast": "Hidden from your wall: {title}",
-    "undo": "Undo"
+    "undo": "Undo",
+    "ticker": {
+      "label": "Left by students",
+      "empty": "No songs from students yet. Yours could be the first.",
+      "pending": "Waiting"
+    },
+    "previewPlay": "Play a preview of {title}",
+    "previewPause": "Pause {title}",
+    "previewFailed": "That preview won't play right now. You can still choose the song."
   },
   "guide": {
     "title": "Online bullying guide",

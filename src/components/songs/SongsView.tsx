@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import type { WallSong } from "@/lib/song-types";
 import { QUICK_HIDE_EVENT, useQuickHide } from "../QuickHide";
 import { LeaveSongDialog } from "./LeaveSongDialog";
+import { SongTicker } from "./SongTicker";
 import { SongCard } from "./SongCard";
 import { SongPlayer } from "./SongPlayer";
 import { SongWall } from "./SongWall";
@@ -254,6 +255,8 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
 
   const overlay = current !== null || leaving;
   const n = songs.length;
+  // Songs students left (approved, plus this visitor's own still waiting); never the team's picks.
+  const fromStudents = useMemo(() => songs.filter((s) => !s.curated), [songs]);
 
   return (
     <>
@@ -299,6 +302,8 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
         ) : (
           <SongWall songs={songs} onOpen={openSong} paused={overlay} reducedMotion={reducedMotion} />
         )}
+
+        <SongTicker songs={fromStudents} paused={overlay} onOpen={openSong} />
 
         <p className="songs-toast" role="status" aria-live="polite" hidden={!toast}>
           {toast && (

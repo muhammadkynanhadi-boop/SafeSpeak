@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { site } from "@/config/site";
 import { Link } from "@/i18n/navigation";
@@ -9,6 +9,7 @@ import { songNoteError } from "@/lib/song-note";
 import type { SongMeta, WallSong } from "@/lib/song-types";
 import { detectUrgent } from "@/lib/urgent";
 import { AlertIcon, CloseIcon, EyeOffIcon } from "../icons";
+import { QUICK_HIDE_EVENT } from "../QuickHide";
 import { Cover } from "./SongCard";
 import { useFocusTrap } from "./useFocusTrap";
 
@@ -23,6 +24,63 @@ type SearchState = "idle" | "loading" | "results" | "none" | "offline" | "error"
 
 const SEARCH_DELAY_MS = 350;
 const MIN_CHARS = 2;
+
+const keyOf = (s: SongMeta) => `${s.country}-${s.trackId}`;
+
+/**
+ * Listening before choosing: one Apple preview at a time, streamed and never stored. It stops
+ * at once on Quick hide, and when the dialog closes (including after the song is sent).
+ */
+function usePreview() {
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const [playingKey, setPlayingKey] = useState<string | null>(null);
+  const [failedKey, setFailedKey] = useState<string | null>(null);
+
+  const stop = useCallback(() => {
+    audio.current?.pause();
+    setPlayingKey(null);
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener(QUICK_HIDE_EVENT, stop);
+    return () => {
+      window.removeEventListener(QUICK_HIDE_EVENT, stop);
+      const a = audio.current;
+      if (a) {
+        a.onended = a.onerror = null;
+        a.pause();
+        a.removeAttribute("src");
+        a.load();
+      }
+    };
+  }, [stop]);
+
+  const toggle = useCallback(
+    (song: SongMeta) => {
+      const key = keyOf(song);
+      if (playingKey === key) return stop();
+      const a = (audio.current ??= new Audio());
+      a.pause();
+      a.onended = () => setPlayingKey(null);
+      a.onerror = () => {
+        setPlayingKey(null);
+        setFailedKey(key);
+      };
+      a.src = song.preview;
+      setFailedKey(null);
+      // Show "playing" straight away; previews can take a moment to start.
+      setPlayingKey(key);
+      a.play().catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "AbortError") return; // another song was started
+        setPlayingKey(null);
+        setFailedKey(key);
+      });
+    },
+    [playingKey, stop],
+  );
+
+  return { playingKey, failedKey, toggle, stop };
+}
 
 /** "Leave a song": search Apple, pick a song, write a short note. No name, no "To" field. */
 export function LeaveSongDialog({ onClose, onSent, onQuickHide, urgentNumbers }: Props) {
@@ -46,6 +104,32 @@ export function LeaveSongDialog({ onClose, onSent, onQuickHide, urgentNumbers }:
   const honeypot = useRef<HTMLInputElement>(null);
 
   useFocusTrap(rootRef, searchRef);
+  const preview = usePreview();
+
+  /** Round play/pause button for one song. */
+  const playButton = (song: SongMeta) => {
+    const on = preview.playingKey === keyOf(song);
+    return (
+      <button
+        type="button"
+        className={`song-preview-btn${on ? " is-on" : ""}`}
+        aria-pressed={on}
+        aria-label={on ? t("previewPause", { title: song.title }) : t("previewPlay", { title: song.title })}
+        onClick={() => preview.toggle(song)}
+      >
+        {on ? (
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" />
+            <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
+          </svg>
+        ) : (
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor" />
+          </svg>
+        )}
+      </button>
+    );
+  };
 
   // Search 350 ms after typing stops, from 2 characters.
   useEffect(() => {
@@ -110,6 +194,7 @@ export function LeaveSongDialog({ onClose, onSent, onQuickHide, urgentNumbers }:
     }
     setNoteError(undefined);
     setSending(true);
+    preview.stop();
     let res: LeaveSongResult;
     try {
       res = await leaveSong({
@@ -207,7 +292,8 @@ export function LeaveSongDialog({ onClose, onSent, onQuickHide, urgentNumbers }:
             {searchState === "results" && (
               <ul className="song-results" aria-label={t("resultsLabel")}>
                 {results.map((s) => (
-                  <li key={`${s.country}-${s.trackId}`}>
+                  <li key={keyOf(s)} className="song-result-row">
+                    {playButton(s)}
                     <button type="button" className="song-result" onClick={() => choose(s)}>
                       <Cover song={{ ...s, id: String(s.trackId), note: "" }} size={100} className="song-thumb" />
                       <span className="song-result-text">
@@ -219,10 +305,16 @@ export function LeaveSongDialog({ onClose, onSent, onQuickHide, urgentNumbers }:
                 ))}
               </ul>
             )}
+            {preview.failedKey && results.some((r) => keyOf(r) === preview.failedKey) && (
+              <p className="song-message song-message-error" role="status">
+                {t("previewFailed")}
+              </p>
+            )}
           </div>
         ) : (
           <form onSubmit={onSubmit} noValidate>
             <div className="song-chosen">
+              {playButton(chosen)}
               <Cover song={{ ...chosen, id: String(chosen.trackId), note: "" }} size={100} className="song-thumb" />
               <span className="song-result-text">
                 <span className="song-result-title">{chosen.title}</span>

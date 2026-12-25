@@ -1,0 +1,106 @@
+/* The Songs strip on the home page. */
+.home-songs {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+}
+.home-songs-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 28px 8px;
+}
+@media (min-width: 640px) {
+  .home-songs-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 36px 8px;
+  }
+}
+.home-songs-strip {
+  display: block;
+  overflow: hidden;
+  padding: 20px 0 8px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.home-songs-track {
+  display: flex;
+  width: max-content;
+  animation: home-songs-slide 70s linear infinite;
+}
+.home-songs-strip:hover .home-songs-track {
+  animation-play-state: paused;
+}
+@keyframes home-songs-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.home-songs-row {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0 10px;
+  list-style: none;
+}
+.home-songs-item {
+  width: 168px;
+  flex: none;
+}
+.home-songs-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: var(--surface-2);
+  object-fit: cover;
+  box-shadow: 0 14px 26px -16px rgb(31 20 16 / 0.55);
+  transition: transform 0.2s ease;
+}
+.home-songs-strip:hover .home-songs-cover:hover {
+  transform: translateY(-4px);
+}
+.home-songs-note {
+  display: -webkit-box;
+  margin: 10px 0 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.home-songs-credit {
+  margin: 0;
+  padding: 4px 28px 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 639px) {
+  .home-songs-item {
+    width: 132px;
+  }
+  .home-songs-row {
+    gap: 14px;
+  }
+  .home-songs-note {
+    font-size: 14px;
+  }
+}
+/* No sliding for people who turned motion off: the row scrolls sideways by hand instead. */
+@media (prefers-reduced-motion: reduce) {
+  .home-songs-track {
+    animation: none;
+  }
+  .home-songs-strip {
+    overflow-x: auto;
+  }
+  .home-songs-row[aria-hidden] {
+    display: none;
+  }
+}

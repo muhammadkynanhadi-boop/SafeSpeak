@@ -391,7 +391,8 @@
     "promo": {
       "title": "Lagu untuk hari yang berat",
       "body": "Playlist kecil dari orang-orang yang ngerti rasanya. Putar kapan pun kamu butuh jeda.",
-      "button": "Buka Lagu"
+      "button": "Buka Lagu",
+      "credit": "Sampul lagu dari Apple Music."
     },
     "intro": {
       "text": "Playlist kecil yang dikumpulkan oleh orang-orang yang ngerti rasanya. Putar kapan pun kamu butuh jeda, atau tinggalkan lagu yang pernah bantu kamu bertahan.",
@@ -401,7 +402,15 @@
     "curatedNote": "Dipilih oleh tim SafeSpeak.",
     "hideSong": "Sembunyikan lagu ini",
     "hiddenToast": "Disembunyikan dari dindingmu: {title}",
-    "undo": "Batalkan"
+    "undo": "Batalkan",
+    "ticker": {
+      "label": "Dari teman-teman",
+      "empty": "Belum ada lagu dari siswa. Lagumu bisa jadi yang pertama.",
+      "pending": "Menunggu"
+    },
+    "previewPlay": "Putar cuplikan {title}",
+    "previewPause": "Jeda {title}",
+    "previewFailed": "Cuplikan lagu ini lagi gak bisa diputar. Kamu tetap bisa pilih lagunya."
   },
   "guide": {
     "title": "Panduan perundungan daring",

@@ -9,7 +9,7 @@ import { ArrowRightIcon, ShieldIcon } from "@/components/icons";
 import { HeroIllustration } from "@/components/HeroIllustration";
 import { HowItWorksTabs } from "@/components/HowItWorksTabs";
 import { TopAreas } from "@/components/TopAreas";
-import { SongsPromo } from "@/components/SongsPromo";
+import { HomeSongs } from "@/components/HomeSongs";
 
 /** Coral words inside a headline. */
 const hl = (chunks: ReactNode) => <span className="text-pop-text">{chunks}</span>;
@@ -218,7 +218,7 @@ export default function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* ---------- Songs: a quiet extra, below everything about reporting ---------- */}
       <div className="container-wide py-6 lg:py-10">
-        <SongsPromo />
+        <HomeSongs locale={locale} />
       </div>
 
       {/* ---------- FAQ ---------- */}

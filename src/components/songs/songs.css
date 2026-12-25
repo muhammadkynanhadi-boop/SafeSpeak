@@ -952,3 +952,224 @@ textarea.song-input {
     bottom: 140px;
   }
 }
+
+/* ---------- Songs from students, sliding along the bottom ---------- */
+.songs-root {
+  --ticker-h: 76px;
+}
+.songs-ticker {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--ticker-h);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.songs-ticker-label {
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: stretch;
+  margin: 0;
+  padding: 0 18px 0 clamp(16px, 3vw, 32px);
+  border-right: 1px solid var(--border);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.songs-ticker-empty {
+  margin: 0;
+  padding: 0 20px;
+  color: var(--muted);
+  font-size: 16px;
+}
+.songs-ticker-view {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.songs-ticker-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: songs-ticker-slide linear infinite;
+}
+.songs-ticker-track.is-paused,
+.songs-ticker-view:hover .songs-ticker-track,
+.songs-ticker-view:focus-within .songs-ticker-track {
+  animation-play-state: paused;
+}
+@keyframes songs-ticker-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.songs-ticker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0 5px;
+  list-style: none;
+}
+.songs-ticker-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 300px;
+  padding: 8px 14px 8px 8px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.songs-ticker-card:hover {
+  background: var(--surface-2);
+}
+.songs-ticker-card:focus-visible {
+  outline: 3px solid var(--songs-focus);
+  outline-offset: -3px;
+}
+.songs-ticker-cover {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 8px;
+  background: var(--surface-2);
+  object-fit: cover;
+}
+.songs-ticker-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+.songs-ticker-title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.songs-ticker-line {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+.songs-ticker-name,
+.songs-ticker-note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.songs-ticker-note {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+.songs-ticker-pending {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+/* The buttons and the "hidden" notice sit just above the band. */
+.songs-fab {
+  bottom: calc(var(--ticker-h) + 18px);
+}
+.songs-toast {
+  bottom: calc(var(--ticker-h) + 88px);
+}
+@media (max-width: 639px) {
+  .songs-root {
+    --ticker-h: 68px;
+  }
+  .songs-ticker-label {
+    max-width: 96px;
+    padding: 0 12px 0 16px;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .songs-ticker-card {
+    width: 240px;
+  }
+  .songs-ticker-cover {
+    width: 44px;
+    height: 44px;
+  }
+  .songs-ticker-empty {
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  /* The floating Quick hide button sits in the bottom 64px on phones; keep the band above it. */
+  .songs-ticker {
+    margin-bottom: 68px;
+  }
+  .songs-fab {
+    bottom: calc(var(--ticker-h) + 68px + 14px);
+  }
+  .songs-toast {
+    bottom: calc(var(--ticker-h) + 68px + 80px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .songs-ticker-track {
+    animation: none;
+  }
+  .songs-ticker-view {
+    overflow-x: auto;
+  }
+  .songs-ticker-row[aria-hidden] {
+    display: none;
+  }
+}
+
+/* Play/pause a preview next to each search result and the chosen song. */
+.song-result-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.song-result-row .song-result {
+  flex: 1;
+  min-width: 0;
+}
+.song-preview-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 2px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.song-preview-btn:hover {
+  border-color: var(--text);
+}
+.song-preview-btn.is-on {
+  border-color: var(--pop);
+  background: var(--pop);
+  color: var(--on-pop);
+}
+.song-preview-btn:focus-visible {
+  outline: 3px solid var(--songs-focus, var(--focus));
+  outline-offset: 2px;
+}

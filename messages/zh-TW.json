@@ -391,7 +391,8 @@
     "promo": {
       "title": "給辛苦日子的一首歌",
       "body": "一份小小的歌單，由懂你的人一起整理。需要喘口氣的時候就按下播放。",
-      "button": "打開歌曲牆"
+      "button": "打開歌曲牆",
+      "credit": "封面由 Apple Music 提供。"
     },
     "intro": {
       "text": "一份小小的歌單，由懂你的人一起整理。需要喘口氣的時候就按下播放，或留下一首陪你撐過來的歌。",
@@ -401,7 +402,15 @@
     "curatedNote": "由 SafeSpeak 團隊挑選。",
     "hideSong": "隱藏這首歌",
     "hiddenToast": "已從你的牆上隱藏：{title}",
-    "undo": "復原"
+    "undo": "復原",
+    "ticker": {
+      "label": "同學留下的歌",
+      "empty": "還沒有同學留下歌，你的可以是第一首。",
+      "pending": "審核中"
+    },
+    "previewPlay": "試聽 {title}",
+    "previewPause": "暫停 {title}",
+    "previewFailed": "這首歌現在無法試聽，但你還是可以選它。"
   },
   "guide": {
     "title": "網路霸凌指南",
