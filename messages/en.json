@@ -410,7 +410,16 @@
     },
     "previewPlay": "Play a preview of {title}",
     "previewPause": "Pause {title}",
-    "previewFailed": "That preview won't play right now. You can still choose the song."
+    "previewFailed": "That preview won't play right now. You can still choose the song.",
+    "listen": {
+      "open": "Search a song",
+      "title": "Search a song",
+      "label": "Find any song to listen to",
+      "leaveIt": "Leave it",
+      "leaveItLabel": "Leave {title} on the wall with a note",
+      "reassure": "Just listening: nothing is saved and nothing goes on the wall.",
+      "credit": "Previews courtesy of Apple Music."
+    }
   },
   "guide": {
     "title": "Online bullying guide",

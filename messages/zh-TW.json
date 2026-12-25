@@ -410,7 +410,16 @@
     },
     "previewPlay": "試聽 {title}",
     "previewPause": "暫停 {title}",
-    "previewFailed": "這首歌現在無法試聽，但你還是可以選它。"
+    "previewFailed": "這首歌現在無法試聽，但你還是可以選它。",
+    "listen": {
+      "open": "找一首歌",
+      "title": "找一首歌",
+      "label": "搜尋任何一首想聽的歌",
+      "leaveIt": "留下它",
+      "leaveItLabel": "把 {title} 留在牆上並寫一句話",
+      "reassure": "只是聽聽：不會儲存，也不會出現在牆上。",
+      "credit": "試聽由 Apple Music 提供。"
+    }
   },
   "guide": {
     "title": "網路霸凌指南",

@@ -1173,3 +1173,35 @@ textarea.song-input {
   outline: 3px solid var(--songs-focus, var(--focus));
   outline-offset: 2px;
 }
+
+/* "Search a song": listen only. */
+.song-btn-light {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.songs-fab .song-btn-light {
+  box-shadow: inset 0 0 0 2px var(--ink), 0 14px 30px -12px rgb(31 20 16 / 0.55);
+}
+.song-result-row .song-link-btn {
+  flex: none;
+  margin-left: 0;
+}
+@media (max-width: 639px) {
+  /* Two big buttons on top, "Search a song" across the full width under them. */
+  .songs-fab {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+  }
+  .songs-fab .songs-search-btn {
+    grid-column: 1 / -1;
+    order: 3;
+    min-height: 44px;
+    padding: 11px 18px;
+    font-size: 16px;
+  }
+  .songs-toast {
+    bottom: calc(var(--ticker-h) + 68px + 134px);
+  }
+}

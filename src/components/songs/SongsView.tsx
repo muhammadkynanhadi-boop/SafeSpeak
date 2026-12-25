@@ -53,7 +53,9 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   const [current, setCurrent] = useState<WallSong | null>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [leaving, setLeaving] = useState(false);
+  // Which dialog is open: leave a song (with a note), or search just to listen.
+  const [dialog, setDialog] = useState<"leave" | "listen" | null>(null);
+  const leaving = dialog !== null;
   const [top, setTop] = useState(0);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -63,6 +65,7 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   const retried = useRef(new Set<string>());
   const opener = useRef<HTMLElement | null>(null);
   const leaveButton = useRef<HTMLButtonElement>(null);
+  const searchButton = useRef<HTMLButtonElement>(null);
   const playButton = useRef<HTMLButtonElement>(null);
   // The short explanation under the title. Open every time the page opens; not remembered,
   // so nothing on the device shows that this page was visited.
@@ -242,13 +245,14 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
   }
 
   function closeLeave() {
-    setLeaving(false);
-    requestAnimationFrame(() => leaveButton.current?.focus({ preventScroll: true }));
+    const back = dialog === "listen" ? searchButton.current : leaveButton.current;
+    setDialog(null);
+    requestAnimationFrame(() => back?.focus({ preventScroll: true }));
   }
 
   function onSent(song: WallSong) {
     setOwn((prev) => [song, ...prev]);
-    setLeaving(false);
+    setDialog(null);
     opener.current = leaveButton.current;
     start(song);
   }
@@ -317,12 +321,25 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
         </p>
 
         <div className="songs-fab">
+          <button
+            ref={searchButton}
+            type="button"
+            className="song-btn song-btn-light songs-search-btn"
+            aria-haspopup="dialog"
+            onClick={() => setDialog("listen")}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.4" />
+              <path d="M16 16l4.5 4.5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+            </svg>
+            {t("listen.open")}
+          </button>
           {n > 0 && (
             <button ref={playButton} type="button" className="song-btn song-btn-primary" onClick={(e) => playMeOne(e.currentTarget)}>
               {t("playOne")}
             </button>
           )}
-          <button ref={leaveButton} type="button" className="song-btn song-btn-dark" aria-haspopup="dialog" onClick={() => setLeaving(true)}>
+          <button ref={leaveButton} type="button" className="song-btn song-btn-dark" aria-haspopup="dialog" onClick={() => setDialog("leave")}>
             {t("leave")}
           </button>
         </div>
@@ -345,7 +362,7 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
         />
       )}
       {leaving && !current && (
-        <LeaveSongDialog onClose={closeLeave} onSent={onSent} onQuickHide={quickHide} urgentNumbers={urgentNumbers} />
+        <LeaveSongDialog mode={dialog ?? "leave"} onClose={closeLeave} onSent={onSent} onQuickHide={quickHide} urgentNumbers={urgentNumbers} />
       )}
     </>
   );

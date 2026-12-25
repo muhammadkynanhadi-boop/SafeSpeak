@@ -14,6 +14,8 @@ import { Cover } from "./SongCard";
 import { useFocusTrap } from "./useFocusTrap";
 
 type Props = {
+  /** "leave": pick a song and write a note. "listen": search and play previews only; nothing is saved. */
+  mode?: "leave" | "listen";
   onClose: () => void;
   onSent: (song: WallSong) => void;
   onQuickHide: () => void;
@@ -83,7 +85,7 @@ function usePreview() {
 }
 
 /** "Leave a song": search Apple, pick a song, write a short note. No name, no "To" field. */
-export function LeaveSongDialog({ onClose, onSent, onQuickHide, urgentNumbers }: Props) {
+export function LeaveSongDialog({ mode: startMode = "leave", onClose, onSent, onQuickHide, urgentNumbers }: Props) {
   const t = useTranslations("songs");
   const tq = useTranslations("quickHide");
   const tc = useTranslations("common");
@@ -93,6 +95,8 @@ export function LeaveSongDialog({ onClose, onSent, onQuickHide, urgentNumbers }:
   const noteRef = useRef<HTMLTextAreaElement>(null);
   const ids = { title: useId(), search: useId(), note: useId(), noteMsg: useId(), counter: useId() };
 
+  const [mode, setMode] = useState(startMode);
+  const listening = mode === "listen";
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SongMeta[]>([]);
   const [searchState, setSearchState] = useState<SearchState>("idle");
@@ -237,7 +241,7 @@ export function LeaveSongDialog({ onClose, onSent, onQuickHide, urgentNumbers }:
       <div ref={rootRef} className="song-dialog" role="dialog" aria-modal="true" aria-labelledby={ids.title}>
         <div className="song-dialog-head">
           <h2 id={ids.title} className="song-dialog-title">
-            {t("leave")}
+            {listening ? t("listen.title") : t("leave")}
           </h2>
           <button type="button" className="song-hide" onClick={onQuickHide} title={tq("hint")}>
             <EyeOffIcon size={18} />
@@ -271,7 +275,7 @@ export function LeaveSongDialog({ onClose, onSent, onQuickHide, urgentNumbers }:
         ) : !chosen ? (
           <div>
             <label htmlFor={ids.search} className="song-field-label">
-              {t("searchLabel")}
+              {listening ? t("listen.label") : t("searchLabel")}
             </label>
             <input
               ref={searchRef}
@@ -294,13 +298,33 @@ export function LeaveSongDialog({ onClose, onSent, onQuickHide, urgentNumbers }:
                 {results.map((s) => (
                   <li key={keyOf(s)} className="song-result-row">
                     {playButton(s)}
-                    <button type="button" className="song-result" onClick={() => choose(s)}>
+                    <button
+                      type="button"
+                      className="song-result"
+                      onClick={() => (listening ? preview.toggle(s) : choose(s))}
+                      // When only listening, the row is a bigger target for the play button beside it.
+                      tabIndex={listening ? -1 : undefined}
+                      aria-hidden={listening || undefined}
+                    >
                       <Cover song={{ ...s, id: String(s.trackId), note: "" }} size={100} className="song-thumb" />
                       <span className="song-result-text">
                         <span className="song-result-title">{s.title}</span>
                         <span className="song-result-artist">{s.artist}</span>
                       </span>
                     </button>
+                    {listening && (
+                      <button
+                        type="button"
+                        className="song-link-btn"
+                        aria-label={t("listen.leaveItLabel", { title: s.title })}
+                        onClick={() => {
+                          setMode("leave");
+                          choose(s);
+                        }}
+                      >
+                        {t("listen.leaveIt")}
+                      </button>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -308,6 +332,11 @@ export function LeaveSongDialog({ onClose, onSent, onQuickHide, urgentNumbers }:
             {preview.failedKey && results.some((r) => keyOf(r) === preview.failedKey) && (
               <p className="song-message song-message-error" role="status">
                 {t("previewFailed")}
+              </p>
+            )}
+            {listening && (
+              <p className="song-reassure">
+                {t("listen.reassure")} {t("listen.credit")}
               </p>
             )}
           </div>
