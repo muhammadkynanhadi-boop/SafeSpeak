@@ -418,7 +418,8 @@
       "leaveIt": "Tinggalkan",
       "leaveItLabel": "Tinggalkan {title} di dinding dengan catatan",
       "reassure": "Cuma dengerin: gak ada yang disimpan di SafeSpeak. Lagu yang kamu putar di sini cuma ngatur pilihan lagu buat kamu sendiri, di tab ini.",
-      "credit": "Cuplikan lagu dari Apple Music."
+      "credit": "Cuplikan lagu dari Apple Music.",
+      "openLabel": "Buka {title} dari {artist} di pemutar"
     },
     "listened": {
       "note": "Kamu putar lagu ini",

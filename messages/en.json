@@ -418,7 +418,8 @@
       "leaveIt": "Leave it",
       "leaveItLabel": "Leave {title} on the wall with a note",
       "reassure": "Just listening: nothing is saved to SafeSpeak. What you play here only shapes your own picks, in this tab.",
-      "credit": "Previews courtesy of Apple Music."
+      "credit": "Previews courtesy of Apple Music.",
+      "openLabel": "Open {title} by {artist} in the player"
     },
     "listened": {
       "note": "You played this",

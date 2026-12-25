@@ -418,7 +418,8 @@
       "leaveIt": "留下它",
       "leaveItLabel": "把 {title} 留在牆上並寫一句話",
       "reassure": "只是聽聽：SafeSpeak 不會儲存。你在這裡播的歌只會影響你自己的推薦，而且只在這個分頁。",
-      "credit": "試聽由 Apple Music 提供。"
+      "credit": "試聽由 Apple Music 提供。",
+      "openLabel": "在播放器打開 {artist} 的〈{title}〉"
     },
     "listened": {
       "note": "你播過這首",

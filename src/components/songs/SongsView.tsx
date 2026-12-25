@@ -252,6 +252,21 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
     start(song);
   }
 
+  /**
+   * A song chosen in "Search a song" opens in the same player as the wall. If it's already on the
+   * wall it opens with its note; otherwise as "You played this", on this visitor's wall only.
+   */
+  function openFromSearch(meta: SongMeta) {
+    const key = `${meta.country}-${meta.trackId}`;
+    const onWall = songsRef.current.find((s) => `${s.country}-${s.trackId}` === key && !s.listened);
+    const song: WallSong = onWall ?? { ...meta, id: `listened-${key}`, note: t("listened.note"), listened: true };
+    // start() records the play; this also puts it on the visitor's own wall.
+    if (!onWall) recordListen(meta, 0, true);
+    setDialog(null);
+    opener.current = searchButton.current;
+    start(song);
+  }
+
   function playMeOne(from: HTMLElement) {
     const next = pickNext(currentRef.current?.id);
     if (next) openSong(next, from);
@@ -420,7 +435,7 @@ export function SongsView({ initialSongs, urgentNumbers }: Props) {
         />
       )}
       {leaving && !current && (
-        <LeaveSongDialog mode={dialog ?? "leave"} onListen={(s) => recordListen(s, 1, true)} onClose={closeLeave} onSent={onSent} onQuickHide={quickHide} urgentNumbers={urgentNumbers} />
+        <LeaveSongDialog mode={dialog ?? "leave"} onListen={(s) => recordListen(s, 1, true)} onOpen={openFromSearch} onClose={closeLeave} onSent={onSent} onQuickHide={quickHide} urgentNumbers={urgentNumbers} />
       )}
     </>
   );

@@ -18,6 +18,8 @@ type Props = {
   mode?: "leave" | "listen";
   /** Called when a preview starts, so "Play me one" can follow what this visitor plays (in this tab only). */
   onListen?: (song: SongMeta) => void;
+  /** "Search a song": opens a result in the full player, the same one the wall uses. */
+  onOpen?: (song: SongMeta) => void;
   onClose: () => void;
   onSent: (song: WallSong) => void;
   onQuickHide: () => void;
@@ -88,7 +90,7 @@ function usePreview(onStart?: (song: SongMeta) => void) {
 }
 
 /** "Leave a song": search Apple, pick a song, write a short note. No name, no "To" field. */
-export function LeaveSongDialog({ mode: startMode = "leave", onListen, onClose, onSent, onQuickHide, urgentNumbers }: Props) {
+export function LeaveSongDialog({ mode: startMode = "leave", onListen, onOpen, onClose, onSent, onQuickHide, urgentNumbers }: Props) {
   const t = useTranslations("songs");
   const tq = useTranslations("quickHide");
   const tc = useTranslations("common");
@@ -304,10 +306,12 @@ export function LeaveSongDialog({ mode: startMode = "leave", onListen, onClose, 
                     <button
                       type="button"
                       className="song-result"
-                      onClick={() => (listening ? preview.toggle(s) : choose(s))}
-                      // When only listening, the row is a bigger target for the play button beside it.
-                      tabIndex={listening ? -1 : undefined}
-                      aria-hidden={listening || undefined}
+                      onClick={() => {
+                        if (!listening) return choose(s);
+                        preview.stop();
+                        onOpen?.(s);
+                      }}
+                      aria-label={listening ? t("listen.openLabel", { title: s.title, artist: s.artist }) : undefined}
                     >
                       <Cover song={{ ...s, id: String(s.trackId), note: "" }} size={100} className="song-thumb" />
                       <span className="song-result-text">

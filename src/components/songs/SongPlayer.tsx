@@ -87,10 +87,11 @@ export function SongPlayer({ song, playing, failed, audioRef, onToggle, onAnothe
         </div>
 
         <div className="song-text">
+          {/* A song opened from search has no note: its title is the big line instead. */}
           <p id="song-player-note" className="song-big-note">
-            {song.note}
+            {song.listened ? song.title : song.note}
           </p>
-          <p className="song-title">{song.title}</p>
+          {!song.listened && <p className="song-title">{song.title}</p>}
           <p className="song-artist">{song.artist}</p>
           {song.pending && <p className="song-pending">{t("pendingNote")}</p>}
           {song.curated && <p className="song-curated">{t("curatedNote")}</p>}
